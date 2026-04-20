@@ -1,0 +1,168 @@
+---
+---
+<footer class="footer surface-container-low">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo-link">
+          <img src="/MOI-Logo.png" alt="Ministry of Inspiration Logo" class="logo-img" />
+        </a>
+        <p class="body-sm">Inspiring young minds to be curious, to grow and to be challenged through STEAMS learning. Based in Nelson, New Zealand.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">FB</a>
+          <a href="#" class="social-link">TW</a>
+          <a href="#" class="social-link">IG</a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4 class="label-md brand-accent">Programmes</h4>
+        <ul>
+          <li><a href="/programmes/aquabots" class="body-sm">NZ Aquabots</a></li>
+          <li><a href="/programmes/robocup" class="body-sm">Robocup Jr</a></li>
+          <li><a href="/programmes/steams" class="body-sm">STEAMS School</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h4 class="label-md brand-accent">Organization</h4>
+        <ul>
+          <li><a href="/about" class="body-sm">About Us</a></li>
+          <li><a href="/sponsors" class="body-sm">Sponsors</a></li>
+          <li><a href="/contact" class="body-sm">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h4 class="label-md brand-accent">Stay Inspired</h4>
+        <p class="body-sm">Join our mailing list for updates on events and programmes.</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Email Address" class="body-sm" />
+          <button type="submit" class="btn-primary">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="body-sm">&copy; 2026 Ministry of Inspiration. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: 6rem 0 2rem;
+    border-top: 2px solid var(--primary-container); /* Signature blue accent line */
+  }
+
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+  }
+
+  .logo-link {
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .logo-img {
+    height: 40px;
+    width: auto;
+  }
+
+  .footer-brand p {
+    color: var(--on-surface-variant);
+    margin-bottom: 2rem;
+    max-width: 300px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+  }
+
+  .social-link:hover {
+    transform: scale(1.1);
+    background-color: var(--primary-container);
+  }
+
+  .brand-accent {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-nav ul {
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .footer-nav a {
+    text-decoration: none;
+    color: var(--on-surface-variant);
+    transition: color 0.2s ease;
+  }
+
+  .footer-nav a:hover {
+    color: var(--primary);
+  }
+
+  .footer-newsletter p {
+    color: var(--on-surface-variant);
+    margin-bottom: 1.5rem;
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--outline-variant);
+    background-color: var(--surface-container-lowest);
+    color: var(--on-surface);
+  }
+
+  .footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(188, 200, 207, 0.15);
+    text-align: center;
+    color: var(--on-surface-variant);
+    opacity: 0.8;
+  }
+
+  @media (max-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+</style>

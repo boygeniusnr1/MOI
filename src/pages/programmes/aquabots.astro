@@ -1,0 +1,228 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout title="NZ Aquabots | Ministry of Inspiration">
+	<Header />
+	<main>
+		<section class="programme-hero">
+			<div class="container">
+				<nav class="breadcrumb label-sm">
+					<a href="/programmes">Programmes</a> / NZ Aquabots
+				</nav>
+				<h1 class="display-lg">NZ <span class="highlight">Aquabots</span></h1>
+				<p class="body-lg">The premier underwater robotics programme for New Zealand schools, based in Nelson.</p>
+			</div>
+		</section>
+
+		<section class="programme-details surface-container-low">
+			<div class="container grid-2">
+				<div class="content">
+					<h2 class="display-sm">Underwater Innovation</h2>
+					<p class="body-md">
+						NZ Aquabots is an underwater robotics programme where students build an underwater Remotely Operated Vehicle (ROV) from a kit of parts. 
+					</p>
+					<p class="body-md">
+						Teams must navigate their ROV through various underwater challenges, including obstacle courses and retrieval tasks. The programme encourages students to explore engineering principles, buoyancy, and propulsion while working in a collaborative team environment.
+					</p>
+					
+					<div class="programme-meta">
+						<div class="meta-item">
+							<span class="label-md">Ages</span>
+							<span class="body-md">Year 5 - Year 13</span>
+						</div>
+						<div class="meta-item">
+							<span class="label-md">Team Size</span>
+							<span class="body-md">3-5 Students</span>
+						</div>
+						<div class="meta-item">
+							<span class="label-md">Season</span>
+							<span class="body-md">Terms 2 & 3</span>
+						</div>
+					</div>
+				</div>
+				<div class="visual-card surface-container-lowest shadow-ambient">
+					<div class="image-placeholder"></div>
+					<div class="card-content">
+						<h3 class="headline-md">Get Started</h3>
+						<p class="body-sm">Ready to dive in? Order your kit and start building today.</p>
+						<div class="card-actions">
+							<a href="/shop" class="btn-primary">Order Kit</a>
+							<a href="/contact" class="btn-secondary">Register Interest</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="curriculum">
+			<div class="container">
+				<h2 class="display-md">What students learn</h2>
+				<div class="learning-grid">
+					<div class="learning-item">
+						<span class="pillar-number display-sm">01</span>
+						<h3 class="headline-md">Mechanical Engineering</h3>
+						<p class="body-sm">Understanding structure, waterproof seals, and motor placement.</p>
+					</div>
+					<div class="learning-item">
+						<span class="pillar-number display-sm">02</span>
+						<h3 class="headline-md">Physics of Buoyancy</h3>
+						<p class="body-sm">Calculating weight and volume to achieve neutral buoyancy.</p>
+					</div>
+					<div class="learning-item">
+						<span class="pillar-number display-sm">03</span>
+						<h3 class="headline-md">Problem Solving</h3>
+						<p class="body-sm">Iterating on designs to overcome specific underwater obstacles.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	main {
+		padding-top: 100px;
+	}
+
+	.programme-hero {
+		padding: 6rem 0 4rem;
+	}
+
+	.container {
+		width: 90%;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.breadcrumb {
+		color: var(--on-surface-variant);
+		margin-bottom: 2rem;
+		display: block;
+	}
+
+	.breadcrumb a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.breadcrumb a:hover {
+		color: var(--primary);
+	}
+
+	.highlight {
+		background-color: var(--secondary-container);
+		padding: 0 0.5rem;
+		border-radius: var(--radius-sm);
+	}
+
+	.grid-2 {
+		display: grid;
+		grid-template-columns: 1.2fr 1fr;
+		gap: 6rem;
+		align-items: start;
+	}
+
+	.programme-details {
+		padding: 8rem 0;
+	}
+
+	.content h2 {
+		margin-bottom: 2rem;
+	}
+
+	.content p {
+		margin-bottom: 1.5rem;
+		color: var(--on-surface-variant);
+	}
+
+	.programme-meta {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2rem;
+		margin-top: 4rem;
+		padding-top: 3rem;
+		border-top: 0.5px solid rgba(64, 72, 76, 0.1);
+	}
+
+	.meta-item .label-md {
+		display: block;
+		color: var(--primary);
+		margin-bottom: 0.5rem;
+	}
+
+	.visual-card {
+		border-radius: var(--radius-xl);
+		overflow: hidden;
+	}
+
+	.image-placeholder {
+		height: 250px;
+		background-color: var(--surface-container-high);
+	}
+
+	.card-content {
+		padding: 2.5rem;
+	}
+
+	.card-content h3 {
+		margin-bottom: 1rem;
+	}
+
+	.card-content p {
+		margin-bottom: 2rem;
+		color: var(--on-surface-variant);
+	}
+
+	.card-actions {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.curriculum {
+		padding: 8rem 0;
+	}
+
+	.curriculum h2 {
+		text-align: center;
+		margin-bottom: 6rem;
+	}
+
+	.learning-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 4rem;
+	}
+
+	.learning-item {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.pillar-number {
+		color: var(--secondary);
+		opacity: 0.8;
+	}
+
+	@media (max-width: 1024px) {
+		.grid-2 {
+			grid-template-columns: 1fr;
+			gap: 4rem;
+		}
+
+		.learning-grid {
+			grid-template-columns: 1fr;
+			gap: 3rem;
+		}
+
+		.programme-meta {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+	}
+</style>

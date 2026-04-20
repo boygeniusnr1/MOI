@@ -1,0 +1,69 @@
+---
+---
+<span class="steams-tooltip-container">
+  <slot>STEAMS</slot>
+  <span class="steams-tooltip">
+    <strong>S</strong>cience, 
+    <strong>T</strong>echnology, 
+    <strong>E</strong>ngineering, 
+    <strong>A</strong>rts, 
+    <strong>M</strong>aths, 
+    <strong>S</strong>ociety
+  </span>
+</span>
+
+<style>
+  .steams-tooltip-container {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    border-bottom: 2px dotted var(--primary-container);
+    color: inherit;
+    font-weight: inherit;
+  }
+
+  .steams-tooltip {
+    visibility: hidden;
+    width: 240px;
+    background-color: var(--surface-container-highest);
+    color: var(--on-surface);
+    text-align: center;
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    position: absolute;
+    z-index: 1100;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0.3s;
+    box-shadow: 0 10px 30px rgba(23, 28, 31, 0.1);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    pointer-events: none;
+    white-space: normal;
+  }
+
+  /* Triangle pointer */
+  .steams-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -8px;
+    border-width: 8px;
+    border-style: solid;
+    border-color: var(--surface-container-highest) transparent transparent transparent;
+  }
+
+  .steams-tooltip-container:hover .steams-tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .steams-tooltip strong {
+    color: var(--primary);
+  }
+</style>
