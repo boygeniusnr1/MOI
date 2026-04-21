@@ -25,7 +25,62 @@ const media = defineCollection({
   }),
 });
 
+const home = defineCollection({
+  loader: glob({ pattern: "home.json", base: "./src/content/pages" }),
+  schema: z.object({
+    heroTitle: z.string(),
+    heroSubtitle: z.string(),
+    metrics: z.array(z.object({
+      value: z.string(),
+      label: z.string(),
+    })).optional(),
+    pillars: z.array(z.object({
+      number: z.string(),
+      title: z.string(),
+      description: z.string(),
+      link: z.string(),
+    })).optional(),
+  }),
+});
+
+const about = defineCollection({
+  loader: glob({ pattern: "about.mdoc", base: "./src/content/pages" }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string().optional(),
+    mission: z.object({
+      title: z.string(),
+      text: z.string(),
+    }).optional(),
+  }),
+});
+
+const programmes = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/programmes" }),
+  schema: z.object({
+    title: z.string().optional(),
+    description: z.string(),
+    category: z.enum(['Robotics', 'Education', 'Workshop']),
+    link: z.string(),
+  }),
+});
+
+const events = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/events" }),
+  schema: z.object({
+    title: z.string().optional(),
+    date: z.string(),
+    description: z.string(),
+    location: z.string(),
+    link: z.string(),
+  }),
+});
+
 export const collections = {
   'products': products,
   'media': media,
+  'home': home,
+  'about': about,
+  'programmes': programmes,
+  'events': events,
 };

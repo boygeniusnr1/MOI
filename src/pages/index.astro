@@ -3,6 +3,15 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SteamsTooltip from '../components/SteamsTooltip.astro';
+import { getEntry } from 'astro:content';
+
+const home = await getEntry('home', 'home');
+const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
+	heroTitle: "Inspiring young minds through STEAMS learning",
+	heroSubtitle: "The Ministry of Inspiration is a charitable trust that aims to inspire curiosity, creativity, and challenge through hands-on learning in Science, Technology, Engineering, Arts, Maths, and Society.",
+	metrics: [],
+	pillars: []
+};
 ---
 
 <Layout title="Ministry of Inspiration">
@@ -10,9 +19,9 @@ import SteamsTooltip from '../components/SteamsTooltip.astro';
 	<main>
 		<section class="hero">
 			<div class="hero-content">
-				<h1 class="display-lg">Inspiring young minds through <span class="highlight"><SteamsTooltip>STEAMS</SteamsTooltip></span> learning</h1>
+				<h1 class="display-lg">{heroTitle}</h1>
 				<p class="body-lg">
-					The Ministry of Inspiration is a charitable trust that aims to inspire curiosity, creativity, and challenge through hands-on learning in Science, Technology, Engineering, Arts, Maths, and Society.
+					{heroSubtitle}
 				</p>
 				<div class="hero-actions">
 					<a href="/programmes" class="btn-primary">Explore Programmes</a>
@@ -34,49 +43,32 @@ import SteamsTooltip from '../components/SteamsTooltip.astro';
 		<section class="pillars surface-container-low">
 			<div class="container">
 				<div class="pillar-grid">
-					<div class="pillar-card surface-container-lowest shadow-ambient">
-						<span class="pillar-number display-sm">01</span>
-						<h2 class="display-sm">Educational Programmes</h2>
-						<p class="body-md">From NZ Aquabots to Robocup Jr, we offer a wide range of engaging competitions and courses.</p>
-						<a href="/programmes" class="btn-tertiary">View All</a>
-					</div>
-					<div class="pillar-card surface-container-lowest shadow-ambient">
-						<span class="pillar-number display-sm">02</span>
-						<h2 class="display-sm">Community Events</h2>
-						<p class="body-md">Our festivals and workshops bring together young innovators and industry professionals.</p>
-						<a href="/events" class="btn-tertiary">Discover Events</a>
-					</div>
-					<div class="pillar-card surface-container-lowest shadow-ambient">
-						<span class="pillar-number display-sm">03</span>
-						<h2 class="display-sm">Learning Resources</h2>
-						<p class="body-md">Access <SteamsTooltip>STEAMS</SteamsTooltip> kits, digital guides, and professional development materials in our shop.</p>
-						<a href="/shop" class="btn-tertiary">Shop Now</a>
-					</div>
+					{pillars.map((pillar) => (
+						<div class="pillar-card surface-container-lowest shadow-ambient">
+							<span class="pillar-number display-sm">{pillar.number}</span>
+							<h2 class="display-sm">{pillar.title}</h2>
+							<p class="body-md">{pillar.description}</p>
+							<a href={pillar.link} class="btn-tertiary">View All</a>
+						</div>
+					))}
 				</div>
 			</div>
 		</section>
-		<section class="metrics">
-			<div class="container">
-				<div class="metrics-grid">
-					<div class="metric-tile">
-						<span class="display-sm">4+</span>
-						<span class="label-sm">Active Programmes</span>
-					</div>
-					<div class="metric-tile">
-						<span class="display-sm">5000+</span>
-						<span class="label-sm">Students Inspired</span>
-					</div>
-					<div class="metric-tile">
-						<span class="display-sm">2026</span>
-						<span class="label-sm">Next Festival</span>
-					</div>
-					<div class="metric-tile">
-						<span class="display-sm">1</span>
-						<span class="label-sm">Nelson Base</span>
+
+		{metrics.length > 0 && (
+			<section class="metrics">
+				<div class="container">
+					<div class="metrics-grid">
+						{metrics.map((metric) => (
+							<div class="metric-tile">
+								<span class="display-sm">{metric.value}</span>
+								<span class="label-sm">{metric.label}</span>
+							</div>
+						))}
 					</div>
 				</div>
-			</div>
-		</section>
+			</section>
+		)}
 
 		<section class="hubs">
 			<div class="container">

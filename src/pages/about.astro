@@ -2,6 +2,15 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getEntry, render } from 'astro:content';
+
+const about = await getEntry('about', 'about');
+const { title, subtitle, mission } = about?.data || {
+	title: "Building a culture of curiosity and innovation",
+	subtitle: "Who we are"
+};
+
+const { Content } = about ? await render(about) : { Content: null };
 ---
 
 <Layout title="About Us | Ministry of Inspiration">
@@ -9,21 +18,25 @@ import Footer from '../components/Footer.astro';
 	<main>
 		<section class="page-hero">
 			<div class="container">
-				<span class="label-md">Who we are</span>
-				<h1 class="display-lg">Building a culture of <span class="highlight">curiosity</span> and innovation</h1>
+				{subtitle && <span class="label-md">{subtitle}</span>}
+				<h1 class="display-lg">{title}</h1>
 			</div>
 		</section>
 
 		<section class="content-section">
 			<div class="container grid-2">
 				<div class="text-content">
-					<h2 class="display-sm">Our Mission</h2>
-					<p class="body-lg">
-						The Ministry of Inspiration is a Nelson-based charitable trust dedicated to inspiring young minds through STEAMS learning (Science, Technology, Engineering, Arts, Maths, and Society).
-					</p>
-					<p class="body-md">
-						We believe that every child should have the opportunity to explore their potential through hands-on, project-based learning. Our programmes are designed to be challenging yet accessible, fostering both critical thinking and creative problem-solving.
-					</p>
+					{mission && (
+						<>
+							<h2 class="display-sm">{mission.title}</h2>
+							<p class="body-lg">{mission.text}</p>
+						</>
+					)}
+					<div class="story-content content body-md">
+						{Content ? <Content /> : (
+							<p>The Ministry of Inspiration is a Nelson-based charitable trust dedicated to inspiring young minds through STEAMS learning.</p>
+						)}
+					</div>
 				</div>
 				<div class="visual-content surface-container-low shadow-ambient">
 					<!-- Visual placeholder -->

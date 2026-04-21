@@ -1,0 +1,30 @@
+{
+  "heroTitle": "Inspiring young minds through STEAMS learning",
+  "heroSubtitle": "The Ministry of Inspiration is a charitable trust that aims to inspire curiosity, creativity, and challenge through hands-on learning in Science, Technology, Engineering, Arts, Maths, and Society.",
+  "metrics": [
+    { "value": "4+", "label": "Active Programmes" },
+    { "value": "5000+", "label": "Students Inspired" },
+    { "value": "2026", "label": "Next Festival" },
+    { "value": "1", "label": "Nelson Base" }
+  ],
+  "pillars": [
+    {
+      "number": "01",
+      "title": "Educational Programmes",
+      "description": "From NZ Aquabots to Robocup Jr, we offer a wide range of engaging competitions and courses.",
+      "link": "/programmes"
+    },
+    {
+      "number": "02",
+      "title": "Community Events",
+      "description": "Our festivals and workshops bring together young innovators and industry professionals.",
+      "link": "/events"
+    },
+    {
+      "number": "03",
+      "title": "Learning Resources",
+      "description": "Access STEAMS kits, digital guides, and professional development materials in our shop.",
+      "link": "/shop"
+    }
+  ]
+}
