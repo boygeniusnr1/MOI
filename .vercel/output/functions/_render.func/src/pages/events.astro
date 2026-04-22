@@ -1,0 +1,189 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const events = await getCollection('events');
+---
+
+<Layout title="Events | Ministry of Inspiration">
+	<Header />
+	<main>
+		<section class="page-hero">
+			<div class="container">
+				<span class="label-md">What's On</span>
+				<h1 class="display-lg">Upcoming <span class="highlight">Events</span> & Festivals</h1>
+				<p class="body-lg">Join us for hands-on workshops, competitive challenges, and community festivals in Nelson and across New Zealand.</p>
+			</div>
+		</section>
+
+		<section class="events-section surface-container-low">
+			<div class="container">
+				<div class="events-grid">
+					{events.map((event) => (
+						<div class="event-card surface-container-lowest shadow-ambient">
+							<div class="event-image"></div>
+							<div class="event-content">
+								<span class="event-date label-sm">{event.data.date}</span>
+								<h3 class="display-sm">{event.data.title || event.id}</h3>
+								<p class="body-md">{event.data.description}</p>
+								<div class="event-footer">
+									<span class="event-location label-sm">{event.data.location}</span>
+									<a href={event.data.link} class="btn-tertiary">Learn More</a>
+								</div>
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<section class="newsletter-cta">
+			<div class="container">
+				<div class="cta-card shadow-ambient">
+					<h2 class="display-md">Don't miss a beat</h2>
+					<p class="body-lg">Subscribe to our newsletter to get notified about new events and early bird registrations.</p>
+					<a href="/signup" class="btn-secondary">Join Mailing List</a>
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	main {
+		padding-top: 100px;
+	}
+
+	.page-hero {
+		padding: 8rem 0 6rem;
+	}
+
+	.container {
+		width: 90%;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.highlight {
+		background-color: var(--secondary-container);
+		padding: 0 0.5rem;
+		border-radius: var(--radius-sm);
+	}
+
+	.page-hero p {
+		max-width: 600px;
+		margin-top: 2rem;
+		color: var(--on-surface-variant);
+	}
+
+	.events-section {
+		padding: 8rem 0;
+	}
+
+	.events-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 3rem;
+	}
+
+	.event-card {
+		border-radius: var(--radius-xl);
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		transition: transform 0.3s ease;
+	}
+
+	.event-card:hover {
+		transform: translateY(-8px);
+	}
+
+	.event-image {
+		height: 200px;
+		background-color: var(--surface-container-high);
+	}
+
+	.event-content {
+		padding: 2.5rem;
+		flex-grow: 1;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.event-date {
+		color: var(--primary);
+		margin-bottom: 1rem;
+		display: block;
+	}
+
+	.event-content h3 {
+		margin-bottom: 1rem;
+	}
+
+	.event-content p {
+		color: var(--on-surface-variant);
+		margin-bottom: 2rem;
+		flex-grow: 1;
+	}
+
+	.event-footer {
+		padding-top: 1.5rem;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		border-top: 0.5px solid rgba(64, 72, 76, 0.1);
+	}
+
+	.event-location {
+		color: var(--on-surface-variant);
+		opacity: 0.8;
+	}
+
+	.newsletter-cta {
+		padding: 8rem 0;
+	}
+
+	.cta-card {
+		padding: 6rem;
+		border-radius: var(--radius-xl);
+		background: linear-gradient(135deg, var(--primary), var(--primary-container));
+		color: var(--on-primary);
+		text-align: center;
+	}
+
+	.cta-card h2 {
+		margin-bottom: 1.5rem;
+	}
+
+	.cta-card p {
+		margin-bottom: 3rem;
+		max-width: 600px;
+		margin-left: auto;
+		margin-right: auto;
+		opacity: 0.9;
+	}
+
+	.cta-card .btn-secondary {
+		border-color: rgba(255, 255, 255, 0.3);
+		color: white;
+	}
+
+	@media (max-width: 1024px) {
+		.events-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.events-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.cta-card {
+			padding: 4rem 2rem;
+		}
+	}
+</style>

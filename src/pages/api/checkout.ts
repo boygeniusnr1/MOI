@@ -2,9 +2,16 @@ import Stripe from 'stripe';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
-const stripe = new Stripe(import.meta.env.STRIPE_SECRET_KEY);
+const STRIPE_SECRET_KEY = import.meta.env.STRIPE_SECRET_KEY;
+
+// Only initialize Stripe if the key exists to prevent build-time crashes
+const stripe = STRIPE_SECRET_KEY ? new Stripe(STRIPE_SECRET_KEY) : null;
 
 export const POST: APIRoute = async ({ request }) => {
+  if (!stripe) {
+    return new Response(JSON.stringify({ error: 'Stripe is not configured on the server.' }), { status: 500 });
+  }
+
   try {
     const body = await request.json();
     const items = body.items as { id: string, quantity: number }[];

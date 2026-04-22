@@ -1,0 +1,406 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SteamsTooltip from '../components/SteamsTooltip.astro';
+import { getEntry } from 'astro:content';
+
+const home = await getEntry('home', 'home');
+const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
+	heroTitle: "Inspiring young minds through STEAMS learning",
+	heroSubtitle: "The Ministry of Inspiration is a charitable trust that aims to inspire curiosity, creativity, and challenge through hands-on learning in Science, Technology, Engineering, Arts, Maths, and Society.",
+	metrics: [],
+	pillars: []
+};
+---
+
+<Layout title="Ministry of Inspiration">
+	<Header />
+	<main>
+		<section class="hero">
+			<div class="hero-content">
+				<h1 class="display-lg">{heroTitle}</h1>
+				<p class="body-lg">
+					{heroSubtitle}
+				</p>
+				<div class="hero-actions">
+					<a href="/programmes" class="btn-primary">Explore Programmes</a>
+					<a href="/about" class="btn-secondary">Learn More</a>
+				</div>
+			</div>
+			<div class="hero-visual">
+				<div class="blob blob-1"></div>
+				<div class="blob blob-2"></div>
+				<div class="card glass shadow-ambient">
+					<span class="label-md">Upcoming Event</span>
+					<h3 class="display-sm">Inspire Festival 2026</h3>
+					<p class="body-sm">Join us for a celebration of curiosity and innovation.</p>
+					<a href="/events/inspire-2026" class="btn-tertiary">Register Now</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="pillars surface-container-low">
+			<div class="container">
+				<div class="pillar-grid">
+					{pillars.map((pillar) => (
+						<div class="pillar-card surface-container-lowest shadow-ambient">
+							<span class="pillar-number display-sm">{pillar.number}</span>
+							<h2 class="display-sm">{pillar.title}</h2>
+							<p class="body-md">{pillar.description}</p>
+							<a href={pillar.link} class="btn-tertiary">View All</a>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		{metrics.length > 0 && (
+			<section class="metrics">
+				<div class="container">
+					<div class="metrics-grid">
+						{metrics.map((metric) => (
+							<div class="metric-tile">
+								<span class="display-sm">{metric.value}</span>
+								<span class="label-sm">{metric.label}</span>
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+		)}
+
+		<section class="hubs">
+			<div class="container">
+				<div class="hubs-layout">
+					<div class="hubs-content">
+						<span class="label-md">Our Base</span>
+						<h2 class="display-md">Based in Nelson</h2>
+						<p class="body-lg">The Ministry of Inspiration is proudly based in Nelson, serving as a central catalyst for <SteamsTooltip>STEAMS</SteamsTooltip> innovation across the region and beyond.</p>
+						<div class="hub-list">
+							<div class="hub-item">
+								<h3 class="headline-md">Nelson Headquarters</h3>
+								<p class="body-sm">Our main operational base where we design and deliver our flagship programmes.</p>
+							</div>
+							<div class="hub-item">
+								<h3 class="headline-md">National Reach</h3>
+								<p class="body-sm">While based in Nelson, our competitions and festivals attract students from all over New Zealand.</p>
+							</div>
+						</div>
+					</div>
+					<div class="hubs-visual surface-container-low">
+						<!-- Placeholder for a map or illustrative graphic -->
+						<div class="map-placeholder">
+							<div class="dot" style="top: 60%; left: 45%;"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="sponsors surface-container-lowest">
+			<div class="container">
+				<div class="sponsors-header">
+					<h2 class="display-sm">Supported by Visionaries</h2>
+					<p class="body-md">Our work is made possible through the generous support of our partners.</p>
+				</div>
+				<div class="sponsors-grid">
+					<!-- Placeholders for sponsor logos -->
+					<div class="sponsor-logo">Logo 1</div>
+					<div class="sponsor-logo">Logo 2</div>
+					<div class="sponsor-logo">Logo 3</div>
+					<div class="sponsor-logo">Logo 4</div>
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	main {
+		padding-top: 100px; /* Header space */
+	}
+
+	.hero {
+		min-height: 80vh;
+		display: grid;
+		grid-template-columns: 1.2fr 1fr;
+		align-items: center;
+		padding: 4rem 10%;
+		gap: 4rem;
+		overflow: hidden;
+	}
+
+	.hero-content {
+		z-index: 10;
+	}
+
+	.hero-content h1 {
+		margin-bottom: 2rem;
+	}
+
+	.hero-content .highlight {
+		background-color: var(--secondary-container);
+		padding: 0 0.5rem;
+		border-radius: var(--radius-sm);
+	}
+
+	.hero-content p {
+		margin-bottom: 3rem;
+		max-width: 600px;
+		color: var(--on-surface-variant);
+	}
+
+	.hero-actions {
+		display: flex;
+		gap: 1.5rem;
+	}
+
+	.hero-visual {
+		position: relative;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.blob {
+		position: absolute;
+		border-radius: 50%;
+		filter: blur(80px);
+		z-index: 1;
+	}
+
+	.blob-1 {
+		width: 400px;
+		height: 400px;
+		background: linear-gradient(135deg, var(--primary), var(--primary-container));
+		top: -10%;
+		right: -10%;
+		opacity: 0.4;
+	}
+
+	.blob-2 {
+		width: 300px;
+		height: 300px;
+		background: var(--tertiary);
+		bottom: 10%;
+		left: 0;
+		opacity: 0.2;
+	}
+
+	.hero-visual .card {
+		padding: 2.5rem;
+		border-radius: var(--radius-xl);
+		z-index: 10;
+		max-width: 350px;
+		margin-left: auto;
+		transform: rotate(2deg);
+	}
+
+	.hero-visual .card .label-md {
+		color: var(--primary);
+		display: block;
+		margin-bottom: 1rem;
+	}
+
+	.hero-visual .card h3 {
+		margin-bottom: 1rem;
+	}
+
+	.hero-visual .card p {
+		margin-bottom: 2rem;
+		color: var(--on-surface-variant);
+	}
+
+	.metrics {
+		padding: 4rem 0;
+	}
+
+	.metrics-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 2rem;
+	}
+
+	.metric-tile {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 2rem;
+	}
+
+	.metric-tile span:first-child {
+		color: var(--secondary);
+		font-weight: 800;
+	}
+
+	.metric-tile span:last-child {
+		color: var(--on-surface-variant);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+
+	.pillars {
+		padding: 8rem 0;
+	}
+
+	.container {
+		width: 90%;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.pillar-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2rem;
+	}
+
+	.pillar-card {
+		padding: 3rem;
+		border-radius: var(--radius-xl);
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		transition: transform 0.3s ease;
+	}
+
+	.pillar-card:hover {
+		transform: translateY(-10px);
+	}
+
+	.pillar-number {
+		color: var(--secondary);
+		opacity: 0.8;
+	}
+
+	.hubs {
+		padding: 8rem 0;
+	}
+
+	.hubs-layout {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6rem;
+		align-items: center;
+	}
+
+	.hubs-content h2 {
+		margin: 1rem 0 2rem;
+	}
+
+	.hubs-content p {
+		margin-bottom: 3rem;
+		color: var(--on-surface-variant);
+	}
+
+	.hub-list {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.hub-item {
+		padding-left: 1.5rem;
+		border-left: 2px solid var(--outline-variant);
+	}
+
+	.hub-item h3 {
+		margin-bottom: 0.5rem;
+	}
+
+	.hubs-visual {
+		height: 500px;
+		border-radius: var(--radius-xl);
+		position: relative;
+	}
+
+	.map-placeholder {
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(circle at center, var(--outline-variant) 1px, transparent 1px);
+		background-size: 20px 20px;
+		opacity: 0.3;
+	}
+
+	.dot {
+		position: absolute;
+		width: 12px;
+		height: 12px;
+		background-color: var(--primary);
+		border-radius: 50%;
+		box-shadow: 0 0 0 8px rgba(0, 103, 130, 0.1);
+	}
+
+	.sponsors {
+		padding: 6rem 0;
+		text-align: center;
+	}
+
+	.sponsors-header h2 {
+		margin-bottom: 1rem;
+	}
+
+	.sponsors-header p {
+		margin-bottom: 4rem;
+		color: var(--on-surface-variant);
+	}
+
+	.sponsors-grid {
+		display: flex;
+		justify-content: center;
+		gap: 4rem;
+		flex-wrap: wrap;
+		opacity: 0.6;
+	}
+
+	.sponsor-logo {
+		font-family: 'Plus Jakarta Sans', sans-serif;
+		font-weight: 700;
+		color: var(--on-surface-variant);
+	}
+
+	@media (max-width: 1024px) {
+		.hero {
+			grid-template-columns: 1fr;
+			padding: 4rem 5%;
+			text-align: center;
+		}
+
+		.hero-content p {
+			margin-left: auto;
+			margin-right: auto;
+		}
+
+		.hero-actions {
+			justify-content: center;
+		}
+
+		.hero-visual {
+			min-height: 400px;
+		}
+
+		.hero-visual .card {
+			margin: 0 auto;
+			transform: none;
+		}
+
+		.metrics-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.pillar-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.hubs-layout {
+			grid-template-columns: 1fr;
+			gap: 4rem;
+		}
+
+		.hubs-visual {
+			height: 300px;
+		}
+	}
+</style>

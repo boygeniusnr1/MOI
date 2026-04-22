@@ -1,0 +1,157 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Sign Up | Ministry of Inspiration">
+	<Header />
+	<main>
+		<section class="signup-container">
+			<div class="signup-card surface-container-lowest shadow-ambient">
+				<div class="signup-header">
+					<span class="label-md">Join the Movement</span>
+					<h1 class="display-md">Stay <span class="highlight">Inspired</span></h1>
+					<p class="body-md">Get the latest news on workshops, competitions, and educational resources delivered to your inbox.</p>
+				</div>
+				
+				<form class="signup-form">
+					<div class="form-group">
+						<label for="name" class="label-sm">Name</label>
+						<input type="text" id="name" name="name" placeholder="Your Name" required />
+					</div>
+					<div class="form-group">
+						<label for="email" class="label-sm">Email</label>
+						<input type="email" id="email" name="email" placeholder="your@email.com" required />
+					</div>
+					<div class="form-group checkbox-group">
+						<input type="checkbox" id="newsletter" name="newsletter" checked />
+						<label for="newsletter" class="body-sm">I want to receive the monthly newsletter</label>
+					</div>
+					<div class="form-group checkbox-group">
+						<input type="checkbox" id="events" name="events" />
+						<label for="events" class="body-sm">Notify me about upcoming events in my region</label>
+					</div>
+					<button type="submit" class="btn-primary">Subscribe Now</button>
+				</form>
+				
+				<p class="footer-text body-sm">
+					We respect your privacy. Unsubscribe at any time.
+				</p>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	main {
+		padding-top: 100px;
+		min-height: 100vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: var(--surface-container-low);
+	}
+
+	.signup-container {
+		width: 100%;
+		max-width: 500px;
+		padding: 2rem;
+	}
+
+	.signup-card {
+		padding: 4rem;
+		border-radius: var(--radius-xl);
+	}
+
+	.signup-header {
+		text-align: center;
+		margin-bottom: 3rem;
+	}
+
+	.signup-header .label-md {
+		color: var(--primary);
+		margin-bottom: 1rem;
+		display: block;
+	}
+
+	.signup-header h1 {
+		margin-bottom: 1rem;
+	}
+
+	.signup-header .highlight {
+		background-color: var(--secondary-container);
+		padding: 0 0.25rem;
+		border-radius: var(--radius-sm);
+	}
+
+	.signup-header p {
+		color: var(--on-surface-variant);
+	}
+
+	.signup-form {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+
+	.form-group {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.form-group label {
+		color: var(--on-surface-variant);
+	}
+
+	.form-group input[type="text"],
+	.form-group input[type="email"] {
+		background-color: var(--surface-container-low);
+		border: none;
+		border-bottom: 2px solid transparent;
+		padding: 1rem;
+		border-radius: var(--radius-md) var(--radius-md) 0 0;
+		font-family: 'Manrope', sans-serif;
+		font-size: var(--body-md);
+		color: var(--on-surface);
+		transition: all 0.3s ease;
+	}
+
+	.form-group input:focus {
+		outline: none;
+		border-bottom-color: var(--primary);
+		background-color: var(--surface-container-high);
+	}
+
+	.checkbox-group {
+		flex-direction: row;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.checkbox-group input {
+		width: 20px;
+		height: 20px;
+		accent-color: var(--primary);
+	}
+
+	.btn-primary {
+		width: 100%;
+		margin-top: 1rem;
+	}
+
+	.footer-text {
+		text-align: center;
+		margin-top: 2rem;
+		color: var(--on-surface-variant);
+		opacity: 0.7;
+	}
+
+	@media (max-width: 480px) {
+		.signup-card {
+			padding: 2.5rem 1.5rem;
+		}
+	}
+</style>

@@ -1,0 +1,189 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Contact Us | Ministry of Inspiration">
+	<Header />
+	<main>
+		<section class="page-hero">
+			<div class="container">
+				<span class="label-md">Get in touch</span>
+				<h1 class="display-lg">Let's start a <span class="highlight">conversation</span></h1>
+				<p class="body-lg">Have questions about our programmes or want to get involved? We'd love to hear from you.</p>
+			</div>
+		</section>
+
+		<section class="contact-section surface-container-low">
+			<div class="container grid-2">
+				<div class="contact-info">
+					<div class="info-block">
+						<h3 class="display-sm">Headquarters</h3>
+						<p class="body-md">Nelson, New Zealand</p>
+					</div>
+					<div class="info-block">
+						<h3 class="display-sm">Email</h3>
+						<a href="mailto:admin@ministryofinspiration.org" class="body-md">admin@ministryofinspiration.org</a>
+					</div>
+					<div class="info-block">
+						<h3 class="display-sm">Social</h3>
+						<div class="social-links">
+							<a href="#" class="btn-tertiary">Facebook</a>
+							<a href="#" class="btn-tertiary">Instagram</a>
+							<a href="#" class="btn-tertiary">LinkedIn</a>
+						</div>
+					</div>
+				</div>
+
+				<div class="contact-form-container surface-container-lowest shadow-ambient">
+					<form class="contact-form">
+						<div class="form-group">
+							<label for="name" class="label-sm">Full Name</label>
+							<input type="text" id="name" name="name" placeholder="John Doe" required />
+						</div>
+						<div class="form-group">
+							<label for="email" class="label-sm">Email Address</label>
+							<input type="email" id="email" name="email" placeholder="john@example.com" required />
+						</div>
+						<div class="form-group">
+							<label for="subject" class="label-sm">Subject</label>
+							<select id="subject" name="subject">
+								<option value="general">General Inquiry</option>
+								<option value="programmes">Programmes</option>
+								<option value="sponsorship">Sponsorship</option>
+								<option value="volunteer">Volunteering</option>
+							</select>
+						</div>
+						<div class="form-group">
+							<label for="message" class="label-sm">Message</label>
+							<textarea id="message" name="message" rows="5" placeholder="How can we help?" required></textarea>
+						</div>
+						<button type="submit" class="btn-primary">Send Message</button>
+					</form>
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	main {
+		padding-top: 100px;
+	}
+
+	.page-hero {
+		padding: 8rem 0 6rem;
+	}
+
+	.container {
+		width: 90%;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.highlight {
+		background-color: var(--secondary-container);
+		padding: 0 0.5rem;
+		border-radius: var(--radius-sm);
+	}
+
+	.grid-2 {
+		display: grid;
+		grid-template-columns: 1fr 1.2fr;
+		gap: 8rem;
+		align-items: start;
+	}
+
+	.contact-section {
+		padding: 8rem 0;
+	}
+
+	.contact-info {
+		display: flex;
+		flex-direction: column;
+		gap: 4rem;
+	}
+
+	.info-block h3 {
+		margin-bottom: 1rem;
+		color: var(--primary);
+	}
+
+	.info-block p,
+	.info-block a {
+		color: var(--on-surface-variant);
+		text-decoration: none;
+	}
+
+	.info-block a:hover {
+		color: var(--primary);
+	}
+
+	.social-links {
+		display: flex;
+		gap: 1.5rem;
+		margin-top: 1rem;
+	}
+
+	.contact-form-container {
+		padding: 4rem;
+		border-radius: var(--radius-xl);
+	}
+
+	.contact-form {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+
+	.form-group {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.form-group label {
+		color: var(--on-surface-variant);
+	}
+
+	.form-group input,
+	.form-group select,
+	.form-group textarea {
+		background-color: var(--surface-container-low);
+		border: none;
+		border-bottom: 2px solid transparent;
+		padding: 1rem;
+		border-radius: var(--radius-md) var(--radius-md) 0 0;
+		font-family: 'Manrope', sans-serif;
+		font-size: var(--body-md);
+		color: var(--on-surface);
+		transition: all 0.3s ease;
+	}
+
+	.form-group input:focus,
+	.form-group select:focus,
+	.form-group textarea:focus {
+		outline: none;
+		border-bottom-color: var(--primary);
+		background-color: var(--surface-container-high);
+	}
+
+	.form-group input::placeholder,
+	.form-group textarea::placeholder {
+		color: var(--on-surface-variant);
+		opacity: 0.5;
+	}
+
+	@media (max-width: 1024px) {
+		.grid-2 {
+			grid-template-columns: 1fr;
+			gap: 6rem;
+		}
+
+		.contact-form-container {
+			padding: 2.5rem;
+		}
+	}
+</style>
