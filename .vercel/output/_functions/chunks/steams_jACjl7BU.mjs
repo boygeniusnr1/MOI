@@ -1,7 +1,7 @@
-import { c as createComponent } from './astro-component_C4YbW9oT.mjs';
+import { c as createComponent } from './astro-component_uudHJXOg.mjs';
 import 'piccolore';
-import { r as renderComponent, b as renderTemplate, m as maybeRenderHead } from './entrypoint_DZH-0UwS.mjs';
-import { $ as $$Layout, a as $$Header, b as $$Footer } from './Footer_Zwd7cgG3.mjs';
+import { r as renderComponent, b as renderTemplate, m as maybeRenderHead } from './entrypoint_DT2uUKY2.mjs';
+import { $ as $$Layout, a as $$Header, b as $$Footer } from './Footer_DLAYAXuS.mjs';
 
 const $$Steams = createComponent(($$result, $$props, $$slots) => {
   return renderTemplate`${renderComponent($$result, "Layout", $$Layout, { "title": "STEAMS | Ministry of Inspiration", "data-astro-cid-liam3bbk": true }, { "default": ($$result2) => renderTemplate` ${renderComponent($$result2, "Header", $$Header, { "data-astro-cid-liam3bbk": true })} ${maybeRenderHead()}<main data-astro-cid-liam3bbk> <section class="programme-hero" data-astro-cid-liam3bbk> <div class="container" data-astro-cid-liam3bbk> <nav class="breadcrumb label-sm" data-astro-cid-liam3bbk> <a href="/programmes" data-astro-cid-liam3bbk>Programmes</a> / STEAMS

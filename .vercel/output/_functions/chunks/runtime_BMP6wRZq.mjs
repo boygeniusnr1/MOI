@@ -1,8 +1,8 @@
 import { escape } from 'html-escaper';
 import { Traverse } from 'neotraverse/modern';
 import * as z from 'zod/v4';
-import { f as renderElement, g as generateCspDigest, s as spreadAttributes, u as unescapeHTML, b as renderTemplate, h as removeBase, i as isRemotePath, A as AstroError, R as RenderUndefinedEntryError, U as UnknownContentCollectionError, p as prependForwardSlash, j as createHeadAndContent, r as renderComponent } from './entrypoint_DZH-0UwS.mjs';
-import { c as createComponent } from './astro-component_C4YbW9oT.mjs';
+import { f as renderElement, g as generateCspDigest, s as spreadAttributes, u as unescapeHTML, b as renderTemplate, h as removeBase, i as isRemotePath, A as AstroError, R as RenderUndefinedEntryError, U as UnknownContentCollectionError, p as prependForwardSlash, j as createHeadAndContent, r as renderComponent } from './entrypoint_DT2uUKY2.mjs';
+import { c as createComponent } from './astro-component_uudHJXOg.mjs';
 import 'clsx';
 import { V as VALID_INPUT_FORMATS } from './consts_Bd-1c2lz.mjs';
 import 'piccolore';
@@ -268,7 +268,7 @@ const CONTENT_LAYER_IMAGE_REGEX = /__ASTRO_IMAGE_="([^"]+)"/g;
 async function updateImageReferencesInBody(html, fileName) {
   const { default: imageAssetMap } = await import('./content-assets_DleWbedO.mjs');
   const imageObjects = /* @__PURE__ */ new Map();
-  const { getImage } = await import('./_virtual_astro_get-image_BmiLtD_1.mjs');
+  const { getImage } = await import('./_virtual_astro_get-image_DUexqKcy.mjs');
   for (const [_full, imagePath] of html.matchAll(CONTENT_LAYER_IMAGE_REGEX)) {
     try {
       const decodedImagePath = JSON.parse(imagePath.replaceAll("&#x22;", '"'));
@@ -332,7 +332,7 @@ async function renderEntry(entry) {
   }
   if (entry.deferredRender) {
     try {
-      const { default: contentModules } = await import('./content-modules_DVaDPGll.mjs');
+      const { default: contentModules } = await import('./content-modules_DUkHs2oy.mjs');
       const renderEntryImport = contentModules.get(entry.filePath);
       return render({
         collection: "",

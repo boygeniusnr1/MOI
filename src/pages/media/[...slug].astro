@@ -16,6 +16,10 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { Content } = await render(article);
+
+const displayDate = article.data.date instanceof Date 
+	? article.data.date 
+	: new Date(article.data.date);
 ---
 
 <Layout title={`${article.data.title} | MOI Media`}>
@@ -26,7 +30,7 @@ const { Content } = await render(article);
 				<div class="container">
 					<div class="article-meta">
 						<a href="/media" class="btn-tertiary back-link">← Back to Media</a>
-						<span class="label-md">{article.data.date.toLocaleDateString('en-NZ', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+						<span class="label-md">{displayDate.toLocaleDateString('en-NZ', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
 					</div>
 					<h1 class="display-md">{article.data.title}</h1>
 					<p class="body-lg description">{article.data.description}</p>

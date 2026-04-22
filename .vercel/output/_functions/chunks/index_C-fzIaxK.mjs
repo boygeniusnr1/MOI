@@ -1,9 +1,9 @@
-import { c as createComponent } from './astro-component_C4YbW9oT.mjs';
+import { c as createComponent } from './astro-component_uudHJXOg.mjs';
 import 'piccolore';
-import { m as maybeRenderHead, e as renderSlot, b as renderTemplate, r as renderComponent, c as addAttribute } from './entrypoint_DZH-0UwS.mjs';
-import { $ as $$Layout, a as $$Header, b as $$Footer } from './Footer_Zwd7cgG3.mjs';
+import { m as maybeRenderHead, e as renderSlot, b as renderTemplate, r as renderComponent, c as addAttribute } from './entrypoint_DT2uUKY2.mjs';
+import { $ as $$Layout, a as $$Header, b as $$Footer } from './Footer_DLAYAXuS.mjs';
 import 'clsx';
-import { g as getEntry } from './_astro_content_DkFarZp7.mjs';
+import { g as getEntry } from './_astro_content_BTsT1Gxd.mjs';
 
 const $$SteamsTooltip = createComponent(($$result, $$props, $$slots) => {
   return renderTemplate`${maybeRenderHead()}<span class="steams-tooltip-container" data-astro-cid-43ph2nhq> ${renderSlot($$result, $$slots["default"], renderTemplate`STEAMS`)} <span class="steams-tooltip" data-astro-cid-43ph2nhq> <strong data-astro-cid-43ph2nhq>S</strong>cience,

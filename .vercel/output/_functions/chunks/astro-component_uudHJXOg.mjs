@@ -1,4 +1,4 @@
-import { A as AstroError, I as InvalidComponentArgs } from './entrypoint_DZH-0UwS.mjs';
+import { A as AstroError, I as InvalidComponentArgs } from './entrypoint_DT2uUKY2.mjs';
 
 function validateArgs(args) {
   if (args.length !== 3) return false;

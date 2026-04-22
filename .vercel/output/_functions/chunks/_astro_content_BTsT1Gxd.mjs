@@ -1,4 +1,4 @@
-import { c as createGetEntry, a as createGetCollection } from './runtime_C4osIkQq.mjs';
+import { c as createGetEntry, a as createGetCollection } from './runtime_BMP6wRZq.mjs';
 
 // astro-head-inject
 

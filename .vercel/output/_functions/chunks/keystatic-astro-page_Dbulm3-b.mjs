@@ -1,6 +1,6 @@
-import { c as createComponent } from './astro-component_C4YbW9oT.mjs';
+import { c as createComponent } from './astro-component_uudHJXOg.mjs';
 import 'piccolore';
-import { r as renderComponent, b as renderTemplate } from './entrypoint_DZH-0UwS.mjs';
+import { r as renderComponent, b as renderTemplate } from './entrypoint_DT2uUKY2.mjs';
 
 const prerender = false;
 const $$KeystaticAstroPage = createComponent(($$result, $$props, $$slots) => {

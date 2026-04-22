@@ -1,4 +1,4 @@
-import { t as typeHandlers, q as types, A as AstroError, N as NoImageMetadata, v as FailedToFetchRemoteImageDimensions, a as isRemoteAllowed, w as RemoteImageNotAllowed, x as joinPaths, E as ExpectedImage, i as isRemotePath, L as LocalImageUsedWrongly, y as MissingImageDimension, z as UnsupportedImageFormat, B as IncompatibleDescriptorOptions, C as UnsupportedImageConversion, D as InvalidImageService, G as ExpectedImageOptions, H as ExpectedNotESMImage } from './entrypoint_DZH-0UwS.mjs';
+import { t as typeHandlers, q as types, A as AstroError, N as NoImageMetadata, v as FailedToFetchRemoteImageDimensions, a as isRemoteAllowed, w as RemoteImageNotAllowed, x as joinPaths, E as ExpectedImage, i as isRemotePath, L as LocalImageUsedWrongly, y as MissingImageDimension, z as UnsupportedImageFormat, B as IncompatibleDescriptorOptions, C as UnsupportedImageConversion, D as InvalidImageService, G as ExpectedImageOptions, H as ExpectedNotESMImage } from './entrypoint_DT2uUKY2.mjs';
 import { D as DEFAULT_OUTPUT_FORMAT, a as VALID_SUPPORTED_FORMATS, b as DEFAULT_HASH_PROPS } from './consts_Bd-1c2lz.mjs';
 
 function isESMImportedImage(src) {
@@ -499,7 +499,7 @@ async function getConfiguredImageService() {
   if (!globalThis?.astroAsset?.imageService) {
     const { default: service } = await import(
       // @ts-expect-error
-      './sharp_CIaaVW_i.mjs'
+      './sharp_BZMh1asy.mjs'
     ).catch((e) => {
       const error = new AstroError(InvalidImageService);
       error.cause = e;

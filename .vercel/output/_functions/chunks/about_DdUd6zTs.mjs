@@ -1,5 +1,5 @@
 async function getMod() {
-						return import('./about_DeyQdQ21.mjs');
+						return import('./about_DLo5TLsc.mjs');
 					}
 					const collectedLinks = [];
 					const collectedStyles = [];

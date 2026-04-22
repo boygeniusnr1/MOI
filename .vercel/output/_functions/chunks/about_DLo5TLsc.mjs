@@ -1,10 +1,10 @@
-import { c as createComponent } from './astro-component_C4YbW9oT.mjs';
+import { c as createComponent } from './astro-component_uudHJXOg.mjs';
 import 'piccolore';
-import { l as isHTMLString, r as renderComponent, b as renderTemplate, u as unescapeHTML, j as createHeadAndContent } from './entrypoint_DZH-0UwS.mjs';
+import { l as isHTMLString, r as renderComponent, b as renderTemplate, u as unescapeHTML, j as createHeadAndContent } from './entrypoint_DT2uUKY2.mjs';
 import Markdoc from '@markdoc/markdoc';
-import { b as renderUniqueStylesheet, d as renderScriptElement } from './runtime_C4osIkQq.mjs';
+import { b as renderUniqueStylesheet, d as renderScriptElement } from './runtime_BMP6wRZq.mjs';
 import Slugger from 'github-slugger';
-import { $ as $$Image } from './_astro_assets_D32yc2sq.mjs';
+import { $ as $$Image } from './_astro_assets_CGyXRfrW.mjs';
 
 function renderTreeNodeToFactoryResult(result, treeNode) {
   if (Array.isArray(treeNode)) {

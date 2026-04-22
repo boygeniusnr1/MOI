@@ -1,8 +1,8 @@
-import { c as createComponent } from './astro-component_C4YbW9oT.mjs';
+import { c as createComponent } from './astro-component_uudHJXOg.mjs';
 import 'piccolore';
-import { d as createRenderInstruction, r as renderComponent, b as renderTemplate, m as maybeRenderHead, c as addAttribute } from './entrypoint_DZH-0UwS.mjs';
-import { $ as $$Layout, a as $$Header, b as $$Footer } from './Footer_Zwd7cgG3.mjs';
-import { a as getCollection } from './_astro_content_DkFarZp7.mjs';
+import { d as createRenderInstruction, r as renderComponent, b as renderTemplate, m as maybeRenderHead, c as addAttribute } from './entrypoint_DT2uUKY2.mjs';
+import { $ as $$Layout, a as $$Header, b as $$Footer } from './Footer_DLAYAXuS.mjs';
+import { a as getCollection } from './_astro_content_BTsT1Gxd.mjs';
 
 async function renderScript(result, id) {
   const inlined = result.inlinedScripts.get(id);

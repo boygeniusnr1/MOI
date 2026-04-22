@@ -1,6 +1,6 @@
-import { c as createComponent } from './astro-component_C4YbW9oT.mjs';
+import { c as createComponent } from './astro-component_uudHJXOg.mjs';
 import 'piccolore';
-import { c as addAttribute, k as renderHead, e as renderSlot, b as renderTemplate, m as maybeRenderHead } from './entrypoint_DZH-0UwS.mjs';
+import { c as addAttribute, k as renderHead, e as renderSlot, b as renderTemplate, m as maybeRenderHead } from './entrypoint_DT2uUKY2.mjs';
 import 'clsx';
 
 const $$Layout = createComponent(($$result, $$props, $$slots) => {
