@@ -1,9 +1,17 @@
 import { config, fields, collection, singleton } from '@keystatic/core';
 
 export default config({
-  storage: {
-    kind: 'local',
-  },
+  storage: import.meta.env.PROD 
+    ? {
+        kind: 'github',
+        repo: {
+          owner: 'boygeniusnr1',
+          name: 'MOI'
+        }
+      }
+    : {
+        kind: 'local',
+      },
   collections: {
     media: collection({
       label: 'Media (News & Articles)',
