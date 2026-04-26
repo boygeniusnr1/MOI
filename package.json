@@ -1,5 +1,5 @@
 {
-  "name": "",
+  "name": "moi",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -23,8 +23,5 @@
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "stripe": "^22.0.2"
-  },
-  "overrides": {
-    "astro": "^5.18.1"
   }
 }
