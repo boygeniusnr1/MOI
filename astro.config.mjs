@@ -7,7 +7,7 @@ import markdoc from '@astrojs/markdoc';
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.SITE || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://moi-nine-psi.vercel.app/'),
+  site: 'https://moi-nine-psi.vercel.app',
   output: 'server',
   adapter: vercel({
     webAnalytics: { enabled: true },

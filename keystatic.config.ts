@@ -1,14 +1,14 @@
 import { config, fields, collection, singleton } from '@keystatic/core';
 
 export default config({
-  storage: import.meta.env.PROD 
+  storage: import.meta.env.PROD || import.meta.env.VERCEL === '1'
     ? {
         kind: 'github',
         repo: {
           owner: 'boygeniusnr1',
           name: 'MOI'
         },
-        clientId: import.meta.env.KEYSTATIC_GITHUB_CLIENT_ID,
+        clientId: 'Iv23li8fsd89NkNJKBHM',
       }
     : {
         kind: 'local',
