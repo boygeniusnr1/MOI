@@ -1,9 +1,7 @@
 import { config, fields, collection, singleton } from '@keystatic/core';
 
-const isProd = import.meta.env.PROD || !!import.meta.env.VERCEL;
-
 export default config({
-  storage: isProd
+  storage: import.meta.env.PROD || import.meta.env.VERCEL
     ? {
         kind: 'github',
         repo: {
@@ -11,7 +9,6 @@ export default config({
           name: 'MOI'
         },
         clientId: 'Iv23li8fsd89NkNJKBHM',
-        origin: 'https://moi-nine-psi.vercel.app',
       }
     : {
         kind: 'local',
