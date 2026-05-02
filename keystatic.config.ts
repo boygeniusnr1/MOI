@@ -9,6 +9,7 @@ export default config({
           name: 'MOI'
         },
         clientId: 'Iv23li8fsd89NkNJKBHM',
+        adminOrigin: 'https://moi-nine-psi.vercel.app',
       }
     : {
         kind: 'local',
