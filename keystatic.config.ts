@@ -7,7 +7,8 @@ export default config({
         repo: {
           owner: 'boygeniusnr1',
           name: 'MOI'
-        }
+        },
+        clientId: import.meta.env.KEYSTATIC_GITHUB_CLIENT_ID,
       }
     : {
         kind: 'local',
@@ -80,6 +81,7 @@ export default config({
     home: singleton({
       label: 'Home Page',
       path: 'src/content/pages/home',
+      format: { data: 'json' },
       schema: {
         heroTitle: fields.text({ label: 'Hero Title' }),
         heroSubtitle: fields.text({ label: 'Hero Subtitle', multiline: true }),
