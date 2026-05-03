@@ -1,4 +1,7 @@
 ---
+import facebookIcon from '../../facebook.svg?url';
+import twitterIcon from '../../twitter.svg?url';
+import instagramIcon from '../../instagram.svg?url';
 ---
 <footer class="footer surface-container-low">
   <div class="container">
@@ -6,12 +9,22 @@
       <div class="footer-brand">
         <a href="/" class="logo-link">
           <img src="/MOI-Logo.png" alt="Ministry of Inspiration Logo" class="logo-img" />
+          <span
+            class="logo-mobile-mask"
+            role="img"
+            aria-label="Ministry of Inspiration Logo"></span>
         </a>
         <p class="body-sm">Inspiring young minds to be curious, to grow and to be challenged through STEAMS learning. Based in Nelson, New Zealand.</p>
         <div class="social-links">
-          <a href="#" class="social-link">FB</a>
-          <a href="#" class="social-link">TW</a>
-          <a href="#" class="social-link">IG</a>
+          <a href="#" class="social-link" aria-label="Facebook">
+            <img src={facebookIcon} alt="" width="20" height="20" />
+          </a>
+          <a href="#" class="social-link" aria-label="X (Twitter)">
+            <img src={twitterIcon} alt="" width="20" height="20" />
+          </a>
+          <a href="#" class="social-link" aria-label="Instagram">
+            <img src={instagramIcon} alt="" width="20" height="20" />
+          </a>
         </div>
       </div>
       <div class="footer-nav">
@@ -72,6 +85,34 @@
   .logo-img {
     height: 40px;
     width: auto;
+    display: block;
+  }
+
+  .logo-mobile-mask {
+    display: none;
+  }
+
+  @media (max-width: 1024px) {
+    .logo-img {
+      display: none;
+    }
+
+    .logo-mobile-mask {
+      display: block;
+      height: 36px;
+      width: min(100%, 260px);
+      max-width: 100%;
+      background-color: var(--primary);
+      mask-image: url('/MOI-Logo-mobile.png');
+      mask-repeat: no-repeat;
+      mask-position: left center;
+      mask-size: contain;
+      mask-mode: alpha;
+      -webkit-mask-image: url('/MOI-Logo-mobile.png');
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: left center;
+      -webkit-mask-size: contain;
+    }
   }
 
   .footer-brand p {
@@ -95,9 +136,14 @@
     background-color: var(--primary);
     color: white;
     text-decoration: none;
-    font-size: 0.75rem;
-    font-weight: bold;
     transition: transform 0.2s ease;
+  }
+
+  .social-link img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
   }
 
   .social-link:hover {
@@ -147,7 +193,7 @@
 
   .footer-bottom {
     padding-top: 2rem;
-    border-top: 1px solid rgba(188, 200, 207, 0.15);
+    border-top: 1px solid var(--divider-subtle);
     text-align: center;
     color: var(--on-surface-variant);
     opacity: 0.8;

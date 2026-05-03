@@ -1,9 +1,14 @@
 ---
+import ThemeToggle from './ThemeToggle.astro';
 ---
 <header class="header glass shadow-ambient">
   <div class="container">
     <a href="/" class="logo-link">
       <img src="/MOI-Logo.png" alt="Ministry of Inspiration Logo" class="logo-img" />
+      <span
+        class="logo-mobile-mask"
+        role="img"
+        aria-label="Ministry of Inspiration Logo"></span>
     </a>
     <nav>
       <ul>
@@ -15,6 +20,7 @@
       </ul>
     </nav>
     <div class="actions">
+      <ThemeToggle />
       <a href="/signup" class="btn-primary">Sign Up</a>
     </div>
   </div>
@@ -39,6 +45,12 @@
     align-items: center;
   }
 
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
   .logo-link {
     display: flex;
     align-items: center;
@@ -48,12 +60,92 @@
   .logo-img {
     height: 35px;
     width: auto;
+    display: block;
+  }
+
+  /* Compact wordmark (fills less horizontal space while nav + actions stay visible) */
+  .logo-mobile-mask {
+    display: none;
   }
 
   nav ul {
     display: flex;
     list-style: none;
     gap: 2.5rem;
+  }
+
+  @media (max-width: 1024px) {
+    .logo-img {
+      display: none;
+    }
+
+    .logo-mobile-mask {
+      display: block;
+      height: 30px;
+      width: min(28vw, 200px);
+      max-width: 100%;
+      background-color: var(--primary);
+      mask-image: url('/MOI-Logo-mobile.png');
+      mask-repeat: no-repeat;
+      mask-position: left center;
+      mask-size: contain;
+      mask-mode: alpha;
+      -webkit-mask-image: url('/MOI-Logo-mobile.png');
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: left center;
+      -webkit-mask-size: contain;
+    }
+
+    nav ul {
+      gap: 1.25rem;
+    }
+
+    .header {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header {
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+      width: min(90%, calc(100vw - 1rem));
+    }
+
+    .container {
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    /* Let the wordmark shrink so toggle + Sign Up stay on-screen */
+    .logo-link {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .logo-mobile-mask {
+      display: block;
+      height: 28px;
+      /* Empty span has no intrinsic width — mask needs explicit dimensions */
+      width: clamp(72px, 32vw, 124px);
+      flex-shrink: 0;
+    }
+
+    .actions {
+      flex-shrink: 0;
+      gap: 0.35rem;
+    }
+
+    .actions .btn-primary {
+      padding: 0.45rem 0.65rem;
+      font-size: var(--label-sm);
+      letter-spacing: 0.04em;
+    }
+
+    nav {
+      display: none;
+    }
   }
 
   nav a {
@@ -82,11 +174,5 @@
 
   nav a:hover::after {
     width: 100%;
-  }
-
-  @media (max-width: 768px) {
-    nav {
-      display: none;
-    }
   }
 </style>

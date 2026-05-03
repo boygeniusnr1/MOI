@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 
 :root {
+  color-scheme: light;
+
   --primary: #4BAFD5;
   --primary-container: #71c5e4;
   --on-primary: #ffffff;
@@ -25,6 +27,13 @@
   --error: #ba1a1a;
   --error-container: #ffdad6;
 
+  --ghost-border: rgba(188, 200, 207, 0.35);
+  --divider-subtle: rgba(188, 200, 207, 0.15);
+  --glass-bg: rgba(245, 250, 254, 0.8);
+  --glass-border-top: rgba(64, 72, 76, 0.1);
+  --shadow-ambient-color: rgba(23, 28, 31, 0.06);
+  --btn-primary-hover-shadow: rgba(75, 175, 213, 0.2);
+
   --display-lg: 3.5rem;
   --display-md: 2.5rem;
   --display-sm: 1.75rem;
@@ -44,6 +53,30 @@
   --radius-xl: 0.75rem;
   --radius-md: 0.5rem;
   --radius-sm: 0.125rem;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --surface: #121920;
+  --on-surface: #e7eef4;
+  --on-surface-variant: #a9b8c4;
+
+  --surface-container-low: #1c252e;
+  --surface-container-lowest: #171f27;
+  --surface-container-high: #263038;
+  --surface-container-highest: #323e49;
+
+  --outline-variant: #5c6870;
+  --error: #ffb4ab;
+  --error-container: #93000a;
+
+  --ghost-border: rgba(255, 255, 255, 0.14);
+  --divider-subtle: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(22, 29, 36, 0.85);
+  --glass-border-top: rgba(255, 255, 255, 0.08);
+  --shadow-ambient-color: rgba(0, 0, 0, 0.45);
+  --btn-primary-hover-shadow: rgba(75, 175, 213, 0.35);
 }
 
 * {
@@ -98,13 +131,13 @@ h1, h2, h3, h4, h5, h6, .display-font {
 .btn-primary:hover {
   background-color: var(--primary-container);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(75, 175, 213, 0.2);
+  box-shadow: 0 4px 12px var(--btn-primary-hover-shadow);
 }
 
 .btn-secondary {
   background: transparent;
   color: var(--on-surface);
-  border: 1px solid rgba(188, 200, 207, 0.15); /* Ghost Border */
+  border: 1px solid var(--ghost-border);
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-xl);
   font-family: 'Plus Jakarta Sans', sans-serif;
@@ -149,15 +182,28 @@ h1, h2, h3, h4, h5, h6, .display-font {
 }
 
 .glass {
-  background: rgba(245, 250, 254, 0.8);
+  background: var(--glass-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-top: 0.5px solid rgba(64, 72, 76, 0.1); /* Inner highlight */
+  border-top: 0.5px solid var(--glass-border-top);
 }
 
 .shadow-ambient {
-  box-shadow: 0 20px 40px rgba(23, 28, 31, 0.06);
+  box-shadow: 0 20px 40px var(--shadow-ambient-color);
 }
 
 .surface-container-low { background-color: var(--surface-container-low); }
 .surface-container-lowest { background-color: var(--surface-container-lowest); }
+
+/* Theme toggle icons follow preference before client scripts hydrate labels */
+.theme-toggle-icon {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+html[data-theme-preference='system'] .theme-toggle-icon--system,
+html[data-theme-preference='light'] .theme-toggle-icon--light,
+html[data-theme-preference='dark'] .theme-toggle-icon--dark {
+  display: flex;
+}

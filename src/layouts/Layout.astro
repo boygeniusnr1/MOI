@@ -12,6 +12,28 @@ const { title } = Astro.props;
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
+		<script is:inline>
+			(function () {
+				try {
+					var KEY = 'moi-theme';
+					var stored = localStorage.getItem(KEY);
+					var pref =
+						stored === 'light' || stored === 'dark' || stored === 'system'
+							? stored
+							: 'system';
+					var resolved =
+						pref === 'light' || pref === 'dark'
+							? pref
+							: window.matchMedia('(prefers-color-scheme: dark)').matches
+								? 'dark'
+								: 'light';
+					document.documentElement.dataset.themePreference = pref;
+					document.documentElement.dataset.theme = resolved;
+					document.documentElement.style.colorScheme =
+						resolved === 'dark' ? 'dark' : 'light';
+				} catch (e) {}
+			})();
+		</script>
 		<meta name="description" content="Ministry of Inspiration - Inspiring young minds through STEAMS learning." />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
