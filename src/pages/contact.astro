@@ -35,31 +35,12 @@ import Footer from '../components/Footer.astro';
 					</div>
 				</div>
 
-				<div class="contact-form-container surface-container-lowest shadow-ambient">
-					<form class="contact-form">
-						<div class="form-group">
-							<label for="name" class="label-sm">Full Name</label>
-							<input type="text" id="name" name="name" placeholder="John Doe" required />
-						</div>
-						<div class="form-group">
-							<label for="email" class="label-sm">Email Address</label>
-							<input type="email" id="email" name="email" placeholder="john@example.com" required />
-						</div>
-						<div class="form-group">
-							<label for="subject" class="label-sm">Subject</label>
-							<select id="subject" name="subject">
-								<option value="general">General Inquiry</option>
-								<option value="programmes">Programmes</option>
-								<option value="sponsorship">Sponsorship</option>
-								<option value="volunteer">Volunteering</option>
-							</select>
-						</div>
-						<div class="form-group">
-							<label for="message" class="label-sm">Message</label>
-							<textarea id="message" name="message" rows="5" placeholder="How can we help?" required></textarea>
-						</div>
-						<button type="submit" class="btn-primary">Send Message</button>
-					</form>
+				<div class="contact-cta-container surface-container-lowest shadow-ambient">
+					<h3 class="display-sm">Send us an email</h3>
+					<p class="body-md">The quickest way to reach us is via email. We aim to respond to all inquiries within 24-48 hours.</p>
+					<a href="mailto:info@ministryofinspiration.org" class="btn-primary email-btn">
+						Email Us
+					</a>
 				</div>
 			</div>
 		</section>
@@ -92,7 +73,7 @@ import Footer from '../components/Footer.astro';
 		display: grid;
 		grid-template-columns: 1fr 1.2fr;
 		gap: 8rem;
-		align-items: start;
+		align-items: center;
 	}
 
 	.contact-section {
@@ -126,53 +107,23 @@ import Footer from '../components/Footer.astro';
 		margin-top: 1rem;
 	}
 
-	.contact-form-container {
-		padding: 4rem;
+	.contact-cta-container {
+		padding: 5rem 4rem;
 		border-radius: var(--radius-xl);
-	}
-
-	.contact-form {
 		display: flex;
 		flex-direction: column;
 		gap: 2rem;
+		align-items: center;
+		text-align: center;
 	}
 
-	.form-group {
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-	}
-
-	.form-group label {
-		color: var(--on-surface-variant);
-	}
-
-	.form-group input,
-	.form-group select,
-	.form-group textarea {
-		background-color: var(--surface-container-low);
-		border: none;
-		border-bottom: 2px solid transparent;
-		padding: 1rem;
-		border-radius: var(--radius-md) var(--radius-md) 0 0;
-		font-family: 'Manrope', sans-serif;
-		font-size: var(--body-md);
-		color: var(--on-surface);
-		transition: all 0.3s ease;
-	}
-
-	.form-group input:focus,
-	.form-group select:focus,
-	.form-group textarea:focus {
-		outline: none;
-		border-bottom-color: var(--primary);
-		background-color: var(--surface-container-high);
-	}
-
-	.form-group input::placeholder,
-	.form-group textarea::placeholder {
-		color: var(--on-surface-variant);
-		opacity: 0.5;
+	.email-btn {
+		margin-top: 1rem;
+		padding: 1.5rem 4rem;
+		font-size: var(--label-lg);
+		width: fit-content;
+		text-decoration: none;
+		display: inline-block;
 	}
 
 	@media (max-width: 1024px) {
@@ -181,8 +132,8 @@ import Footer from '../components/Footer.astro';
 			gap: 6rem;
 		}
 
-		.contact-form-container {
-			padding: 2.5rem;
+		.contact-cta-container {
+			padding: 4rem 2.5rem;
 		}
 	}
 </style>
