@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import footerLogo from '../assets/MOI-Logo.png';
 import facebookIcon from '../../facebook.svg?url';
 import twitterIcon from '../../twitter.svg?url';
 import instagramIcon from '../../instagram.svg?url';
@@ -8,7 +10,7 @@ import instagramIcon from '../../instagram.svg?url';
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="/" class="logo-link">
-          <img src="/MOI-Logo.png" alt="Ministry of Inspiration Logo" class="logo-img" />
+          <Image src={footerLogo} alt="Ministry of Inspiration Logo" class="logo-img" loading="lazy" decoding="async" width={483} height={75} />
           <span
             class="logo-mobile-mask"
             role="img"
