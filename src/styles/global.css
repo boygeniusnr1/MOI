@@ -77,6 +77,19 @@
   --glass-border-top: rgba(255, 255, 255, 0.08);
   --shadow-ambient-color: rgba(0, 0, 0, 0.45);
   --btn-primary-hover-shadow: rgba(75, 175, 213, 0.35);
+
+  /*
+   * Light theme uses bright yellow containers (#fff176) with dark text.
+   * In dark mode, headings and tags still inherit --on-surface (light text),
+   * so leaving those tokens unchanged yields illegible light-on-neon-yellow.
+   */
+  --secondary: #ffe175;
+  --on-secondary: #1a1608;
+  --secondary-container: #4a3d12;
+  --on-secondary-container: #f5ebc8;
+
+  --tertiary: #e8b626;
+  --on-tertiary: #1a1608;
 }
 
 * {
@@ -194,6 +207,42 @@ h1, h2, h3, h4, h5, h6, .display-font {
 
 .surface-container-low { background-color: var(--surface-container-low); }
 .surface-container-lowest { background-color: var(--surface-container-lowest); }
+
+/*
+ * Page gutters: percentage-only width (90%) plus scrollbar/safe-area quirks often reads as content hugging one side on phones.
+ * Use padding-inline so margins stay symmetric at every breakpoint.
+ */
+html {
+  scrollbar-gutter: stable;
+}
+
+main .container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+  box-sizing: border-box;
+}
+
+footer .container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+  box-sizing: border-box;
+}
+
+main article .container {
+  max-width: 800px;
+}
+
+@media (max-width: 768px) {
+  main .container,
+  footer .container {
+    padding-inline: max(1rem, env(safe-area-inset-left, 0px))
+      max(1rem, env(safe-area-inset-right, 0px));
+  }
+}
 
 /* Theme toggle icons follow preference before client scripts hydrate labels */
 .theme-toggle-icon {

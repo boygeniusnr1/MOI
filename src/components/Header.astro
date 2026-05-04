@@ -10,14 +10,33 @@ import ThemeToggle from './ThemeToggle.astro';
         role="img"
         aria-label="Ministry of Inspiration Logo"></span>
     </a>
-    <nav>
-      <ul>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <ul class="nav-desktop">
         <li><a href="/programmes" class="label-md">Programmes</a></li>
         <li><a href="/events" class="label-md">Events</a></li>
         <li><a href="/media" class="label-md">Media</a></li>
         <li><a href="/shop" class="label-md">Shop</a></li>
         <li><a href="/about" class="label-md">About</a></li>
       </ul>
+
+      <div class="mobile-menu">
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="mobile-menu-trigger"
+          aria-expanded="false"
+          aria-controls="mobile-menu-panel"
+          aria-haspopup="dialog"
+          aria-label="Open menu"
+        >
+          <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
     </nav>
     <div class="actions">
       <ThemeToggle />
@@ -25,6 +44,130 @@ import ThemeToggle from './ThemeToggle.astro';
     </div>
   </div>
 </header>
+
+<div class="mobile-menu-backdrop" id="mobile-menu-backdrop" aria-hidden="true"></div>
+<div
+  id="mobile-menu-panel"
+  class="mobile-menu-panel"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site navigation"
+  aria-hidden="true"
+  inert
+>
+  <ul class="nav-mobile-list">
+    <li><a href="/programmes" class="label-md">Programmes</a></li>
+    <li><a href="/events" class="label-md">Events</a></li>
+    <li><a href="/media" class="label-md">Media</a></li>
+    <li><a href="/shop" class="label-md">Shop</a></li>
+    <li><a href="/about" class="label-md">About</a></li>
+  </ul>
+</div>
+
+<script is:inline>
+	(function () {
+		var mq = window.matchMedia('(max-width: 768px)');
+		var btn = document.getElementById('mobile-menu-btn');
+		var panel = document.getElementById('mobile-menu-panel');
+		var backdrop = document.getElementById('mobile-menu-backdrop');
+		var headerEl = document.querySelector('header.header');
+		if (!btn || !panel || !backdrop || !headerEl) return;
+
+		function menuIsOpen() {
+			return panel.classList.contains('is-open');
+		}
+
+		function focusables() {
+			var links = panel.querySelectorAll('a[href]');
+			return [btn].concat(Array.prototype.slice.call(links));
+		}
+
+		function setOpen(open) {
+			var isOpen = btn.getAttribute('aria-expanded') === 'true';
+			if (open === isOpen) return;
+
+			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+			btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+
+			panel.classList.toggle('is-open', open);
+			backdrop.classList.toggle('is-open', open);
+			headerEl.classList.toggle('header--menu-open', open);
+
+			panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+			backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+
+			if (open) {
+				panel.removeAttribute('inert');
+			} else {
+				panel.setAttribute('inert', '');
+			}
+
+			if (open) {
+				if (document.body.dataset.navScrollLock === undefined) {
+					document.body.dataset.navScrollLock = document.body.style.overflow || '';
+				}
+				document.body.style.overflow = 'hidden';
+				var first = panel.querySelector('a[href]');
+				if (first) window.requestAnimationFrame(function () { first.focus(); });
+			} else {
+				document.body.style.overflow = document.body.dataset.navScrollLock || '';
+				delete document.body.dataset.navScrollLock;
+				btn.focus();
+			}
+		}
+
+		function closeMenu() {
+			setOpen(false);
+		}
+
+		function toggleMenu() {
+			setOpen(btn.getAttribute('aria-expanded') !== 'true');
+		}
+
+		btn.addEventListener('click', function (e) {
+			e.stopPropagation();
+			toggleMenu();
+		});
+
+		backdrop.addEventListener('click', closeMenu);
+
+		panel.addEventListener('click', function (e) {
+			var a = e.target.closest('a[href]');
+			if (a) closeMenu();
+		});
+
+		document.addEventListener('keydown', function (e) {
+			if (!menuIsOpen()) return;
+			if (e.key === 'Escape') {
+				e.preventDefault();
+				closeMenu();
+				return;
+			}
+			if (e.key !== 'Tab') return;
+			var items = focusables();
+			if (items.length === 0) return;
+			var first = items[0];
+			var last = items[items.length - 1];
+			if (e.shiftKey) {
+				if (document.activeElement === first) {
+					e.preventDefault();
+					last.focus();
+				}
+			} else {
+				if (document.activeElement === last) {
+					e.preventDefault();
+					first.focus();
+				}
+			}
+		});
+
+		window.addEventListener('resize', function () {
+			if (!mq.matches) closeMenu();
+		});
+
+		document.addEventListener('astro:page-load', closeMenu);
+	})();
+</script>
 
 <style>
   .header {
@@ -36,13 +179,202 @@ import ThemeToggle from './ThemeToggle.astro';
     max-width: 1200px;
     padding: 0.75rem 2rem;
     border-radius: var(--radius-xl);
-    z-index: 1000;
+    z-index: 1100;
+    transition:
+      background-color 0.35s ease,
+      box-shadow 0.35s ease,
+      backdrop-filter 0.35s ease,
+      -webkit-backdrop-filter 0.35s ease;
+  }
+
+  .header.header--menu-open.glass {
+    background: color-mix(in srgb, var(--surface-container-lowest) 96%, transparent);
+    backdrop-filter: blur(32px) saturate(1.2);
+    -webkit-backdrop-filter: blur(32px) saturate(1.2);
+    border-top-color: var(--glass-border-top);
+    box-shadow:
+      0 12px 40px var(--shadow-ambient-color),
+      0 0 0 1px color-mix(in srgb, var(--outline-variant) 35%, transparent);
   }
 
   .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
+  }
+
+  .primary-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+
+  .mobile-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1080;
+    margin: 0;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    background: rgba(5, 9, 12, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      backdrop-filter 0.35s ease,
+      -webkit-backdrop-filter 0.35s ease;
+    pointer-events: none;
+  }
+
+  .mobile-menu-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  [data-theme='dark'] .mobile-menu-backdrop {
+    background: rgba(0, 0, 0, 0.78);
+  }
+
+  .mobile-menu-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--ghost-border);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--on-surface-variant);
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .mobile-menu-trigger .icon-close {
+    display: none;
+  }
+
+  .mobile-menu-trigger[aria-expanded='true'] .icon-menu {
+    display: none;
+  }
+
+  .mobile-menu-trigger[aria-expanded='true'] .icon-close {
+    display: block;
+  }
+
+  .mobile-menu-trigger:hover {
+    color: var(--primary);
+    border-color: var(--primary-container);
+    background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+
+  .mobile-menu-trigger:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .mobile-menu-panel {
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(88vw, 308px);
+    z-index: 1090;
+    padding-top: calc(max(env(safe-area-inset-top), 1rem) + 5.25rem);
+    padding-right: max(env(safe-area-inset-right), 1.25rem);
+    padding-bottom: max(env(safe-area-inset-bottom), 1.25rem);
+    padding-left: 1.25rem;
+    border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+    border: 1px solid var(--ghost-border);
+    border-right: none;
+    background: color-mix(in srgb, var(--surface-container-low) 88%, transparent);
+    backdrop-filter: blur(36px) saturate(1.35);
+    -webkit-backdrop-filter: blur(36px) saturate(1.35);
+    box-shadow:
+      -18px 0 48px rgba(0, 0, 0, 0.18),
+      0 0 0 1px color-mix(in srgb, var(--outline-variant) 28%, transparent);
+    transform: translateX(105%);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    outline: none;
+  }
+
+  .mobile-menu-panel.is-open {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  [data-theme='dark'] .mobile-menu-panel {
+    background: color-mix(in srgb, var(--surface-container-low) 82%, transparent);
+    box-shadow:
+      -18px 0 56px rgba(0, 0, 0, 0.45),
+      0 0 0 1px color-mix(in srgb, var(--outline-variant) 22%, transparent);
+  }
+
+  @media (min-width: 769px) {
+    .mobile-menu-backdrop,
+    .mobile-menu-panel {
+      display: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu-backdrop,
+    .mobile-menu-panel,
+    .header {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  .nav-mobile-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .nav-mobile-list a {
+    display: block;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--on-surface-variant);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .nav-mobile-list a:hover {
+    color: var(--primary);
+    background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+  }
+
+  .nav-mobile-list a::after {
+    display: none;
   }
 
   .actions {
@@ -68,10 +400,12 @@ import ThemeToggle from './ThemeToggle.astro';
     display: none;
   }
 
-  nav ul {
+  nav .nav-desktop {
     display: flex;
     list-style: none;
     gap: 2.5rem;
+    margin: 0;
+    padding: 0;
   }
 
   @media (max-width: 1024px) {
@@ -96,7 +430,7 @@ import ThemeToggle from './ThemeToggle.astro';
       -webkit-mask-size: contain;
     }
 
-    nav ul {
+    nav .nav-desktop {
       gap: 1.25rem;
     }
 
@@ -143,8 +477,13 @@ import ThemeToggle from './ThemeToggle.astro';
       letter-spacing: 0.04em;
     }
 
-    nav {
+    nav .nav-desktop {
       display: none;
+    }
+
+    .mobile-menu {
+      display: block;
+      flex-shrink: 0;
     }
   }
 

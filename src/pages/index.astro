@@ -246,12 +246,6 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 		padding: 8rem 0;
 	}
 
-	.container {
-		width: 90%;
-		max-width: 1200px;
-		margin: 0 auto;
-	}
-
 	.pillar-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
@@ -401,6 +395,14 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 
 		.hubs-visual {
 			height: 300px;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.hero {
+			padding-inline: max(1rem, env(safe-area-inset-left, 0px))
+				max(1rem, env(safe-area-inset-right, 0px));
+			padding-block: 3rem;
 		}
 	}
 </style>
