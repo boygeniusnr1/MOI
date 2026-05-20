@@ -2,5 +2,96 @@
   "title": "STEAMS School",
   "description": "Weekly hands-on learning sessions covering all aspects of STEAMS.",
   "category": "Education",
-  "link": "/programmes/steams"
+  "link": "/programmes/steams",
+  "heroTitle": "The STEAMS School Day",
+  "heroSubtitle": "MOI doesn’t just teach STEAMS—we ignite it. STEAMS School’s one-day-a-week programme is immersive, hands-on, and future-focused, empowering tamariki and rangatahi to think like engineers, experiment like scientists, and create like innovators.",
+  "philosophy": {
+    "title": "The MOI Effect",
+    "text": "Through real-world challenges, cutting-edge technology, and a spiral learning model that grows with the learner, students build confidence, resilience, and curiosity. They don’t just learn about technology—they use it, question it, break it, fix it, and reimagine what’s possible."
+  },
+  "meta": {
+    "philosophy": "Immersive",
+    "goal": "Future-focused",
+    "impact": "Empowering Innovators"
+  },
+  "sessions": [
+    {
+      "title": "Ignite",
+      "subtitle": "Guided Discovery",
+      "content": "This session sparks curiosity and sets the stage. Learning is driven through conversation, shared thinking, and guided discovery. The teacher introduces key ideas and opens up pathways for deeper exploration. This is where core concepts are unpacked, questioned, and brought to life.",
+      "exampleTitle": "Term 1 Theme: Flight",
+      "exampleContent": "Big Question: How is LIFT achieved? Key Concepts: Bernoulli’s Principle, gravity vs lift, high and low pressure, balanced and unbalanced forces. Students actively engage with the teacher through demonstrations, discussion, and digital explorations."
+    },
+    {
+      "title": "Explore",
+      "subtitle": "Hands-on Experimentation",
+      "content": "Now it’s time to test the theory. In this session, tamariki dive into practical, hands-on investigations that bring the learning to life. Through experimentation, observation, and play, students experience the science in action.",
+      "exampleTitle": "Bernoulli Exploration Lab",
+      "exampleContent": "Multiple interactive stations are set up around the room. Students rotate through activities that let them see, feel, and experiment with air pressure and lift—discovering firsthand how invisible forces create flight. This is messy, exciting, curiosity-driven learning at its best."
+    },
+    {
+      "title": "Create",
+      "subtitle": "Deeper Exploration & MOI Thread Learning",
+      "content": "This session is all about taking learning further. Students apply their new understanding through creative projects, engineering challenges, and open-ended exploration.",
+      "exampleTitle": "Creative Engineering",
+      "exampleContent": "Designing and making Bernoulli masks to take home, engineering a Bernoulli blower, and extending ideas into real-world problem solving. This is where curiosity turns into capability—and learners begin to see themselves as engineers, coders, makers, and innovators."
+    }
+  ],
+  "threadLearning": {
+    "title": "MOI Thread Learning",
+    "content": "MOI spirals learning in coding, electronics, and technology every term—allowing new ākonga to jump in confidently while experienced learners continue to level up. Students repeatedly revisit and build on these skills in increasingly independent and creative ways.",
+    "items": [
+      "Designing and building circuits using a range of materials",
+      "Unplugged coding and computational thinking",
+      "Programming Ozobots and Edisons",
+      "Soldering, Tinkercad design, 3D printing, and laser cutting",
+      "Critical thinking and problem-solving challenges"
+    ]
+  },
+  "recommendedFor": [
+    {
+      "title": "Curious",
+      "description": "Have an enquiring mind and a thirst for knowledge."
+    },
+    {
+      "title": "In-depth Learners",
+      "description": "Are willing to sustain concentration and effort."
+    },
+    {
+      "title": "Knowledge Sharers",
+      "description": "Will actively contribute to a positive learning environment."
+    }
+  ],
+  "locations": [
+    {
+      "name": "NELSON",
+      "address": "173 Rutherford St in Nelson, behind Unite Church"
+    },
+    {
+      "name": "RICHMOND",
+      "address": "27 Dorset Street, Richmond 7020, at Holy Trinity Church"
+    },
+    {
+      "name": "BLENHEIM",
+      "address": "Waterlea Racecourse"
+    }
+  ],
+  "schedule": "Classes run from 9-2:45, with Little STEAMerS from 9-11:45.",
+  "registrationLinks": [
+    {
+      "label": "Register for Term 1 NELSON/RICHMOND 2026",
+      "url": "https://events.humanitix.com/steams-school-nelson-term-2-2026"
+    },
+    {
+      "label": "Register for Term 1 BLENHEIM 2026",
+      "url": "https://events.humanitix.com/steams-school-blenheim-term-2-2026"
+    }
+  ],
+  "cost": "Fees are charged per term. The cost is $73 per day (incl. GST), or $30 per day (incl. GST) for Little STEAMerS. A limited number of partial scholarships are available and reviewed each term. Students begin with a three-week paid trial (attended consecutively). If it’s a good fit for both whānau and teacher, enrolment continues for the remainder of the term.",
+  "faqs": [
+    {
+      "question": "Will my child’s school mind if they miss a day each week?",
+      "answer": "You’ll need to let your child’s school know they’ll be attending STEAMS School one day per week. So far, this hasn’t been an issue—many schools across the region actively support student participation in the programme."
+    }
+  ]
 }

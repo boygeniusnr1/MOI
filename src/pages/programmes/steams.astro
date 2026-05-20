@@ -2,79 +2,161 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('programmes', 'steams-school');
+if (!entry) {
+	return Astro.redirect('/404');
+}
+
+const { data } = entry;
 ---
 
-<Layout title="STEAMS | Ministry of Inspiration">
+<Layout title={`${data.title} | Ministry of Inspiration`}>
 	<Header />
 	<main>
 		<section class="programme-hero">
 			<div class="container">
 				<nav class="breadcrumb label-sm">
-					<a href="/programmes">Programmes</a> / STEAMS
+					<a href="/programmes">Programmes</a> / {data.title}
 				</nav>
-				<h1 class="display-lg">The <span class="highlight">STEAMS</span> Approach</h1>
-				<p class="body-lg">Integrating Society into STEM to create well-rounded, empathetic innovators in Nelson and across NZ.</p>
+				<h1 class="display-lg">{data.heroTitle || data.title}</h1>
+				<p class="body-lg">{data.heroSubtitle || data.description}</p>
 			</div>
 		</section>
 
-		<section class="programme-details surface-container-low">
+		{data.philosophy && (
+			<section class="programme-details surface-container-low">
+				<div class="container grid-2">
+					<div class="content">
+						<h2 class="display-sm">{data.philosophy.title}</h2>
+						<p class="body-md">
+							{data.philosophy.text}
+						</p>
+						
+						{data.meta && (
+							<div class="programme-meta">
+								<div class="meta-item">
+									<span class="label-md">Philosophy</span>
+									<span class="body-md">{data.meta.philosophy}</span>
+								</div>
+								<div class="meta-item">
+									<span class="label-md">Goal</span>
+									<span class="body-md">{data.meta.goal}</span>
+								</div>
+								<div class="meta-item">
+									<span class="label-md">Impact</span>
+									<span class="body-md">{data.meta.impact}</span>
+								</div>
+							</div>
+						)}
+					</div>
+					<div class="visual-card glass shadow-ambient">
+						<div class="card-content">
+							<h3 class="headline-md">Registration</h3>
+							<p class="body-sm">{data.schedule}</p>
+							<div class="card-actions">
+								{data.registrationLinks?.map(link => (
+									<a href={link.url} class="btn-primary" target="_blank" rel="noopener noreferrer">{link.label}</a>
+								))}
+								<a href="/contact" class="btn-secondary">Enquire Now</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		)}
+
+		{data.sessions && (
+			<section class="pillars-deep">
+				<div class="container">
+					<h2 class="display-md">The Typical Day: Ignite, Explore, Create</h2>
+					<div class="pillars-grid">
+						{data.sessions.map((session) => (
+							<div class="pillar-box surface-container-lowest shadow-ambient">
+								<h3 class="headline-lg">{session.title}</h3>
+								<p class="label-md brand-accent" style="margin-bottom: 1rem;">{session.subtitle}</p>
+								<p class="body-sm" style="margin-bottom: 2rem;">{session.content}</p>
+								<div class="example-box surface-container-high" style="padding: 1.5rem; border-radius: var(--radius-md); text-align: left;">
+									<h4 class="label-sm" style="color: var(--primary); margin-bottom: 0.5rem;">Example: {session.exampleTitle}</h4>
+									<p class="body-xs">{session.exampleContent}</p>
+								</div>
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+		)}
+
+		{data.threadLearning && (
+			<section class="thread-learning surface-container-low" style="padding: 8rem 0;">
+				<div class="container grid-2">
+					<div class="content">
+						<h2 class="display-sm">{data.threadLearning.title}</h2>
+						<p class="body-md">{data.threadLearning.content}</p>
+					</div>
+					<div class="items">
+						<ul style="list-style: none; display: grid; gap: 1rem;">
+							{data.threadLearning.items.map(item => (
+								<li class="body-md" style="display: flex; align-items: center; gap: 1rem;">
+									<span style="color: var(--primary);">→</span> {item}
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+			</section>
+		)}
+
+		<section class="programme-info surface-container-lowest" style="padding: 8rem 0;">
 			<div class="container grid-2">
-				<div class="content">
-					<h2 class="display-sm">Science, Technology, Engineering, Arts, Maths, and Society</h2>
-					<p class="body-md">
-						At the Ministry of Inspiration, we believe that technical skills alone are not enough. Our STEAMS approach adds 'Arts' for creativity and 'Society' for context and ethics.
-					</p>
-					<p class="body-md">
-						We teach students to not only build things but to ask *why* they are building them and *who* they are building them for. This human-centric approach to innovation prepares young people for the complex challenges of the 21st century.
-					</p>
-					
-					<div class="programme-meta">
-						<div class="meta-item">
-							<span class="label-md">Philosophy</span>
-							<span class="body-md">Interdisciplinary</span>
-						</div>
-						<div class="meta-item">
-							<span class="label-md">Goal</span>
-							<span class="body-md">Critical Thinking</span>
-						</div>
-						<div class="meta-item">
-							<span class="label-md">Impact</span>
-							<span class="body-md">Social Innovation</span>
-						</div>
+				<div class="info-group">
+					<h2 class="display-sm">Is it right for my child?</h2>
+					<div class="recommendations" style="margin-top: 2rem; display: grid; gap: 2rem;">
+						{data.recommendedFor?.map(rec => (
+							<div>
+								<h3 class="headline-sm" style="color: var(--primary);">{rec.title}</h3>
+								<p class="body-sm">{rec.description}</p>
+							</div>
+						))}
 					</div>
 				</div>
-				<div class="visual-card glass shadow-ambient">
-					<div class="card-content">
-						<h3 class="headline-md">Workshop Series</h3>
-						<p class="body-sm">We offer STEAMS workshops for students and professional development for teachers.</p>
-						<div class="card-actions">
-							<a href="/events" class="btn-primary">View Workshops</a>
-							<a href="/contact" class="btn-secondary">In-School Bookings</a>
-						</div>
+				<div class="info-group">
+					<h2 class="display-sm">Locations & Cost</h2>
+					<div class="locations" style="margin-top: 2rem; margin-bottom: 3rem;">
+						<h3 class="label-md">Where we meet:</h3>
+						<ul style="list-style: none; margin-top: 1rem; display: grid; gap: 1rem;">
+							{data.locations?.map(loc => (
+								<li>
+									<strong class="body-md">{loc.name}</strong><br/>
+									<span class="body-sm">{loc.address}</span>
+								</li>
+							))}
+						</ul>
+					</div>
+					<div class="cost-box glass" style="padding: 2rem; border-radius: var(--radius-lg);">
+						<h3 class="label-md">Fees & Enrolment:</h3>
+						<p class="body-sm" style="margin-top: 1rem;">{data.cost}</p>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<section class="pillars-deep">
-			<div class="container">
-				<h2 class="display-md">The STEAMS Pillars</h2>
-				<div class="pillars-grid">
-					<div class="pillar-box surface-container-lowest shadow-ambient">
-						<h3 class="headline-lg">Science & Tech</h3>
-						<p class="body-sm">The tools and methods of discovery and creation.</p>
-					</div>
-					<div class="pillar-box surface-container-lowest shadow-ambient">
-						<h3 class="headline-lg">Engineering & Maths</h3>
-						<p class="body-sm">The language of structure, logic, and precision.</p>
-					</div>
-					<div class="pillar-box surface-container-lowest shadow-ambient">
-						<h3 class="headline-lg">Arts & Society</h3>
-						<p class="body-sm">The human experience, ethics, and aesthetic expression.</p>
+		{data.faqs && (
+			<section class="faqs surface-container-low" style="padding: 8rem 0;">
+				<div class="container">
+					<h2 class="display-md" style="text-align: center; margin-bottom: 4rem;">Frequently Asked Questions</h2>
+					<div style="max-width: 800px; margin: 0 auto; display: grid; gap: 3rem;">
+						{data.faqs.map(faq => (
+							<div>
+								<h3 class="headline-sm" style="margin-bottom: 1rem;">{faq.question}</h3>
+								<p class="body-md">{faq.answer}</p>
+							</div>
+						))}
 					</div>
 				</div>
-			</div>
-		</section>
+			</section>
+		)}
 	</main>
 	<Footer />
 </Layout>
@@ -101,12 +183,6 @@ import Footer from '../../components/Footer.astro';
 
 	.breadcrumb a:hover {
 		color: var(--primary);
-	}
-
-	.highlight {
-		background-color: var(--secondary-container);
-		padding: 0 0.5rem;
-		border-radius: var(--radius-sm);
 	}
 
 	.grid-2 {
@@ -184,10 +260,12 @@ import Footer from '../../components/Footer.astro';
 		padding: 4rem 3rem;
 		border-radius: var(--radius-xl);
 		text-align: center;
+		display: flex;
+		flex-direction: column;
 	}
 
 	.pillar-box h3 {
-		margin-bottom: 1rem;
+		margin-bottom: 0.5rem;
 		color: var(--primary);
 	}
 

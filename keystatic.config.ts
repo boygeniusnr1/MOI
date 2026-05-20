@@ -61,6 +61,62 @@ export default config({
           defaultValue: 'Education',
         }),
         link: fields.text({ label: 'Link (e.g. /programmes/aquabots)' }),
+        heroTitle: fields.text({ label: 'Hero Title (optional)' }),
+        heroSubtitle: fields.text({ label: 'Hero Subtitle (optional)', multiline: true }),
+        philosophy: fields.object({
+          title: fields.text({ label: 'Title' }),
+          text: fields.text({ label: 'Text', multiline: true }),
+        }),
+        meta: fields.object({
+          philosophy: fields.text({ label: 'Philosophy Label' }),
+          goal: fields.text({ label: 'Goal Label' }),
+          impact: fields.text({ label: 'Impact Label' }),
+        }),
+        sessions: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Session Title' }),
+            subtitle: fields.text({ label: 'Subtitle' }),
+            content: fields.text({ label: 'Content', multiline: true }),
+            exampleTitle: fields.text({ label: 'Example Title' }),
+            exampleContent: fields.text({ label: 'Example Content', multiline: true }),
+          }),
+          { label: 'Sessions (e.g. Ignite, Explore, Create)', itemLabel: props => props.fields.title.value }
+        ),
+        threadLearning: fields.object({
+          title: fields.text({ label: 'Title' }),
+          content: fields.text({ label: 'Content', multiline: true }),
+          items: fields.array(fields.text({ label: 'Item' }), { label: 'Learning Items' }),
+        }),
+        recommendedFor: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Title' }),
+            description: fields.text({ label: 'Description' }),
+          }),
+          { label: 'Recommended For', itemLabel: props => props.fields.title.value }
+        ),
+        locations: fields.array(
+          fields.object({
+            name: fields.text({ label: 'Location Name' }),
+            address: fields.text({ label: 'Address' }),
+          }),
+          { label: 'Locations', itemLabel: props => props.fields.name.value }
+        ),
+        schedule: fields.text({ label: 'Schedule (e.g. Classes run from 9-245)' }),
+        registrationLinks: fields.array(
+          fields.object({
+            label: fields.text({ label: 'Label' }),
+            url: fields.text({ label: 'URL' }),
+          }),
+          { label: 'Registration Links', itemLabel: props => props.fields.label.value }
+        ),
+        cost: fields.text({ label: 'Cost Details', multiline: true }),
+        faqs: fields.array(
+          fields.object({
+            question: fields.text({ label: 'Question' }),
+            answer: fields.text({ label: 'Answer', multiline: true }),
+          }),
+          { label: 'FAQs', itemLabel: props => props.fields.question.value }
+        ),
       },
     }),
     events: collection({

@@ -62,6 +62,47 @@ const programmes = defineCollection({
     description: z.string(),
     category: z.enum(['Robotics', 'Education', 'Workshop']),
     link: z.string(),
+    heroTitle: z.string().optional(),
+    heroSubtitle: z.string().optional(),
+    philosophy: z.object({
+      title: z.string(),
+      text: z.string(),
+    }).optional(),
+    meta: z.object({
+      philosophy: z.string(),
+      goal: z.string(),
+      impact: z.string(),
+    }).optional(),
+    sessions: z.array(z.object({
+      title: z.string(),
+      subtitle: z.string(),
+      content: z.string(),
+      exampleTitle: z.string(),
+      exampleContent: z.string(),
+    })).optional(),
+    threadLearning: z.object({
+      title: z.string(),
+      content: z.string(),
+      items: z.array(z.string()),
+    }).optional(),
+    recommendedFor: z.array(z.object({
+      title: z.string(),
+      description: z.string(),
+    })).optional(),
+    locations: z.array(z.object({
+      name: z.string(),
+      address: z.string(),
+    })).optional(),
+    schedule: z.string().optional(),
+    registrationLinks: z.array(z.object({
+      label: z.string(),
+      url: z.string(),
+    })).optional(),
+    cost: z.string().optional(),
+    faqs: z.array(z.object({
+      question: z.string(),
+      answer: z.string(),
+    })).optional(),
   }),
 });
 
