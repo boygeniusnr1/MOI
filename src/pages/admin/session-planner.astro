@@ -1,0 +1,271 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Session Planner | MOI Admin">
+  <main class="planner-shell">
+    <section class="planner-card surface-container-lowest shadow-ambient">
+      <p class="label-md eyebrow">Private admin tool</p>
+      <h1 class="display-md">Event session planner</h1>
+      <p class="body-md intro">
+        Upload an XLSX spreadsheet with six columns: First name, Last name, Session 1, Session 2, Session 3, and Session 4.
+        Rows with no session selections are removed before validation.
+      </p>
+
+      <form id="planner-form" class="planner-form">
+        <label class="upload-box" for="xlsx-file">
+          <span class="label-md">XLSX spreadsheet</span>
+          <input id="xlsx-file" name="xlsx-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required />
+        </label>
+        <button class="btn-primary" type="submit">Validate spreadsheet</button>
+      </form>
+
+      <div id="status" class="status body-sm" role="status">No spreadsheet loaded yet.</div>
+
+      <section class="summary-grid" aria-label="Validation summary">
+        <article>
+          <span class="label-sm">Kept rows</span>
+          <strong id="kept-count">0</strong>
+        </article>
+        <article>
+          <span class="label-sm">Removed blank rows</span>
+          <strong id="removed-count">0</strong>
+        </article>
+        <article>
+          <span class="label-sm">Issues</span>
+          <strong id="issue-count">0</strong>
+        </article>
+      </section>
+
+      <section class="results-section">
+        <h2 class="headline-md">Issues</h2>
+        <div id="issues-list" class="empty-state body-sm">Validation issues will appear here.</div>
+      </section>
+
+      <section class="results-section">
+        <h2 class="headline-md">Cleaned rows</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Row</th>
+                <th>First name</th>
+                <th>Last name</th>
+                <th>Session 1</th>
+                <th>Session 2</th>
+                <th>Session 3</th>
+                <th>Session 4</th>
+              </tr>
+            </thead>
+            <tbody id="rows-body">
+              <tr><td colspan="7">Upload a spreadsheet to preview cleaned rows.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script is:inline>
+    const SESSION_COUNT = 4;
+    const whitespacePattern = /\s+/g;
+    const partPattern = /^(.*?)(?:\s+|-|_)?([ab])$/i;
+
+    function cleanCell(value) {
+      if (value === null || value === undefined) return '';
+      return String(value).trim().replace(whitespacePattern, ' ');
+    }
+
+    function normalizeName(firstName, lastName) {
+      return `${cleanCell(firstName)} ${cleanCell(lastName)}`.trim().toLocaleLowerCase();
+    }
+
+    function participantName(row) {
+      return `${cleanCell(row.firstName)} ${cleanCell(row.lastName)}`.trim() || `Row ${row.rowNumber}`;
+    }
+
+    function hasAnySession(row) {
+      return row.sessions.some((session) => cleanCell(session).length > 0);
+    }
+
+    function normalizeUploadedRows(rows) {
+      return rows.map((row, index) => ({
+        rowNumber: index + 2,
+        firstName: cleanCell(row[0]),
+        lastName: cleanCell(row[1]),
+        sessions: Array.from({ length: SESSION_COUNT }, (_, sessionIndex) => cleanCell(row[sessionIndex + 2])),
+      }));
+    }
+
+    function getSessionPart(session) {
+      const match = cleanCell(session).match(partPattern);
+      if (!match) return null;
+
+      const base = cleanCell(match[1]).toLocaleLowerCase();
+      const part = match[2].toUpperCase();
+
+      if (!base) return null;
+      return { base, part };
+    }
+
+    function validateSessionPlannerRows(rows) {
+      const validRows = rows.filter(hasAnySession);
+      const removedRows = rows.filter((row) => !hasAnySession(row));
+      const issues = [];
+      const seenNames = new Map();
+
+      validRows.forEach((row) => {
+        const name = participantName(row);
+        const normalizedName = normalizeName(row.firstName, row.lastName);
+
+        if (!row.firstName || !row.lastName) {
+          issues.push({ rowNumber: row.rowNumber, participantName: name, severity: 'error', message: 'Each kept row must include both a first name and a last name.' });
+        }
+
+        if (normalizedName) {
+          const duplicate = seenNames.get(normalizedName);
+          if (duplicate) {
+            issues.push({ rowNumber: row.rowNumber, participantName: name, severity: 'error', message: `Duplicate participant name also appears on row ${duplicate.rowNumber}.` });
+          } else {
+            seenNames.set(normalizedName, row);
+          }
+        }
+
+        if (row.sessions.length !== SESSION_COUNT || row.sessions.some((session) => !session)) {
+          issues.push({ rowNumber: row.rowNumber, participantName: name, severity: 'error', message: `Each kept row must include all ${SESSION_COUNT} session choices.` });
+        }
+
+        const partsByBase = new Map();
+        row.sessions.forEach((session, index) => {
+          const sessionPart = getSessionPart(session);
+          if (!sessionPart) return;
+          const baseParts = partsByBase.get(sessionPart.base) ?? new Map();
+          baseParts.set(sessionPart.part, index);
+          partsByBase.set(sessionPart.base, baseParts);
+        });
+
+        partsByBase.forEach((parts, base) => {
+          const aIndex = parts.get('A');
+          const bIndex = parts.get('B');
+          const displayBase = base.replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+          if (aIndex === undefined || bIndex === undefined) {
+            issues.push({ rowNumber: row.rowNumber, participantName: name, severity: 'error', message: `${displayBase} has an A/B part; both A and B must be selected.` });
+            return;
+          }
+
+          if (Math.abs(aIndex - bIndex) !== 1) {
+            issues.push({ rowNumber: row.rowNumber, participantName: name, severity: 'error', message: `${displayBase} A and B must be in consecutive session slots.` });
+          }
+        });
+      });
+
+      return { validRows, removedRows, issues, hasErrors: issues.some((issue) => issue.severity === 'error') };
+    }
+
+    const form = document.getElementById('planner-form');
+    const fileInput = document.getElementById('xlsx-file');
+    const status = document.getElementById('status');
+    const keptCount = document.getElementById('kept-count');
+    const removedCount = document.getElementById('removed-count');
+    const issueCount = document.getElementById('issue-count');
+    const issuesList = document.getElementById('issues-list');
+    const rowsBody = document.getElementById('rows-body');
+
+    function setStatus(message, isError = false) {
+      status.textContent = message;
+      status.dataset.state = isError ? 'error' : 'ok';
+    }
+
+    function escapeHtml(value) {
+      return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
+    }
+
+    function renderIssues(issues) {
+      if (!issues.length) {
+        issuesList.className = 'empty-state body-sm success';
+        issuesList.textContent = 'No validation issues found.';
+        return;
+      }
+
+      issuesList.className = 'issues-list';
+      issuesList.innerHTML = issues.map((issue) => `
+        <article class="issue ${issue.severity}">
+          <strong>Row ${issue.rowNumber}: ${escapeHtml(issue.participantName)}</strong>
+          <span>${escapeHtml(issue.message)}</span>
+        </article>
+      `).join('');
+    }
+
+    function renderRows(rows) {
+      if (!rows.length) {
+        rowsBody.innerHTML = '<tr><td colspan="7">No rows with sessions were found.</td></tr>';
+        return;
+      }
+
+      rowsBody.innerHTML = rows.map((row) => `
+        <tr>
+          <td>${row.rowNumber}</td>
+          <td>${escapeHtml(row.firstName)}</td>
+          <td>${escapeHtml(row.lastName)}</td>
+          ${row.sessions.map((session) => `<td>${escapeHtml(session)}</td>`).join('')}
+        </tr>
+      `).join('');
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const file = fileInput.files?.[0];
+
+      if (!file) {
+        setStatus('Choose an XLSX file first.', true);
+        return;
+      }
+
+      if (!window.XLSX) {
+        setStatus('The XLSX parser did not load. Check the browser network connection and try again.', true);
+        return;
+      }
+
+      const workbook = window.XLSX.read(await file.arrayBuffer(), { type: 'array' });
+      const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+      const rawRows = window.XLSX.utils.sheet_to_json(firstSheet, { header: 1, blankrows: false }).slice(1);
+      const result = validateSessionPlannerRows(normalizeUploadedRows(rawRows));
+
+      keptCount.textContent = String(result.validRows.length);
+      removedCount.textContent = String(result.removedRows.length);
+      issueCount.textContent = String(result.issues.length);
+      renderIssues(result.issues);
+      renderRows(result.validRows);
+      setStatus(result.hasErrors ? 'Spreadsheet loaded with errors to fix.' : 'Spreadsheet is ready to use.', result.hasErrors);
+    });
+  </script>
+</Layout>
+
+<style>
+  .planner-shell { min-height: 100vh; padding: 6rem 1.5rem; background: var(--surface-container-low); }
+  .planner-card { max-width: 1100px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 2rem; }
+  .eyebrow { color: var(--primary); text-transform: uppercase; letter-spacing: 0.08em; }
+  .intro { max-width: 760px; color: var(--on-surface-variant); }
+  .planner-form { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin: 2rem 0; }
+  .upload-box { display: grid; gap: 0.5rem; min-width: min(100%, 360px); }
+  .upload-box input { border: 1px solid var(--outline-variant); border-radius: 999px; padding: 0.85rem 1rem; background: var(--surface); color: var(--on-surface); }
+  .status { margin: 1rem 0; color: var(--on-surface-variant); }
+  .status[data-state="error"] { color: var(--error); }
+  .status[data-state="ok"] { color: var(--primary); }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0; }
+  .summary-grid article { padding: 1.25rem; border-radius: 1.25rem; background: var(--surface-container); }
+  .summary-grid strong { display: block; margin-top: 0.25rem; font-size: 2rem; }
+  .results-section { margin-top: 2rem; }
+  .empty-state, .issue { padding: 1rem; border-radius: 1rem; background: var(--surface-container); }
+  .empty-state.success { color: var(--primary); }
+  .issues-list { display: grid; gap: 0.75rem; }
+  .issue { display: grid; gap: 0.25rem; border-left: 4px solid var(--error); }
+  .issue.warning { border-left-color: var(--tertiary); }
+  .table-wrap { overflow-x: auto; border-radius: 1rem; border: 1px solid var(--outline-variant); }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); }
+  th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--outline-variant); text-align: left; white-space: nowrap; }
+  th { color: var(--on-surface-variant); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } }
+</style>
