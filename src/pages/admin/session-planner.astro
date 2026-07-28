@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import logo from '../../assets/MOI-Logo.png';
 ---
 
 <Layout title="Session Planner | MOI Admin">
@@ -12,12 +13,36 @@ import Layout from '../../layouts/Layout.astro';
         Rows with no session selections are removed before validation, and first/last names are reformatted with an initial capital.
       </p>
 
+      <section class="card-settings" aria-label="Lanyard card settings">
+        <h2 class="headline-md">Lanyard PDF settings</h2>
+        <p class="body-sm">Set the times shown next to each session on the printable lanyard cards.</p>
+        <div class="time-grid">
+          <label>
+            <span class="label-sm">Session 1 time</span>
+            <input id="session-time-1" type="text" value="9:00 AM" />
+          </label>
+          <label>
+            <span class="label-sm">Session 2 time</span>
+            <input id="session-time-2" type="text" value="10:00 AM" />
+          </label>
+          <label>
+            <span class="label-sm">Session 3 time</span>
+            <input id="session-time-3" type="text" value="11:00 AM" />
+          </label>
+          <label>
+            <span class="label-sm">Session 4 time</span>
+            <input id="session-time-4" type="text" value="12:00 PM" />
+          </label>
+        </div>
+      </section>
+
       <form id="planner-form" class="planner-form">
         <label class="upload-box" for="xlsx-file">
           <span class="label-md">XLSX spreadsheet</span>
           <input id="xlsx-file" name="xlsx-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required />
         </label>
         <button class="btn-primary" type="submit">Validate spreadsheet</button>
+        <button id="export-pdf-btn" class="btn-secondary" type="button" disabled>Export lanyard PDF</button>
       </form>
 
       <div id="status" class="status body-sm" role="status">No spreadsheet loaded yet.</div>
@@ -61,6 +86,14 @@ import Layout from '../../layouts/Layout.astro';
               <tr><td colspan="7">Upload a spreadsheet to preview cleaned rows.</td></tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="results-section">
+        <h2 class="headline-md">Lanyard card preview</h2>
+        <p class="body-sm print-help">Use “Export lanyard PDF” after validation, then choose “Save as PDF” in your browser print dialog.</p>
+        <div id="card-preview" class="card-preview" data-logo-src={logo.src}>
+          <div class="empty-state body-sm">Validated rows will appear here as lanyard cards.</div>
         </div>
       </section>
     </section>
@@ -179,6 +212,11 @@ import Layout from '../../layouts/Layout.astro';
     const issueCount = document.getElementById('issue-count');
     const issuesList = document.getElementById('issues-list');
     const rowsBody = document.getElementById('rows-body');
+    const exportPdfBtn = document.getElementById('export-pdf-btn');
+    const cardPreview = document.getElementById('card-preview');
+    const timeInputs = Array.from({ length: SESSION_COUNT }, (_, index) => document.getElementById(`session-time-${index + 1}`));
+    let latestValidRows = [];
+    let latestHasErrors = true;
 
     function setStatus(message, isError = false) {
       status.textContent = message;
@@ -203,6 +241,38 @@ import Layout from '../../layouts/Layout.astro';
           <span>${escapeHtml(issue.message)}</span>
         </article>
       `).join('');
+    }
+
+    function getSessionTimes() {
+      return timeInputs.map((input, index) => cleanCell(input.value) || `Session ${index + 1}`);
+    }
+
+    function renderCards(rows) {
+      if (!rows.length) {
+        cardPreview.innerHTML = '<div class="empty-state body-sm">Validated rows will appear here as lanyard cards.</div>';
+        return;
+      }
+
+      const logoSrc = cardPreview.dataset.logoSrc || '';
+      const sessionTimes = getSessionTimes();
+      cardPreview.innerHTML = rows.map((row) => `
+        <article class="lanyard-card">
+          <img class="lanyard-logo" src="${escapeHtml(logoSrc)}" alt="Ministry of Inspiration logo" />
+          <h3>${escapeHtml(participantName(row))}</h3>
+          <ol>
+            ${row.sessions.map((session, index) => `
+              <li>
+                <span class="lanyard-time">${escapeHtml(sessionTimes[index])}</span>
+                <span class="lanyard-session">${escapeHtml(session)}</span>
+              </li>
+            `).join('')}
+          </ol>
+        </article>
+      `).join('');
+    }
+
+    function syncCardPreview() {
+      renderCards(latestValidRows);
     }
 
     function renderRows(rows) {
@@ -244,8 +314,24 @@ import Layout from '../../layouts/Layout.astro';
       removedCount.textContent = String(result.removedRows.length);
       issueCount.textContent = String(result.issues.length);
       renderIssues(result.issues);
+      latestValidRows = result.validRows;
+      latestHasErrors = result.hasErrors;
+      exportPdfBtn.disabled = !latestValidRows.length || latestHasErrors;
       renderRows(result.validRows);
-      setStatus(result.hasErrors ? 'Spreadsheet loaded with errors to fix.' : 'Spreadsheet is ready to use.', result.hasErrors);
+      renderCards(result.validRows);
+      setStatus(result.hasErrors ? 'Spreadsheet loaded with errors to fix before PDF export.' : 'Spreadsheet is ready to export as lanyard cards.', result.hasErrors);
+    });
+
+    timeInputs.forEach((input) => input.addEventListener('input', syncCardPreview));
+
+    exportPdfBtn.addEventListener('click', () => {
+      if (!latestValidRows.length || latestHasErrors) {
+        setStatus('Fix validation errors before exporting lanyard cards.', true);
+        return;
+      }
+
+      syncCardPreview();
+      window.print();
     });
   </script>
 </Layout>
@@ -255,6 +341,11 @@ import Layout from '../../layouts/Layout.astro';
   .planner-card { max-width: 1100px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 2rem; }
   .eyebrow { color: var(--primary); text-transform: uppercase; letter-spacing: 0.08em; }
   .intro { max-width: 760px; color: var(--on-surface-variant); }
+  .card-settings { margin: 2rem 0; padding: 1.25rem; border-radius: 1.25rem; background: var(--surface-container); }
+  .card-settings h2 { margin-bottom: 0.5rem; }
+  .time-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .time-grid label { display: grid; gap: 0.4rem; }
+  .time-grid input { border: 1px solid var(--outline-variant); border-radius: 999px; padding: 0.75rem 1rem; background: var(--surface); color: var(--on-surface); }
   .planner-form { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin: 2rem 0; }
   .upload-box { display: grid; gap: 0.5rem; min-width: min(100%, 360px); }
   .upload-box input { border: 1px solid var(--outline-variant); border-radius: 999px; padding: 0.85rem 1rem; background: var(--surface); color: var(--on-surface); }
@@ -270,9 +361,31 @@ import Layout from '../../layouts/Layout.astro';
   .issues-list { display: grid; gap: 0.75rem; }
   .issue { display: grid; gap: 0.25rem; border-left: 4px solid var(--error); }
   .issue.warning { border-left-color: var(--tertiary); }
+  .card-preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .lanyard-card { min-height: 320px; padding: 1.25rem; border: 1px dashed var(--outline-variant); border-radius: 1rem; background: white; color: #172033; break-inside: avoid; page-break-inside: avoid; }
+  .lanyard-logo { display: block; max-width: 130px; max-height: 54px; object-fit: contain; margin: 0 auto 1rem; }
+  .lanyard-card h3 { margin: 0 0 1rem; font-size: 1.4rem; text-align: center; color: #172033; }
+  .lanyard-card ol { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+  .lanyard-card li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.5rem; align-items: start; padding: 0.45rem 0; border-top: 1px solid #dce3ea; }
+  .lanyard-time { font-weight: 800; color: #485467; }
+  .lanyard-session { font-weight: 700; }
   .table-wrap { overflow-x: auto; border-radius: 1rem; border: 1px solid var(--outline-variant); }
   table { width: 100%; border-collapse: collapse; background: var(--surface); }
   th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--outline-variant); text-align: left; white-space: nowrap; }
   th { color: var(--on-surface-variant); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
-  @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .summary-grid, .time-grid { grid-template-columns: 1fr; } }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    body { background: white; }
+    .planner-shell { padding: 0; background: white; }
+    .planner-card { box-shadow: none; padding: 0; max-width: none; }
+    .planner-card > *:not(.results-section:last-of-type), .print-help { display: none !important; }
+    .results-section:last-of-type h2 { display: none; }
+    .card-preview { display: grid; grid-template-columns: repeat(2, 3.25in); gap: 0.18in; justify-content: center; margin: 0; }
+    .card-preview .empty-state { display: none; }
+    .lanyard-card { width: 3.25in; min-height: 4.75in; padding: 0.2in; border: 1px solid #c8d1dc; border-radius: 0.12in; box-shadow: none; }
+    .lanyard-logo { max-width: 1.55in; max-height: 0.65in; }
+    .lanyard-card h3 { font-size: 18pt; line-height: 1.1; }
+    .lanyard-card li { grid-template-columns: 0.95in 1fr; font-size: 10pt; }
+  }
 </style>
