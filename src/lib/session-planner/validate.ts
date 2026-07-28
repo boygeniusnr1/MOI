@@ -24,10 +24,17 @@ export type SessionPlannerResult = {
 
 const whitespacePattern = /\s+/g;
 const partPattern = /^(.*?)(?:\s+|-|_)?([ab])$/i;
+const namePartPattern = /(^|[\s'-])([\p{L}])/gu;
 
 export function cleanCell(value: unknown): string {
   if (value === null || value === undefined) return '';
   return String(value).trim().replace(whitespacePattern, ' ');
+}
+
+export function formatName(value: unknown): string {
+  return cleanCell(value)
+    .toLocaleLowerCase()
+    .replace(namePartPattern, (_match, prefix: string, letter: string) => `${prefix}${letter.toLocaleUpperCase()}`);
 }
 
 export function normalizeName(firstName: string, lastName: string): string {
@@ -45,8 +52,8 @@ export function hasAnySession(row: SpreadsheetRow): boolean {
 export function normalizeUploadedRows(rows: unknown[][]): SpreadsheetRow[] {
   return rows.map((row, index) => ({
     rowNumber: index + 2,
-    firstName: cleanCell(row[0]),
-    lastName: cleanCell(row[1]),
+    firstName: formatName(row[0]),
+    lastName: formatName(row[1]),
     sessions: Array.from({ length: SESSION_COUNT }, (_, sessionIndex) => cleanCell(row[sessionIndex + 2])),
   }));
 }
