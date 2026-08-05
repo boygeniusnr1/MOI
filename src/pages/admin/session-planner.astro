@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import logo from '../../assets/MOI-Logo.png';
+import logo from '../../assets/MOI-Logo.svg';
 ---
 
 <Layout title="Session Planner | MOI Admin">
@@ -89,13 +89,8 @@ import logo from '../../assets/MOI-Logo.png';
         </div>
       </section>
 
-      <section class="results-section">
-        <h2 class="headline-md">Lanyard card preview</h2>
-        <p class="body-sm print-help">Use “Export lanyard PDF” after validation, then choose “Save as PDF” in your browser print dialog.</p>
-        <div id="card-preview" class="card-preview" data-logo-src={logo.src}>
-          <div class="empty-state body-sm">Validated rows will appear here as lanyard cards.</div>
-        </div>
-      </section>
+      <div id="card-preview" class="card-preview print-only-cards" data-logo-src={logo.src} style="display: none;"></div>
+    </section>
     </section>
   </main>
 
@@ -249,7 +244,7 @@ import logo from '../../assets/MOI-Logo.png';
 
     function renderCards(rows) {
       if (!rows.length) {
-        cardPreview.innerHTML = '<div class="empty-state body-sm">Validated rows will appear here as lanyard cards.</div>';
+        cardPreview.innerHTML = '';
         return;
       }
 
@@ -257,8 +252,8 @@ import logo from '../../assets/MOI-Logo.png';
       const sessionTimes = getSessionTimes();
       cardPreview.innerHTML = rows.map((row) => `
         <article class="lanyard-card">
-          <img class="lanyard-logo" src="${escapeHtml(logoSrc)}" alt="Ministry of Inspiration logo" />
-          <h3>${escapeHtml(participantName(row))}</h3>
+          ${logoSrc ? `<img class="lanyard-logo" src="${logoSrc}" alt="Ministry of Inspiration logo" />` : ''}
+          <h3 class="lanyard-name">${escapeHtml(participantName(row))}</h3>
           <ol>
             ${row.sessions.map((session, index) => `
               <li>
@@ -324,19 +319,31 @@ import logo from '../../assets/MOI-Logo.png';
 
     timeInputs.forEach((input) => input.addEventListener('input', syncCardPreview));
 
-    exportPdfBtn.addEventListener('click', () => {
+    exportPdfBtn.addEventListener('click', async () => {
       if (!latestValidRows.length || latestHasErrors) {
         setStatus('Fix validation errors before exporting lanyard cards.', true);
         return;
       }
 
       syncCardPreview();
+
+      const images = Array.from(cardPreview.querySelectorAll('img'));
+      await Promise.all(
+        images.map((img) => {
+          if (img.complete) return Promise.resolve();
+          return new Promise((resolve) => {
+            img.onload = resolve;
+            img.onerror = resolve;
+          });
+        })
+      );
+
       window.print();
     });
   </script>
 </Layout>
 
-<style>
+<style is:global>
   .planner-shell { min-height: 100vh; padding: 6rem 1.5rem; background: var(--surface-container-low); }
   .planner-card { max-width: 1100px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 2rem; }
   .eyebrow { color: var(--primary); text-transform: uppercase; letter-spacing: 0.08em; }
@@ -361,12 +368,6 @@ import logo from '../../assets/MOI-Logo.png';
   .issues-list { display: grid; gap: 0.75rem; }
   .issue { display: grid; gap: 0.25rem; border-left: 4px solid var(--error); }
   .issue.warning { border-left-color: var(--tertiary); }
-  .card-preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
-  .lanyard-card { min-height: 320px; padding: 1.25rem; border: 1px dashed var(--outline-variant); border-radius: 1rem; background: white; color: #172033; break-inside: avoid; page-break-inside: avoid; }
-  .lanyard-logo { display: block; max-width: 130px; max-height: 54px; object-fit: contain; margin: 0 auto 1rem; }
-  .lanyard-card h3 { margin: 0 0 1rem; font-size: 1.4rem; text-align: center; color: #172033; }
-  .lanyard-card ol { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
-  .lanyard-card li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.5rem; align-items: start; padding: 0.45rem 0; border-top: 1px solid #dce3ea; }
   .lanyard-time { font-weight: 800; color: #485467; }
   .lanyard-session { font-weight: 700; }
   .table-wrap { overflow-x: auto; border-radius: 1rem; border: 1px solid var(--outline-variant); }
@@ -375,17 +376,77 @@ import logo from '../../assets/MOI-Logo.png';
   th { color: var(--on-surface-variant); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
   @media (max-width: 720px) { .summary-grid, .time-grid { grid-template-columns: 1fr; } }
   @media print {
-    @page { size: A4; margin: 10mm; }
-    body { background: white; }
-    .planner-shell { padding: 0; background: white; }
-    .planner-card { box-shadow: none; padding: 0; max-width: none; }
-    .planner-card > *:not(.results-section:last-of-type), .print-help { display: none !important; }
-    .results-section:last-of-type h2 { display: none; }
-    .card-preview { display: grid; grid-template-columns: repeat(2, 3.25in); gap: 0.18in; justify-content: center; margin: 0; }
+    @page { size: A5 portrait; margin: 0; }
+    html, body { width: 100%; margin: 0; padding: 0; background: white; }
+    .planner-shell { padding: 0; background: white; margin: 0; }
+    .planner-card { box-shadow: none; padding: 0; max-width: none; margin: 0; }
+    .planner-card > *:not(#card-preview) { display: none !important; }
+    .card-preview {
+      display: block !important;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
     .card-preview .empty-state { display: none; }
-    .lanyard-card { width: 3.25in; min-height: 4.75in; padding: 0.2in; border: 1px solid #c8d1dc; border-radius: 0.12in; box-shadow: none; }
-    .lanyard-logo { max-width: 1.55in; max-height: 0.65in; }
-    .lanyard-card h3 { font-size: 18pt; line-height: 1.1; }
-    .lanyard-card li { grid-template-columns: 0.95in 1fr; font-size: 10pt; }
+    .lanyard-card {
+      box-sizing: border-box;
+      width: 148mm;
+      height: 210mm;
+      padding: 12mm 16mm;
+      box-shadow: none;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      margin: 0 auto;
+      page-break-after: always;
+      break-after: page;
+    }
+    .lanyard-logo {
+      display: block;
+      width: 120mm;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto 6mm auto;
+      padding: 2mm 4mm;
+      filter: brightness(0) saturate(100%) invert(44%) sepia(95%) saturate(1442%) hue-rotate(165deg) brightness(97%) contrast(101%);
+    }
+    .lanyard-name {
+      font-size: 30pt;
+      line-height: 1.2;
+      margin: 0 0 6mm 0;
+      text-align: center;
+      width: 100%;
+    }
+    .lanyard-card ol {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 2.5mm;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .lanyard-card li {
+      display: flex;
+      flex-direction: column;
+      align-items: left;
+      justify-content: left;
+      text-align: left;
+      font-size: 10.5pt;
+      gap: 0.75mm;
+      padding-top: 2mm;
+      border-top: 1px solid #dce3ea;
+      width: 100%;
+    }
+    .lanyard-time { font-weight: 800; color: #485467; font-size: 12pt; }
+    .lanyard-session { font-weight: 700; font-size: 15pt; color: #172033; text-align: left; align-items: left;}
+    .lanyard-card:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
   }
 </style>
