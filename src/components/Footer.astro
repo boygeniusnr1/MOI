@@ -1,9 +1,9 @@
 ---
 import { Image } from 'astro:assets';
-import footerLogo from '../assets/MOI-Logo.png';
-import footerLogoMobile from '../assets/MOI-Logo-mobile.png';
+import footerLogo from '../assets/MOI-Logo-Blue.svg';
+import footerLogoMobile from '../assets/MOI-Blue.svg';
 import facebookIcon from '../../facebook.svg?url';
-import twitterIcon from '../../twitter.svg?url';
+import xIcon from '../../x.svg?url';
 import instagramIcon from '../../instagram.svg?url';
 ---
 <footer class="footer surface-container-low">
@@ -16,13 +16,13 @@ import instagramIcon from '../../instagram.svg?url';
         </a>
         <p class="body-sm">Inspiring young minds to be curious, to grow and to be challenged through STEAMS learning. Based in Nelson, New Zealand.</p>
         <div class="social-links">
-          <a href="#" class="social-link" aria-label="Facebook">
+          <a href="https://www.facebook.com/moinelson/" class="social-link" aria-label="Facebook">
             <img src={facebookIcon} alt="" width="20" height="20" />
           </a>
-          <a href="#" class="social-link" aria-label="X (Twitter)">
-            <img src={twitterIcon} alt="" width="20" height="20" />
+          <a href="https://x.com/INSPIREnelson/" class="social-link" aria-label="X">
+            <img src={xIcon} alt="" width="20" height="20" />
           </a>
-          <a href="#" class="social-link" aria-label="Instagram">
+          <a href="https://www.instagram.com/ministryofinspirationorg/" class="social-link" aria-label="Instagram">
             <img src={instagramIcon} alt="" width="20" height="20" />
           </a>
         </div>
@@ -93,6 +93,7 @@ import instagramIcon from '../../instagram.svg?url';
 
     .logo-mobile-img {
       display: block;
+      margin: 0;
       height: 36px;
       width: min(100%, 260px);
       max-width: 100%;

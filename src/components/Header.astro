@@ -1,14 +1,30 @@
 ---
+import { Image } from 'astro:assets';
 import ThemeToggle from './ThemeToggle.astro';
+import headerLogo from '../assets/MOI-Logo-Blue.svg';
+import headerLogoMobile from '../assets/MOI-Blue.svg';
 ---
 <header class="header glass shadow-ambient">
   <div class="container">
     <a href="/" class="logo-link">
-      <img src="/MOI-Logo.png" alt="Ministry of Inspiration Logo" class="logo-img" />
-      <span
-        class="logo-mobile-mask"
-        role="img"
-        aria-label="Ministry of Inspiration Logo"></span>
+      <Image
+        src={headerLogo}
+        alt="Ministry of Inspiration Logo"
+        class="logo-img"
+        loading="eager"
+        decoding="async"
+        width={483}
+        height={75}
+      />
+      <Image
+        src={headerLogoMobile}
+        alt="Ministry of Inspiration Logo"
+        class="logo-mobile-img"
+        loading="eager"
+        decoding="async"
+        width={475}
+        height={227}
+      />
     </a>
     <nav class="primary-nav" aria-label="Primary navigation">
       <ul class="nav-desktop">
@@ -39,7 +55,9 @@ import ThemeToggle from './ThemeToggle.astro';
       </div>
     </nav>
     <div class="actions">
-      <ThemeToggle />
+      <div class="theme-toggle-wrapper">
+        <ThemeToggle />
+      </div>
       <a href="/signup" class="btn-primary">Sign Up</a>
     </div>
   </div>
@@ -62,6 +80,9 @@ import ThemeToggle from './ThemeToggle.astro';
     <li><a href="/shop" class="label-md">Shop</a></li>
     <li><a href="/about" class="label-md">About</a></li>
   </ul>
+  <div class="mobile-menu-actions">
+    <ThemeToggle />
+  </div>
 </div>
 
 <script is:inline>
@@ -78,8 +99,8 @@ import ThemeToggle from './ThemeToggle.astro';
 		}
 
 		function focusables() {
-			var links = panel.querySelectorAll('a[href]');
-			return [btn].concat(Array.prototype.slice.call(links));
+			var focusable = panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])');
+			return [btn].concat(Array.prototype.slice.call(focusable));
 		}
 
 		function setOpen(open) {
@@ -395,8 +416,7 @@ import ThemeToggle from './ThemeToggle.astro';
     display: block;
   }
 
-  /* Compact wordmark (fills less horizontal space while nav + actions stay visible) */
-  .logo-mobile-mask {
+  .logo-mobile-img {
     display: none;
   }
 
@@ -413,21 +433,11 @@ import ThemeToggle from './ThemeToggle.astro';
       display: none;
     }
 
-    .logo-mobile-mask {
+    .logo-mobile-img {
       display: block;
       height: 30px;
-      width: min(28vw, 200px);
+      width: auto;
       max-width: 100%;
-      background-color: var(--primary);
-      mask-image: url('/MOI-Logo-mobile.png');
-      mask-repeat: no-repeat;
-      mask-position: left center;
-      mask-size: contain;
-      mask-mode: alpha;
-      -webkit-mask-image: url('/MOI-Logo-mobile.png');
-      -webkit-mask-repeat: no-repeat;
-      -webkit-mask-position: left center;
-      -webkit-mask-size: contain;
     }
 
     nav .nav-desktop {
@@ -458,17 +468,21 @@ import ThemeToggle from './ThemeToggle.astro';
       min-width: 0;
     }
 
-    .logo-mobile-mask {
-      display: block;
-      height: 28px;
-      /* Empty span has no intrinsic width — mask needs explicit dimensions */
-      width: clamp(72px, 32vw, 124px);
-      flex-shrink: 0;
-    }
-
     .actions {
       flex-shrink: 0;
       gap: 0.35rem;
+    }
+
+    .theme-toggle-wrapper {
+      display: none;
+    }
+
+    .mobile-menu-actions {
+      margin-top: 1.5rem;
+    }
+
+    .mobile-menu-actions > * {
+      width: 100%;
     }
 
     .actions .btn-primary {

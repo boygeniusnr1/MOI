@@ -3,7 +3,6 @@
 <button
 	type="button"
 	class="theme-toggle"
-	id="theme-toggle"
 	aria-label="Theme: matching device setting"
 	title="Theme: matching device setting"
 >
@@ -46,8 +45,8 @@
 		}
 
 		function syncToggleUi(pref) {
-			var btn = document.getElementById('theme-toggle');
-			if (!btn) return;
+			var buttons = document.querySelectorAll('.theme-toggle');
+			if (!buttons.length) return;
 
 			var labels = {
 				system: {
@@ -57,8 +56,10 @@
 				light: { label: 'Theme: light', title: 'Theme: light' },
 				dark: { label: 'Theme: dark', title: 'Theme: dark' },
 			};
-			btn.setAttribute('aria-label', labels[pref].label);
-			btn.setAttribute('title', labels[pref].title);
+			buttons.forEach(function (btn) {
+				btn.setAttribute('aria-label', labels[pref].label);
+				btn.setAttribute('title', labels[pref].title);
+			});
 		}
 
 		function applyPreference(pref) {
@@ -92,7 +93,9 @@
 			applyPreference(next);
 		}
 
-		document.getElementById('theme-toggle')?.addEventListener('click', cyclePreference);
+		document.querySelectorAll('.theme-toggle').forEach(function (toggle) {
+			toggle.addEventListener('click', cyclePreference);
+		});
 
 		hydrateToggleFromDocument();
 
