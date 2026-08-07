@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import logo from '../../assets/MOI-Logo-Blue.svg';
+import logo from '../../assets/MOI-Logo.svg';
 ---
 
 <Layout title="Session Planner | MOI Admin">
@@ -40,6 +40,10 @@ import logo from '../../assets/MOI-Logo-Blue.svg';
         <label class="upload-box" for="xlsx-file">
           <span class="label-md">XLSX spreadsheet</span>
           <input id="xlsx-file" name="xlsx-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required />
+        </label>
+        <label class="upload-box" for="room-file">
+          <span class="label-md">Room mapping workbook (optional)</span>
+          <input id="room-file" name="room-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
         </label>
         <button class="btn-primary" type="submit">Validate spreadsheet</button>
         <button id="export-pdf-btn" class="btn-secondary" type="button" disabled>Export lanyard PDF</button>
@@ -144,6 +148,38 @@ import logo from '../../assets/MOI-Logo-Blue.svg';
       return { base, part };
     }
 
+    function getSessionLookupKey(session) {
+      const sessionPart = getSessionPart(session);
+      if (sessionPart?.base) return sessionPart.base;
+      return cleanCell(session).toLocaleLowerCase();
+    }
+
+    function parseRoomMappingRows(rows) {
+      if (!rows.length) return new Map();
+
+      const header = rows[0].map((cell) => cleanCell(cell).toLocaleLowerCase());
+      const sessionIndex = header.findIndex((cell) => cell.includes('session'));
+      const roomIndex = header.findIndex((cell) => cell.includes('room'));
+
+      if (sessionIndex === -1 || roomIndex === -1) {
+        throw new Error('The room mapping workbook must include Session name and room number columns.');
+      }
+
+      return new Map(
+        rows
+          .slice(1)
+          .filter((row) => row && row.some((cell) => cleanCell(cell).length > 0))
+          .map((row) => {
+            const sessionName = cleanCell(row[sessionIndex]);
+            const roomNumber = cleanCell(row[roomIndex]);
+
+            if (!sessionName || !roomNumber) return null;
+            return [getSessionLookupKey(sessionName), roomNumber];
+          })
+          .filter(Boolean)
+      );
+    }
+
     function validateSessionPlannerRows(rows) {
       const validRows = rows.filter(hasAnySession);
       const removedRows = rows.filter((row) => !hasAnySession(row));
@@ -201,6 +237,7 @@ import logo from '../../assets/MOI-Logo-Blue.svg';
 
     const form = document.getElementById('planner-form');
     const fileInput = document.getElementById('xlsx-file');
+    const roomFileInput = document.getElementById('room-file');
     const status = document.getElementById('status');
     const keptCount = document.getElementById('kept-count');
     const removedCount = document.getElementById('removed-count');
@@ -212,6 +249,7 @@ import logo from '../../assets/MOI-Logo-Blue.svg';
     const timeInputs = Array.from({ length: SESSION_COUNT }, (_, index) => document.getElementById(`session-time-${index + 1}`));
     let latestValidRows = [];
     let latestHasErrors = true;
+    let latestRoomLookup = new Map();
 
     function setStatus(message, isError = false) {
       status.textContent = message;
@@ -255,12 +293,20 @@ import logo from '../../assets/MOI-Logo-Blue.svg';
           ${logoSrc ? `<img class="lanyard-logo" src="${logoSrc}" alt="Ministry of Inspiration logo" />` : ''}
           <h3 class="lanyard-name">${escapeHtml(participantName(row))}</h3>
           <ol>
-            ${row.sessions.map((session, index) => `
-              <li>
-                <span class="lanyard-time">${escapeHtml(sessionTimes[index])}</span>
-                <span class="lanyard-session">${escapeHtml(session)}</span>
-              </li>
-            `).join('')}
+            ${row.sessions.map((session, index) => {
+              const lookupKey = getSessionLookupKey(session);
+              const roomNumber = latestRoomLookup.get(lookupKey);
+              const roomMarkup = roomNumber ? `<span class="lanyard-room">${escapeHtml(roomNumber)}</span>` : '';
+              return `
+                <li>
+                  <span class="lanyard-time">${escapeHtml(sessionTimes[index])}</span>
+                  <div class="lanyard-session-row">
+                    <span class="lanyard-session">${escapeHtml(session)}</span>
+                    ${roomMarkup}
+                  </div>
+                </li>
+              `;
+            }).join('')}
           </ol>
         </article>
       `).join('');
@@ -300,21 +346,35 @@ import logo from '../../assets/MOI-Logo-Blue.svg';
         return;
       }
 
-      const workbook = window.XLSX.read(await file.arrayBuffer(), { type: 'array' });
-      const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-      const rawRows = window.XLSX.utils.sheet_to_json(firstSheet, { header: 1, blankrows: false }).slice(1);
-      const result = validateSessionPlannerRows(normalizeUploadedRows(rawRows));
+      try {
+        const workbook = window.XLSX.read(await file.arrayBuffer(), { type: 'array' });
+        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rawRows = window.XLSX.utils.sheet_to_json(firstSheet, { header: 1, blankrows: false }).slice(1);
 
-      keptCount.textContent = String(result.validRows.length);
-      removedCount.textContent = String(result.removedRows.length);
-      issueCount.textContent = String(result.issues.length);
-      renderIssues(result.issues);
-      latestValidRows = result.validRows;
-      latestHasErrors = result.hasErrors;
-      exportPdfBtn.disabled = !latestValidRows.length || latestHasErrors;
-      renderRows(result.validRows);
-      renderCards(result.validRows);
-      setStatus(result.hasErrors ? 'Spreadsheet loaded with errors to fix before PDF export.' : 'Spreadsheet is ready to export as lanyard cards.', result.hasErrors);
+        let roomLookup = new Map();
+        if (roomFileInput.files?.[0]) {
+          const roomWorkbook = window.XLSX.read(await roomFileInput.files[0].arrayBuffer(), { type: 'array' });
+          const roomSheet = roomWorkbook.Sheets[roomWorkbook.SheetNames[0]];
+          const roomRows = window.XLSX.utils.sheet_to_json(roomSheet, { header: 1, blankrows: false });
+          roomLookup = parseRoomMappingRows(roomRows);
+        }
+
+        const result = validateSessionPlannerRows(normalizeUploadedRows(rawRows));
+
+        keptCount.textContent = String(result.validRows.length);
+        removedCount.textContent = String(result.removedRows.length);
+        issueCount.textContent = String(result.issues.length);
+        renderIssues(result.issues);
+        latestValidRows = result.validRows;
+        latestHasErrors = result.hasErrors;
+        latestRoomLookup = roomLookup;
+        exportPdfBtn.disabled = !latestValidRows.length || latestHasErrors;
+        renderRows(result.validRows);
+        renderCards(result.validRows);
+        setStatus(result.hasErrors ? 'Spreadsheet loaded with errors to fix before PDF export.' : 'Spreadsheet is ready to export as lanyard cards.', result.hasErrors);
+      } catch (error) {
+        setStatus(error instanceof Error ? error.message : 'The workbook could not be processed.', true);
+      }
     });
 
     timeInputs.forEach((input) => input.addEventListener('input', syncCardPreview));
@@ -369,7 +429,9 @@ import logo from '../../assets/MOI-Logo-Blue.svg';
   .issue { display: grid; gap: 0.25rem; border-left: 4px solid var(--error); }
   .issue.warning { border-left-color: var(--tertiary); }
   .lanyard-time { font-weight: 800; color: #485467; }
+  .lanyard-session-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
   .lanyard-session { font-weight: 700; }
+  .lanyard-room { font-weight: 700; color: var(--primary); white-space: nowrap; }
   .table-wrap { overflow-x: auto; border-radius: 1rem; border: 1px solid var(--outline-variant); }
   table { width: 100%; border-collapse: collapse; background: var(--surface); }
   th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--outline-variant); text-align: left; white-space: nowrap; }
@@ -380,6 +442,29 @@ import logo from '../../assets/MOI-Logo-Blue.svg';
     html, body { width: 100%; margin: 0; padding: 0; background: white; }
     .planner-shell { padding: 0; background: white; margin: 0; }
     .planner-card { box-shadow: none; padding: 0; max-width: none; margin: 0; }
+    .planner-shell,
+    .planner-card,
+    .card-settings,
+    .summary-grid article,
+    .empty-state,
+    .issue,
+    .table-wrap,
+    table,
+    th,
+    td,
+    .upload-box input,
+    .time-grid input,
+    .lanyard-card,
+    .lanyard-logo,
+    .lanyard-name,
+    .lanyard-session {
+      color: #000 !important;
+      background: white !important;
+      border-color: #000 !important;
+      box-shadow: none !important;
+      filter: grayscale(1) !important;
+      -webkit-filter: grayscale(1) !important;
+    }
     .planner-card > *:not(#card-preview) { display: none !important; }
     .card-preview {
       display: block !important;
@@ -441,8 +526,16 @@ import logo from '../../assets/MOI-Logo-Blue.svg';
       border-top: 1px solid #dce3ea;
       width: 100%;
     }
-    .lanyard-time { font-weight: 800; color: #485467; font-size: 12pt; }
-    .lanyard-session { font-weight: 700; font-size: 15pt; color: #172033; text-align: left; align-items: left;}
+    .lanyard-session-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      width: 100%;
+    }
+    .lanyard-time { font-weight: 800; font-size: 12pt; color: #676767; text-align: left; }
+    .lanyard-session { font-weight: 700; font-size: 15pt; text-align: left; align-items: left; }
+    .lanyard-room { font-weight: 700; font-size: 13pt; white-space: nowrap; color: #676767;}
     .lanyard-card:last-child {
       page-break-after: auto;
       break-after: auto;
