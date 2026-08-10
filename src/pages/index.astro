@@ -105,11 +105,60 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 					<p class="body-md">Our work is made possible through the generous support of our partners.</p>
 				</div>
 				<div class="sponsors-grid">
-					<!-- Placeholders for sponsor logos -->
-					<div class="sponsor-logo">Logo 1</div>
-					<div class="sponsor-logo">Logo 2</div>
-					<div class="sponsor-logo">Logo 3</div>
-					<div class="sponsor-logo">Logo 4</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/TheTrusts_Horizontal.png" alt="The Trusts" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/Spark-Logo.svg" alt="Spark" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/Scott-Logo.svg" alt="Scott" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/Bay-Trust-Logo.png" alt="Bay Trust" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/Tapuae-Roa-Logo.png" alt="Tapuae Roa" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/Lion-Foundation-Logo.png" alt="Lion Foundation" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/Lotto-NZ-Logo.png" alt="Lotto NZ" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/Rotorua-Trust-Logo.png" alt="Rotorua Trust" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/Trust-Horizon-Logo.png" alt="Trust Horizon" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/Pub-Charity-Logo.jpg" alt="Pub Charity" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/Garin-College-Logo.png" alt="Garin College" width="140" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/Blue-Sky-Community-Trust.png" alt="Blue Sky Community Trust" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/NBS-Logo.png" alt="NBS" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/Resene-Logo.png" alt="Resene" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/Jaycar-Logo.png" alt="Jaycar" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/June-Gray-Logo.png" alt="June Gray Charitable Trust" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/TDC-Logo.png" alt="Tasman District Council" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
+					<div class="sponsor-card surface-container-lowest shadow-ambient">
+						<img src="/sponsors/MTA-Logo.svg" alt="Modern Teaching Aids" width="240" height="auto" loading="lazy" decoding="async" />
+					</div>
 				</div>
 			</div>
 		</section>
@@ -342,17 +391,33 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 	}
 
 	.sponsors-grid {
-		display: flex;
-		justify-content: center;
-		gap: 4rem;
-		flex-wrap: wrap;
-		opacity: 0.6;
+		display: grid;
+		gap: 2rem;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 	}
 
-	.sponsor-logo {
-		font-family: 'Plus Jakarta Sans', sans-serif;
-		font-weight: 700;
-		color: var(--on-surface-variant);
+	.sponsor-card {
+		height: 220px;
+		padding: 2rem;
+		border-radius: var(--radius-xl);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: transform 0.3s ease;
+		background-color: rgb(255, 255, 255);
+		border: 1px solid rgba(255,255,255,0.04);
+		box-shadow: 0 8px 20px rgba(2,6,23,0.6);
+		backdrop-filter: blur(6px);
+	}
+
+	.sponsor-card:hover {
+		transform: scale(1.02);
+	}
+
+	.sponsor-card img {
+		max-width: 100%;
+		height: auto;
+		object-fit: contain;
 	}
 
 	@media (max-width: 1024px) {
