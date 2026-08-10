@@ -9,30 +9,18 @@ import logo from '../../assets/MOI-Logo.svg';
       <p class="label-md eyebrow">Private admin tool</p>
       <h1 class="display-md">Event session planner</h1>
       <p class="body-md intro">
-        Upload an XLSX spreadsheet with six columns: First name, Last name, Session 1, Session 2, Session 3, and Session 4.
+        Upload an XLSX spreadsheet with the columns First name, Last name, School (optional), Session 1, Session 2, Session 3, and Session 4.
         Rows with no session selections are removed before validation, and first/last names are reformatted with an initial capital.
       </p>
 
       <section class="card-settings" aria-label="Lanyard card settings">
         <h2 class="headline-md">Lanyard PDF settings</h2>
-        <p class="body-sm">Set the times shown next to each session on the printable lanyard cards.</p>
+        <p class="body-sm">Each printed session slot will use the simple numbering shown below.</p>
         <div class="time-grid">
-          <label>
-            <span class="label-sm">Session 1 time</span>
-            <input id="session-time-1" type="text" value="9:00 AM" />
-          </label>
-          <label>
-            <span class="label-sm">Session 2 time</span>
-            <input id="session-time-2" type="text" value="10:00 AM" />
-          </label>
-          <label>
-            <span class="label-sm">Session 3 time</span>
-            <input id="session-time-3" type="text" value="11:00 AM" />
-          </label>
-          <label>
-            <span class="label-sm">Session 4 time</span>
-            <input id="session-time-4" type="text" value="12:00 PM" />
-          </label>
+          <div class="time-slot-pill">1</div>
+          <div class="time-slot-pill">2</div>
+          <div class="time-slot-pill">3</div>
+          <div class="time-slot-pill">4</div>
         </div>
       </section>
 
@@ -102,7 +90,7 @@ import logo from '../../assets/MOI-Logo.svg';
   <script is:inline>
     const SESSION_COUNT = 4;
     const whitespacePattern = /\s+/g;
-    const partPattern = /^(.*?)(?:\s+|-|_)?([ab])$/i;
+    const partPattern = /^(.*?)(?:\s+)([ab])$/i;
     const namePartPattern = /(^|[\s'-])([\p{L}])/gu;
 
     function cleanCell(value) {
@@ -128,12 +116,33 @@ import logo from '../../assets/MOI-Logo.svg';
       return row.sessions.some((session) => cleanCell(session).length > 0);
     }
 
+    function findHeaderIndex(headers, candidates) {
+      return headers.findIndex((header) => {
+        const normalizedHeader = cleanCell(header).toLocaleLowerCase();
+        return candidates.some((candidate) => {
+          const normalizedCandidate = cleanCell(candidate).toLocaleLowerCase();
+          return normalizedHeader === normalizedCandidate || normalizedHeader.includes(normalizedCandidate) || normalizedCandidate.includes(normalizedHeader);
+        });
+      });
+    }
+
     function normalizeUploadedRows(rows) {
-      return rows.map((row, index) => ({
+      const headers = (rows[0] || []).map((cell) => cleanCell(cell));
+      const normalizedHeaders = headers.map((header) => cleanCell(header).toLocaleLowerCase());
+      const firstNameIndex = findHeaderIndex(normalizedHeaders, ['first name', 'firstname']);
+      const lastNameIndex = findHeaderIndex(normalizedHeaders, ['last name', 'lastname']);
+      const schoolIndex = findHeaderIndex(normalizedHeaders, ['school']);
+      const sessionIndices = Array.from({ length: SESSION_COUNT }, (_, index) => findHeaderIndex(normalizedHeaders, [`session ${index + 1}`, `session${index + 1}`]));
+
+      return rows.slice(1).map((row, index) => ({
         rowNumber: index + 2,
-        firstName: formatName(row[0]),
-        lastName: formatName(row[1]),
-        sessions: Array.from({ length: SESSION_COUNT }, (_, sessionIndex) => cleanCell(row[sessionIndex + 2])),
+        firstName: formatName(firstNameIndex >= 0 ? row[firstNameIndex] : row[0]),
+        lastName: formatName(lastNameIndex >= 0 ? row[lastNameIndex] : row[1]),
+        school: cleanCell(schoolIndex >= 0 ? row[schoolIndex] : ''),
+        sessions: Array.from({ length: SESSION_COUNT }, (_, sessionIndex) => {
+          const resolvedIndex = sessionIndices[sessionIndex] >= 0 ? sessionIndices[sessionIndex] : sessionIndex + 2;
+          return cleanCell(row[resolvedIndex]);
+        }),
       }));
     }
 
@@ -246,7 +255,7 @@ import logo from '../../assets/MOI-Logo.svg';
     const rowsBody = document.getElementById('rows-body');
     const exportPdfBtn = document.getElementById('export-pdf-btn');
     const cardPreview = document.getElementById('card-preview');
-    const timeInputs = Array.from({ length: SESSION_COUNT }, (_, index) => document.getElementById(`session-time-${index + 1}`));
+    const timeLabels = Array.from({ length: SESSION_COUNT }, (_, index) => String(index + 1));
     let latestValidRows = [];
     let latestHasErrors = true;
     let latestRoomLookup = new Map();
@@ -277,7 +286,7 @@ import logo from '../../assets/MOI-Logo.svg';
     }
 
     function getSessionTimes() {
-      return timeInputs.map((input, index) => cleanCell(input.value) || `Session ${index + 1}`);
+      return timeLabels;
     }
 
     function renderCards(rows) {
@@ -291,7 +300,10 @@ import logo from '../../assets/MOI-Logo.svg';
       cardPreview.innerHTML = rows.map((row) => `
         <article class="lanyard-card">
           ${logoSrc ? `<img class="lanyard-logo" src="${logoSrc}" alt="Ministry of Inspiration logo" />` : ''}
-          <h3 class="lanyard-name">${escapeHtml(participantName(row))}</h3>
+          <div class="lanyard-name-block">
+            <h3 class="lanyard-name">${escapeHtml(participantName(row))}</h3>
+            ${row.school ? `<p class="lanyard-school">${escapeHtml(row.school)}</p>` : ''}
+          </div>
           <ol>
             ${row.sessions.map((session, index) => {
               const lookupKey = getSessionLookupKey(session);
@@ -349,7 +361,7 @@ import logo from '../../assets/MOI-Logo.svg';
       try {
         const workbook = window.XLSX.read(await file.arrayBuffer(), { type: 'array' });
         const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-        const rawRows = window.XLSX.utils.sheet_to_json(firstSheet, { header: 1, blankrows: false }).slice(1);
+        const rawRows = window.XLSX.utils.sheet_to_json(firstSheet, { header: 1, blankrows: false });
 
         let roomLookup = new Map();
         if (roomFileInput.files?.[0]) {
@@ -376,8 +388,6 @@ import logo from '../../assets/MOI-Logo.svg';
         setStatus(error instanceof Error ? error.message : 'The workbook could not be processed.', true);
       }
     });
-
-    timeInputs.forEach((input) => input.addEventListener('input', syncCardPreview));
 
     exportPdfBtn.addEventListener('click', async () => {
       if (!latestValidRows.length || latestHasErrors) {
@@ -411,8 +421,7 @@ import logo from '../../assets/MOI-Logo.svg';
   .card-settings { margin: 2rem 0; padding: 1.25rem; border-radius: 1.25rem; background: var(--surface-container); }
   .card-settings h2 { margin-bottom: 0.5rem; }
   .time-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
-  .time-grid label { display: grid; gap: 0.4rem; }
-  .time-grid input { border: 1px solid var(--outline-variant); border-radius: 999px; padding: 0.75rem 1rem; background: var(--surface); color: var(--on-surface); }
+  .time-slot-pill { display: flex; align-items: center; justify-content: center; border: 1px solid var(--outline-variant); border-radius: 999px; padding: 0.75rem 1rem; background: var(--surface); color: var(--on-surface); font-weight: 700; }
   .planner-form { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin: 2rem 0; }
   .upload-box { display: grid; gap: 0.5rem; min-width: min(100%, 360px); }
   .upload-box input { border: 1px solid var(--outline-variant); border-radius: 999px; padding: 0.85rem 1rem; background: var(--surface); color: var(--on-surface); }
@@ -428,6 +437,9 @@ import logo from '../../assets/MOI-Logo.svg';
   .issues-list { display: grid; gap: 0.75rem; }
   .issue { display: grid; gap: 0.25rem; border-left: 4px solid var(--error); }
   .issue.warning { border-left-color: var(--tertiary); }
+  .lanyard-name-block { display: flex; flex-direction: column; margin: 0 0 6mm 0; gap: 0.75mm; }
+  .lanyard-name { margin: 0; font-weight: 700; }
+  .lanyard-school { margin: 0; font-size: 0.95rem; font-weight: 600; color: #5a6472; }
   .lanyard-time { font-weight: 800; color: #485467; }
   .lanyard-session-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
   .lanyard-session { font-weight: 700; }
@@ -498,12 +510,29 @@ import logo from '../../assets/MOI-Logo.svg';
       margin: 0 auto 6mm auto;
       padding: 2mm 4mm;
     }
+    .lanyard-name-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25mm;
+      margin: 0 0 6mm 0;
+      width: 100%;
+    }
     .lanyard-name {
       font-size: 30pt;
       line-height: 1.2;
-      margin: 0 0 6mm 0;
+      margin: 0;
       text-align: center;
       width: 100%;
+    }
+    .lanyard-school {
+      margin: 0;
+      font-size: 18pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #3b3b3b;
+      text-align: center;
     }
     .lanyard-card ol {
       display: flex;
