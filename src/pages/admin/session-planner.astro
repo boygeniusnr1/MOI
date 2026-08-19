@@ -34,7 +34,10 @@ import logo from '../../assets/MOI-Logo.svg';
           <input id="room-file" name="room-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
         </label>
         <button class="btn-primary" type="submit">Validate spreadsheet</button>
-        <button id="export-pdf-btn" class="btn-secondary" type="button" disabled>Export lanyard PDF</button>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <button id="export-friday-btn" class="btn-secondary" type="button" disabled>Export Friday PDF</button>
+          <button id="export-saturday-btn" class="btn-secondary" type="button" disabled>Export Saturday PDF</button>
+        </div>
       </form>
 
       <div id="status" class="status body-sm" role="status">No spreadsheet loaded yet.</div>
@@ -43,10 +46,6 @@ import logo from '../../assets/MOI-Logo.svg';
         <article>
           <span class="label-sm">Kept rows</span>
           <strong id="kept-count">0</strong>
-        </article>
-        <article>
-          <span class="label-sm">Removed blank rows</span>
-          <strong id="removed-count">0</strong>
         </article>
         <article>
           <span class="label-sm">Issues</span>
@@ -65,17 +64,23 @@ import logo from '../../assets/MOI-Logo.svg';
           <table>
             <thead>
               <tr>
+                <th>Order #</th>
                 <th>Row</th>
                 <th>First name</th>
                 <th>Last name</th>
-                <th>Session 1</th>
-                <th>Session 2</th>
-                <th>Session 3</th>
-                <th>Session 4</th>
+                <th>Ticket Type</th>
+                <th>School</th>
+                <th>Friday Session 1</th>
+                <th>Friday Session 2</th>
+                <th>Friday Session 3</th>
+                <th>Friday Session 4</th>
+                <th>Saturday Session 1</th>
+                <th>Saturday Session 2</th>
+                <th>Saturday All Day</th>
               </tr>
             </thead>
             <tbody id="rows-body">
-              <tr><td colspan="7">Upload a spreadsheet to preview cleaned rows.</td></tr>
+              <tr><td colspan="13">Upload a spreadsheet to preview cleaned rows.</td></tr>
             </tbody>
           </table>
         </div>
@@ -90,7 +95,8 @@ import logo from '../../assets/MOI-Logo.svg';
   <script is:inline>
     const SESSION_COUNT = 4;
     const whitespacePattern = /\s+/g;
-    const partPattern = /^(.*?)(?:\s+)([ab])$/i;
+    // Match trailing " PART A" or " PART B" (case-insensitive)
+    const partPattern = /^(.*?)(?:\s+part\s+([ab]))$/i;
     const namePartPattern = /(^|[\s'-])([\p{L}])/gu;
 
     function cleanCell(value) {
@@ -113,7 +119,7 @@ import logo from '../../assets/MOI-Logo.svg';
     }
 
     function hasAnySession(row) {
-      return row.sessions.some((session) => cleanCell(session).length > 0);
+      return (row.fridaySessions || []).some((s) => cleanCell(s).length > 0) || (row.saturdaySessions || []).some((s) => cleanCell(s).length > 0) || cleanCell(row.saturdayAllDay).length > 0;
     }
 
     function findHeaderIndex(headers, candidates) {
@@ -129,20 +135,34 @@ import logo from '../../assets/MOI-Logo.svg';
     function normalizeUploadedRows(rows) {
       const headers = (rows[0] || []).map((cell) => cleanCell(cell));
       const normalizedHeaders = headers.map((header) => cleanCell(header).toLocaleLowerCase());
+      const orderIndex = findHeaderIndex(normalizedHeaders, ['order #', 'order number', 'order']);
       const firstNameIndex = findHeaderIndex(normalizedHeaders, ['first name', 'firstname']);
       const lastNameIndex = findHeaderIndex(normalizedHeaders, ['last name', 'lastname']);
+      const ticketTypeIndex = findHeaderIndex(normalizedHeaders, ['ticket type', 'ticket']);
       const schoolIndex = findHeaderIndex(normalizedHeaders, ['school']);
-      const sessionIndices = Array.from({ length: SESSION_COUNT }, (_, index) => findHeaderIndex(normalizedHeaders, [`session ${index + 1}`, `session${index + 1}`]));
+
+      // Friday session columns
+      const fridayIndices = Array.from({ length: SESSION_COUNT }, (_, index) => findHeaderIndex(normalizedHeaders, [`friday session ${index + 1}`, `friday session${index + 1}`, `session ${index + 1}`, `session${index + 1}`]));
+      // Saturday could be 2 sessions or an All Day column
+      const saturdayIndices = [findHeaderIndex(normalizedHeaders, ['saturday session 1', 'saturday session1', 'saturday 1']), findHeaderIndex(normalizedHeaders, ['saturday session 2', 'saturday session2', 'saturday 2'])];
+      const saturdayAllDayIndex = findHeaderIndex(normalizedHeaders, ['saturday all day', 'saturday allday', 'saturday all-day', 'saturday all day session']);
 
       return rows.slice(1).map((row, index) => ({
         rowNumber: index + 2,
+        orderNumber: orderIndex >= 0 ? cleanCell(row[orderIndex]) : '',
         firstName: formatName(firstNameIndex >= 0 ? row[firstNameIndex] : row[0]),
         lastName: formatName(lastNameIndex >= 0 ? row[lastNameIndex] : row[1]),
+        ticketType: ticketTypeIndex >= 0 ? cleanCell(row[ticketTypeIndex]) : '',
         school: cleanCell(schoolIndex >= 0 ? row[schoolIndex] : ''),
-        sessions: Array.from({ length: SESSION_COUNT }, (_, sessionIndex) => {
-          const resolvedIndex = sessionIndices[sessionIndex] >= 0 ? sessionIndices[sessionIndex] : sessionIndex + 2;
+        fridaySessions: Array.from({ length: SESSION_COUNT }, (_, sessionIndex) => {
+          const resolvedIndex = fridayIndices[sessionIndex] >= 0 ? fridayIndices[sessionIndex] : sessionIndex + 2;
           return cleanCell(row[resolvedIndex]);
         }),
+        saturdaySessions: Array.from({ length: 2 }, (_, sIndex) => {
+          const resolvedIndex = saturdayIndices[sIndex] >= 0 ? saturdayIndices[sIndex] : null;
+          return resolvedIndex !== null ? cleanCell(row[resolvedIndex]) : '';
+        }),
+        saturdayAllDay: saturdayAllDayIndex >= 0 ? cleanCell(row[saturdayAllDayIndex]) : '',
       }));
     }
 
@@ -190,54 +210,90 @@ import logo from '../../assets/MOI-Logo.svg';
     }
 
     function validateSessionPlannerRows(rows) {
-      const validRows = rows.filter(hasAnySession);
+      // Keep all rows (including those with no sessions) so they appear in the cleaned rows table.
+      const validRows = rows.slice();
       const removedRows = rows.filter((row) => !hasAnySession(row));
       const issues = [];
       const seenNames = new Map();
+      // Report rows with no session selections as warnings (but do not remove them)
+      removedRows.forEach((row) => {
+        issues.push({ orderNumber: row.orderNumber, rowNumber: row.rowNumber, participantName: participantName(row), severity: 'warning', message: 'Row has no session selections.' });
+      });
 
       validRows.forEach((row) => {
         const name = participantName(row);
         const normalizedName = normalizeName(row.firstName, row.lastName);
 
+        const isRowFriday = (row.ticketType || '').toLocaleLowerCase().includes('friday') || (row.fridaySessions || []).some((s) => !!s);
+        const isRowSaturday = (row.ticketType || '').toLocaleLowerCase().includes('saturday') || (row.saturdaySessions || []).some((s) => !!s) || !!cleanCell(row.saturdayAllDay);
+
         if (!row.firstName || !row.lastName) {
-          issues.push({ rowNumber: row.rowNumber, participantName: name, severity: 'error', message: 'Each kept row must include both a first name and a last name.' });
+          issues.push({ orderNumber: row.orderNumber, rowNumber: row.rowNumber, participantName: name, severity: 'error', message: 'Each kept row must include both a first name and a last name.' });
         }
 
         if (normalizedName) {
-          const duplicate = seenNames.get(normalizedName);
-          if (duplicate) {
-            issues.push({ rowNumber: row.rowNumber, participantName: name, severity: 'error', message: `Duplicate participant name also appears on row ${duplicate.rowNumber}.` });
+          const existing = seenNames.get(normalizedName);
+          if (existing) {
+            // If the existing entry already includes the same day, it's a duplicate for that day
+            if ((existing.isFriday && isRowFriday) || (existing.isSaturday && isRowSaturday)) {
+              issues.push({ orderNumber: row.orderNumber, rowNumber: row.rowNumber, participantName: name, severity: 'error', message: `Duplicate participant name also appears on row ${existing.rowNumber}.` });
+            } else {
+              // Merge day flags and keep the earliest rowNumber for messaging
+              existing.isFriday = existing.isFriday || isRowFriday;
+              existing.isSaturday = existing.isSaturday || isRowSaturday;
+            }
           } else {
-            seenNames.set(normalizedName, row);
+            seenNames.set(normalizedName, { rowNumber: row.rowNumber, isFriday: isRowFriday, isSaturday: isRowSaturday });
           }
         }
 
-        if (row.sessions.length !== SESSION_COUNT || row.sessions.some((session) => !session)) {
-          issues.push({ rowNumber: row.rowNumber, participantName: name, severity: 'error', message: `Each kept row must include all ${SESSION_COUNT} session choices.` });
+        // Validate Friday only if this row is for Friday
+        if (isRowFriday) {
+          if (!row.fridaySessions || row.fridaySessions.length !== SESSION_COUNT || row.fridaySessions.some((s) => !s)) {
+            issues.push({ orderNumber: row.orderNumber, rowNumber: row.rowNumber, participantName: name, severity: 'error', message: `Each kept Friday row must include all ${SESSION_COUNT} Friday session choices.` });
+          }
         }
 
-        const partsByBase = new Map();
-        row.sessions.forEach((session, index) => {
-          const sessionPart = getSessionPart(session);
-          if (!sessionPart) return;
-          const baseParts = partsByBase.get(sessionPart.base) ?? new Map();
-          baseParts.set(sessionPart.part, index);
-          partsByBase.set(sessionPart.base, baseParts);
-        });
-
-        partsByBase.forEach((parts, base) => {
-          const aIndex = parts.get('A');
-          const bIndex = parts.get('B');
-          const displayBase = base.replace(/\b\w/g, (letter) => letter.toUpperCase());
-
-          if (aIndex === undefined || bIndex === undefined) {
-            issues.push({ rowNumber: row.rowNumber, participantName: name, severity: 'error', message: `${displayBase} has an A/B part; both A and B must be selected.` });
-            return;
+        // Validate Saturday only if this row is for Saturday
+        if (isRowSaturday) {
+          const hasSatSessions = (row.saturdaySessions || []).some((s) => !!s);
+          const hasSatAllDay = !!cleanCell(row.saturdayAllDay);
+          if (!hasSatSessions && !hasSatAllDay) {
+            issues.push({ orderNumber: row.orderNumber, rowNumber: row.rowNumber, participantName: name, severity: 'error', message: `Saturday must include either two sessions or an 'All Day' selection.` });
           }
+        }
 
-          if (Math.abs(aIndex - bIndex) !== 1) {
-            issues.push({ rowNumber: row.rowNumber, participantName: name, severity: 'error', message: `${displayBase} A and B must be in consecutive session slots.` });
-          }
+        // Parts checking across both day sessions, applied only where parts exist
+        const collectParts = (sessions) => {
+          const partsByBase = new Map();
+          (sessions || []).forEach((session, index) => {
+            const sessionPart = getSessionPart(session);
+            if (!sessionPart) return;
+            const baseParts = partsByBase.get(sessionPart.base) ?? new Map();
+            baseParts.set(sessionPart.part, index);
+            partsByBase.set(sessionPart.base, baseParts);
+          });
+          return partsByBase;
+        };
+
+        const fridayParts = collectParts(row.fridaySessions);
+        const saturdayParts = collectParts(row.saturdaySessions);
+
+        [fridayParts, saturdayParts].forEach((partsByBase) => {
+          partsByBase.forEach((parts, base) => {
+            const aIndex = parts.get('A');
+            const bIndex = parts.get('B');
+            const displayBase = base.replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+            if (aIndex === undefined || bIndex === undefined) {
+              issues.push({ orderNumber: row.orderNumber, rowNumber: row.rowNumber, participantName: name, severity: 'error', message: `${displayBase} has a PART A/B; both PART A and PART B must be selected.` });
+              return;
+            }
+
+            if (Math.abs(aIndex - bIndex) !== 1) {
+              issues.push({ orderNumber: row.orderNumber, rowNumber: row.rowNumber, participantName: name, severity: 'error', message: `${displayBase} PART A and PART B must be in consecutive session slots.` });
+            }
+          });
         });
       });
 
@@ -249,11 +305,11 @@ import logo from '../../assets/MOI-Logo.svg';
     const roomFileInput = document.getElementById('room-file');
     const status = document.getElementById('status');
     const keptCount = document.getElementById('kept-count');
-    const removedCount = document.getElementById('removed-count');
     const issueCount = document.getElementById('issue-count');
     const issuesList = document.getElementById('issues-list');
     const rowsBody = document.getElementById('rows-body');
-    const exportPdfBtn = document.getElementById('export-pdf-btn');
+    const exportFridayBtn = document.getElementById('export-friday-btn');
+    const exportSaturdayBtn = document.getElementById('export-saturday-btn');
     const cardPreview = document.getElementById('card-preview');
     const timeLabels = Array.from({ length: SESSION_COUNT }, (_, index) => String(index + 1));
     let latestValidRows = [];
@@ -279,7 +335,7 @@ import logo from '../../assets/MOI-Logo.svg';
       issuesList.className = 'issues-list';
       issuesList.innerHTML = issues.map((issue) => `
         <article class="issue ${issue.severity}">
-          <strong>Row ${issue.rowNumber}: ${escapeHtml(issue.participantName)}</strong>
+          <strong>${issue.orderNumber ? `Order ${escapeHtml(issue.orderNumber)} — ` : ''}Row ${issue.rowNumber}: ${escapeHtml(issue.participantName)}</strong>
           <span>${escapeHtml(issue.message)}</span>
         </article>
       `).join('');
@@ -297,31 +353,69 @@ import logo from '../../assets/MOI-Logo.svg';
 
       const logoSrc = cardPreview.dataset.logoSrc || '';
       const sessionTimes = getSessionTimes();
-      cardPreview.innerHTML = rows.map((row) => `
-        <article class="lanyard-card">
-          ${logoSrc ? `<img class="lanyard-logo" src="${logoSrc}" alt="Ministry of Inspiration logo" />` : ''}
-          <div class="lanyard-name-block">
-            <h3 class="lanyard-name">${escapeHtml(participantName(row))}</h3>
-            ${row.school ? `<p class="lanyard-school">${escapeHtml(row.school)}</p>` : ''}
-          </div>
-          <ol>
-            ${row.sessions.map((session, index) => {
-              const lookupKey = getSessionLookupKey(session);
-              const roomNumber = latestRoomLookup.get(lookupKey);
-              const roomMarkup = roomNumber ? `<span class="lanyard-room">${escapeHtml(roomNumber)}</span>` : '';
-              return `
-                <li>
-                  <span class="lanyard-time">${escapeHtml(sessionTimes[index])}</span>
-                  <div class="lanyard-session-row">
-                    <span class="lanyard-session">${escapeHtml(session)}</span>
-                    ${roomMarkup}
-                  </div>
-                </li>
-              `;
-            }).join('')}
-          </ol>
-        </article>
-      `).join('');
+      cardPreview.innerHTML = rows.map((row) => {
+        // build list items for Friday (4)
+        const fridayItems = (row.fridaySessions || []).map((session, index) => {
+          const lookupKey = getSessionLookupKey(session);
+          const roomNumber = latestRoomLookup.get(lookupKey);
+          const roomMarkup = roomNumber ? `<span class="lanyard-room">${escapeHtml(roomNumber)}</span>` : '';
+          return `
+            <li>
+              <span class="lanyard-time">Friday ${escapeHtml(String(index + 1))}</span>
+              <div class="lanyard-session-row">
+                <span class="lanyard-session">${escapeHtml(session)}</span>
+                ${roomMarkup}
+              </div>
+            </li>
+          `;
+        }).join('');
+
+        // build list items for Saturday
+        let saturdayItems = '';
+        if (row.saturdayAllDay) {
+          const lookupKey = getSessionLookupKey(row.saturdayAllDay);
+          const roomNumber = latestRoomLookup.get(lookupKey);
+          const roomMarkup = roomNumber ? `<span class="lanyard-room">${escapeHtml(roomNumber)}</span>` : '';
+          saturdayItems = `
+            <li>
+              <span class="lanyard-time">Saturday</span>
+              <div class="lanyard-session-row">
+                <span class="lanyard-session">${escapeHtml(row.saturdayAllDay)}</span>
+                ${roomMarkup}
+              </div>
+            </li>
+          `;
+        } else {
+          saturdayItems = (row.saturdaySessions || []).map((session, index) => {
+            const lookupKey = getSessionLookupKey(session);
+            const roomNumber = latestRoomLookup.get(lookupKey);
+            const roomMarkup = roomNumber ? `<span class="lanyard-room">${escapeHtml(roomNumber)}</span>` : '';
+            return `
+              <li>
+                <span class="lanyard-time">Saturday ${escapeHtml(String(index + 1))}</span>
+                <div class="lanyard-session-row">
+                  <span class="lanyard-session">${escapeHtml(session)}</span>
+                  ${roomMarkup}
+                </div>
+              </li>
+            `;
+          }).join('');
+        }
+
+        return `
+          <article class="lanyard-card">
+            ${logoSrc ? `<img class="lanyard-logo" src="${logoSrc}" alt="Ministry of Inspiration logo" />` : ''}
+            <div class="lanyard-name-block">
+              <h3 class="lanyard-name">${escapeHtml(participantName(row))}</h3>
+              ${row.school ? `<p class="lanyard-school">${escapeHtml(row.school)}</p>` : ''}
+            </div>
+            <ol>
+              ${fridayItems}
+              ${saturdayItems}
+            </ol>
+          </article>
+        `;
+      }).join('');
     }
 
     function syncCardPreview() {
@@ -330,16 +424,21 @@ import logo from '../../assets/MOI-Logo.svg';
 
     function renderRows(rows) {
       if (!rows.length) {
-        rowsBody.innerHTML = '<tr><td colspan="7">No rows with sessions were found.</td></tr>';
+        rowsBody.innerHTML = '<tr><td colspan="13">No rows with sessions were found.</td></tr>';
         return;
       }
 
       rowsBody.innerHTML = rows.map((row) => `
         <tr>
+          <td>${escapeHtml(row.orderNumber)}</td>
           <td>${row.rowNumber}</td>
           <td>${escapeHtml(row.firstName)}</td>
           <td>${escapeHtml(row.lastName)}</td>
-          ${row.sessions.map((session) => `<td>${escapeHtml(session)}</td>`).join('')}
+          <td>${escapeHtml(row.ticketType)}</td>
+          <td>${escapeHtml(row.school)}</td>
+          ${row.fridaySessions.map((s) => `<td>${escapeHtml(s)}</td>`).join('')}
+          ${row.saturdaySessions.map((s) => `<td>${escapeHtml(s)}</td>`).join('')}
+          <td>${escapeHtml(row.saturdayAllDay)}</td>
         </tr>
       `).join('');
     }
@@ -374,13 +473,16 @@ import logo from '../../assets/MOI-Logo.svg';
         const result = validateSessionPlannerRows(normalizeUploadedRows(rawRows));
 
         keptCount.textContent = String(result.validRows.length);
-        removedCount.textContent = String(result.removedRows.length);
         issueCount.textContent = String(result.issues.length);
         renderIssues(result.issues);
         latestValidRows = result.validRows;
         latestHasErrors = result.hasErrors;
         latestRoomLookup = roomLookup;
-        exportPdfBtn.disabled = !latestValidRows.length || latestHasErrors;
+        // enable per-day export buttons if rows are present for that day and no errors
+        const fridayExists = latestValidRows.some((r) => (r.ticketType || '').toLocaleLowerCase().includes('friday'));
+        const saturdayExists = latestValidRows.some((r) => (r.ticketType || '').toLocaleLowerCase().includes('saturday'));
+        exportFridayBtn.disabled = !latestValidRows.length || latestHasErrors || !fridayExists;
+        exportSaturdayBtn.disabled = !latestValidRows.length || latestHasErrors || !saturdayExists;
         renderRows(result.validRows);
         renderCards(result.validRows);
         setStatus(result.hasErrors ? 'Spreadsheet loaded with errors to fix before PDF export.' : 'Spreadsheet is ready to export as lanyard cards.', result.hasErrors);
@@ -389,13 +491,9 @@ import logo from '../../assets/MOI-Logo.svg';
       }
     });
 
-    exportPdfBtn.addEventListener('click', async () => {
-      if (!latestValidRows.length || latestHasErrors) {
-        setStatus('Fix validation errors before exporting lanyard cards.', true);
-        return;
-      }
-
-      syncCardPreview();
+    async function doPrintForRows(rows) {
+      if (!rows.length) return;
+      renderCards(rows);
 
       const images = Array.from(cardPreview.querySelectorAll('img'));
       await Promise.all(
@@ -409,7 +507,35 @@ import logo from '../../assets/MOI-Logo.svg';
       );
 
       window.print();
+    }
+
+    exportFridayBtn?.addEventListener('click', async () => {
+      if (!latestValidRows.length || latestHasErrors) {
+        setStatus('Fix validation errors before exporting lanyard cards.', true);
+        return;
+      }
+      const rows = latestValidRows.filter((r) => (r.ticketType || '').toLocaleLowerCase().includes('friday'));
+      if (!rows.length) {
+        setStatus('No Friday lanyards found to export.', true);
+        return;
+      }
+      await doPrintForRows(rows);
     });
+
+    exportSaturdayBtn?.addEventListener('click', async () => {
+      if (!latestValidRows.length || latestHasErrors) {
+        setStatus('Fix validation errors before exporting lanyard cards.', true);
+        return;
+      }
+      const rows = latestValidRows.filter((r) => (r.ticketType || '').toLocaleLowerCase().includes('saturday'));
+      if (!rows.length) {
+        setStatus('No Saturday lanyards found to export.', true);
+        return;
+      }
+      await doPrintForRows(rows);
+    });
+
+    
   </script>
 </Layout>
 
@@ -428,7 +554,7 @@ import logo from '../../assets/MOI-Logo.svg';
   .status { margin: 1rem 0; color: var(--on-surface-variant); }
   .status[data-state="error"] { color: var(--error); }
   .status[data-state="ok"] { color: var(--primary); }
-  .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0; }
+  .summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0; }
   .summary-grid article { padding: 1.25rem; border-radius: 1.25rem; background: var(--surface-container); }
   .summary-grid strong { display: block; margin-top: 0.25rem; font-size: 2rem; }
   .results-section { margin-top: 2rem; }
