@@ -33,6 +33,14 @@ import logo from '../../assets/MOI-Logo.svg';
           <span class="label-md">Room mapping workbook (optional)</span>
           <input id="room-file" name="room-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
         </label>
+        <label class="upload-box" for="attendee-friday-file">
+          <span class="label-md">Eventbrite attendees PDF (Friday, optional)</span>
+          <input id="attendee-friday-file" name="attendee-friday-file" type="file" accept="application/pdf" />
+        </label>
+        <label class="upload-box" for="attendee-saturday-file">
+          <span class="label-md">Eventbrite attendees PDF (Saturday, optional)</span>
+          <input id="attendee-saturday-file" name="attendee-saturday-file" type="file" accept="application/pdf" />
+        </label>
         <button class="btn-primary" type="submit">Validate spreadsheet</button>
         <div style="display:flex;gap:0.5rem;align-items:center;">
           <button id="export-friday-btn" class="btn-secondary" type="button" disabled>Export Friday PDF</button>
@@ -92,6 +100,9 @@ import logo from '../../assets/MOI-Logo.svg';
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';</script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
   <script is:inline>
     const SESSION_COUNT = 4;
     const whitespacePattern = /\s+/g;
@@ -303,6 +314,8 @@ import logo from '../../assets/MOI-Logo.svg';
     const form = document.getElementById('planner-form');
     const fileInput = document.getElementById('xlsx-file');
     const roomFileInput = document.getElementById('room-file');
+    const attendeeFridayInput = document.getElementById('attendee-friday-file');
+    const attendeeSaturdayInput = document.getElementById('attendee-saturday-file');
     const status = document.getElementById('status');
     const keptCount = document.getElementById('kept-count');
     const issueCount = document.getElementById('issue-count');
@@ -314,7 +327,10 @@ import logo from '../../assets/MOI-Logo.svg';
     const timeLabels = Array.from({ length: SESSION_COUNT }, (_, index) => String(index + 1));
     let latestValidRows = [];
     let latestHasErrors = true;
+    let latestErrorCount = 0;
     let latestRoomLookup = new Map();
+    let latestFridayAttendees = new Map();
+    let latestSaturdayAttendees = new Map();
 
     function setStatus(message, isError = false) {
       status.textContent = message;
@@ -345,15 +361,48 @@ import logo from '../../assets/MOI-Logo.svg';
       return timeLabels;
     }
 
-    function renderCards(rows) {
+    async function extractPdfText(file) {
+      const data = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data }).promise;
+      const pageTexts = [];
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        const pageText = content.items.map((it) => it.str).join(' ');
+        pageTexts.push(pageText);
+      }
+      return pageTexts.join('\n');
+    }
+
+    async function parseAttendeesPdf(file, rows) {
+      try {
+        const text = (await extractPdfText(file)).toLocaleLowerCase();
+        const map = new Map();
+        rows.forEach((row) => {
+          const name = normalizeName(row.firstName, row.lastName);
+          if (!name) return;
+          const idx = text.indexOf(name);
+          if (idx === -1) return;
+          // search for a barcode number after the name (5+ digits)
+          const tail = text.slice(idx + name.length, idx + name.length + 200);
+          const m = tail.match(/\d{5,}/);
+          if (m) map.set(name, m[0]);
+        });
+        return map;
+      } catch (e) {
+        console.error('Attendees PDF parse failed', e);
+        return new Map();
+      }
+    }
+
+    function renderCards(rows, day = null) {
       if (!rows.length) {
         cardPreview.innerHTML = '';
         return;
       }
 
       const logoSrc = cardPreview.dataset.logoSrc || '';
-      const sessionTimes = getSessionTimes();
-      cardPreview.innerHTML = rows.map((row) => {
+      const cards = rows.map((row) => {
         // build list items for Friday (4)
         const fridayItems = (row.fridaySessions || []).map((session, index) => {
           const lookupKey = getSessionLookupKey(session);
@@ -402,6 +451,15 @@ import logo from '../../assets/MOI-Logo.svg';
           }).join('');
         }
 
+        // determine barcode numbers for this participant (friday/saturday)
+        const normalized = normalizeName(row.firstName, row.lastName);
+        const fridayCode = latestFridayAttendees.get(normalized);
+        const saturdayCode = latestSaturdayAttendees.get(normalized);
+
+        // When a specific day is requested, only include that day's items
+        const includeFriday = !day || day === 'friday';
+        const includeSaturday = !day || day === 'saturday';
+
         return `
           <article class="lanyard-card">
             ${logoSrc ? `<img class="lanyard-logo" src="${logoSrc}" alt="Ministry of Inspiration logo" />` : ''}
@@ -410,17 +468,23 @@ import logo from '../../assets/MOI-Logo.svg';
               ${row.school ? `<p class="lanyard-school">${escapeHtml(row.school)}</p>` : ''}
             </div>
             <ol>
-              ${fridayItems}
-              ${saturdayItems}
+              ${includeFriday ? fridayItems : ''}
+              ${includeSaturday ? saturdayItems : ''}
             </ol>
+            ${includeFriday && fridayCode ? `<div class="lanyard-barcode" data-barcode-friday="${fridayCode}"></div>` : ''}
+            ${includeSaturday && saturdayCode ? `<div class="lanyard-barcode" data-barcode-saturday="${saturdayCode}"></div>` : ''}
           </article>
         `;
-      }).join('');
+      });
+
+      cardPreview.innerHTML = Array.from({ length: Math.ceil(cards.length / 4) }, (_, pageIndex) => `
+        <section class="lanyard-page">
+          ${cards.slice(pageIndex * 4, pageIndex * 4 + 4).join('')}
+        </section>
+      `).join('');
     }
 
-    function syncCardPreview() {
-      renderCards(latestValidRows);
-    }
+
 
     function renderRows(rows) {
       if (!rows.length) {
@@ -470,30 +534,69 @@ import logo from '../../assets/MOI-Logo.svg';
           roomLookup = parseRoomMappingRows(roomRows);
         }
 
-        const result = validateSessionPlannerRows(normalizeUploadedRows(rawRows));
+        const normalizedRows = normalizeUploadedRows(rawRows);
+
+        // parse attendee PDFs if provided
+        let fridayMap = new Map();
+        let saturdayMap = new Map();
+        if (attendeeFridayInput.files?.[0]) {
+          fridayMap = await parseAttendeesPdf(attendeeFridayInput.files[0], normalizedRows);
+        }
+        if (attendeeSaturdayInput.files?.[0]) {
+          saturdayMap = await parseAttendeesPdf(attendeeSaturdayInput.files[0], normalizedRows);
+        }
+
+        latestFridayAttendees = fridayMap;
+        latestSaturdayAttendees = saturdayMap;
+
+        const result = validateSessionPlannerRows(normalizedRows);
+
+        // If attendee PDFs were provided, mark missing barcode matches as errors for that day
+        if (attendeeFridayInput.files?.[0]) {
+          result.validRows.forEach((row) => {
+            const name = normalizeName(row.firstName, row.lastName);
+            const isRowFriday = (row.ticketType || '').toLocaleLowerCase().includes('friday') || (row.fridaySessions || []).some((s) => !!s);
+            if (isRowFriday && name && !latestFridayAttendees.has(name)) {
+              result.issues.push({ orderNumber: row.orderNumber, rowNumber: row.rowNumber, participantName: participantName(row), severity: 'error', message: 'No barcode found for this participant in the Friday attendees PDF.' });
+            }
+          });
+        }
+        if (attendeeSaturdayInput.files?.[0]) {
+          result.validRows.forEach((row) => {
+            const name = normalizeName(row.firstName, row.lastName);
+            const isRowSaturday = (row.ticketType || '').toLocaleLowerCase().includes('saturday') || (row.saturdaySessions || []).some((s) => !!s) || !!cleanCell(row.saturdayAllDay);
+            if (isRowSaturday && name && !latestSaturdayAttendees.has(name)) {
+              result.issues.push({ orderNumber: row.orderNumber, rowNumber: row.rowNumber, participantName: participantName(row), severity: 'error', message: 'No barcode found for this participant in the Saturday attendees PDF.' });
+            }
+          });
+        }
 
         keptCount.textContent = String(result.validRows.length);
         issueCount.textContent = String(result.issues.length);
         renderIssues(result.issues);
         latestValidRows = result.validRows;
-        latestHasErrors = result.hasErrors;
+        // recompute hasErrors / errorCount after adding barcode-match errors
+        latestHasErrors = result.issues.some((issue) => issue.severity === 'error');
+        latestErrorCount = result.issues.filter((i) => i.severity === 'error').length;
         latestRoomLookup = roomLookup;
-        // enable per-day export buttons if rows are present for that day and no errors
+        // enable per-day export buttons if rows are present for that day (allow printing even with errors)
         const fridayExists = latestValidRows.some((r) => (r.ticketType || '').toLocaleLowerCase().includes('friday'));
         const saturdayExists = latestValidRows.some((r) => (r.ticketType || '').toLocaleLowerCase().includes('saturday'));
-        exportFridayBtn.disabled = !latestValidRows.length || latestHasErrors || !fridayExists;
-        exportSaturdayBtn.disabled = !latestValidRows.length || latestHasErrors || !saturdayExists;
+        exportFridayBtn.disabled = !latestValidRows.length || !fridayExists;
+        exportSaturdayBtn.disabled = !latestValidRows.length || !saturdayExists;
         renderRows(result.validRows);
         renderCards(result.validRows);
+        generateBarcodes();
         setStatus(result.hasErrors ? 'Spreadsheet loaded with errors to fix before PDF export.' : 'Spreadsheet is ready to export as lanyard cards.', result.hasErrors);
       } catch (error) {
         setStatus(error instanceof Error ? error.message : 'The workbook could not be processed.', true);
       }
     });
 
-    async function doPrintForRows(rows) {
+    async function doPrintForRows(rows, day = null) {
       if (!rows.length) return;
-      renderCards(rows);
+      renderCards(rows, day);
+      generateBarcodes();
 
       const images = Array.from(cardPreview.querySelectorAll('img'));
       await Promise.all(
@@ -510,8 +613,8 @@ import logo from '../../assets/MOI-Logo.svg';
     }
 
     exportFridayBtn?.addEventListener('click', async () => {
-      if (!latestValidRows.length || latestHasErrors) {
-        setStatus('Fix validation errors before exporting lanyard cards.', true);
+      if (!latestValidRows.length) {
+        setStatus('No rows available to export.', true);
         return;
       }
       const rows = latestValidRows.filter((r) => (r.ticketType || '').toLocaleLowerCase().includes('friday'));
@@ -519,12 +622,19 @@ import logo from '../../assets/MOI-Logo.svg';
         setStatus('No Friday lanyards found to export.', true);
         return;
       }
-      await doPrintForRows(rows);
+      if (latestHasErrors) {
+        const confirmMsg = `There are ${latestErrorCount} validation errors. Print Friday lanyards anyway?`;
+        if (!confirm(confirmMsg)) {
+          setStatus('Print cancelled. Fix validation errors or confirm to proceed.', true);
+          return;
+        }
+      }
+      await doPrintForRows(rows, 'friday');
     });
 
     exportSaturdayBtn?.addEventListener('click', async () => {
-      if (!latestValidRows.length || latestHasErrors) {
-        setStatus('Fix validation errors before exporting lanyard cards.', true);
+      if (!latestValidRows.length) {
+        setStatus('No rows available to export.', true);
         return;
       }
       const rows = latestValidRows.filter((r) => (r.ticketType || '').toLocaleLowerCase().includes('saturday'));
@@ -532,8 +642,39 @@ import logo from '../../assets/MOI-Logo.svg';
         setStatus('No Saturday lanyards found to export.', true);
         return;
       }
-      await doPrintForRows(rows);
+      if (latestHasErrors) {
+        const confirmMsg = `There are ${latestErrorCount} validation errors. Print Saturday lanyards anyway?`;
+        if (!confirm(confirmMsg)) {
+          setStatus('Print cancelled. Fix validation errors or confirm to proceed.', true);
+          return;
+        }
+      }
+      await doPrintForRows(rows, 'saturday');
     });
+
+    function generateBarcodes() {
+      Array.from(cardPreview.querySelectorAll('.lanyard-barcode')).forEach((el) => {
+        el.innerHTML = '';
+        const code = el.dataset.barcodeFriday || el.dataset.barcodeSaturday || '';
+        if (!code) return;
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('width', '240');
+        svg.setAttribute('height', '60');
+        el.appendChild(svg);
+        try {
+          JsBarcode(svg, code, { format: 'CODE128', displayValue: true, fontSize: 16, margin: 8 });
+        } catch (e) {
+          el.textContent = code;
+        }
+        el.style.textAlign = 'center';
+      });
+    }
+
+    function syncCardPreview() {
+      renderCards(latestValidRows);
+      generateBarcodes();
+    }
 
     
   </script>
@@ -576,7 +717,7 @@ import logo from '../../assets/MOI-Logo.svg';
   th { color: var(--on-surface-variant); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
   @media (max-width: 720px) { .summary-grid, .time-grid { grid-template-columns: 1fr; } }
   @media print {
-    @page { size: A5 portrait; margin: 0; }
+    @page { size: A4 portrait; margin: 0; }
     html, body { width: 100%; margin: 0; padding: 0; background: white; }
     .planner-shell { padding: 0; background: white; margin: 0; }
     .planner-card { box-shadow: none; padding: 0; max-width: none; margin: 0; }
@@ -611,11 +752,21 @@ import logo from '../../assets/MOI-Logo.svg';
       padding: 0;
     }
     .card-preview .empty-state { display: none; }
+    .lanyard-page {
+      box-sizing: border-box;
+      width: 210mm;
+      height: 297mm;
+      display: grid;
+      grid-template-columns: repeat(2, 105mm);
+      grid-template-rows: repeat(2, 148.5mm);
+      page-break-after: always;
+      break-after: page;
+    }
     .lanyard-card {
       box-sizing: border-box;
-      width: 148mm;
-      height: 210mm;
-      padding: 12mm 16mm;
+      width: 105mm;
+      height: 148.5mm;
+      padding: 7mm 9mm;
       box-shadow: none;
       text-align: center;
       display: flex;
@@ -624,17 +775,17 @@ import logo from '../../assets/MOI-Logo.svg';
       justify-content: center;
       page-break-inside: avoid;
       break-inside: avoid;
-      margin: 0 auto;
-      page-break-after: always;
-      break-after: page;
+      margin: 0;
     }
     .lanyard-logo {
       display: block;
-      width: 120mm;
+      width: 78mm;
+      max-width: 100%;
+      max-height: 24mm;
       height: auto;
       object-fit: contain;
-      margin: 0 auto 6mm auto;
-      padding: 2mm 4mm;
+      margin: 0 auto 3mm auto;
+      padding: 1mm 2mm;
     }
     .lanyard-name-block {
       display: flex;
@@ -645,7 +796,7 @@ import logo from '../../assets/MOI-Logo.svg';
       width: 100%;
     }
     .lanyard-name {
-      font-size: 30pt;
+      font-size: 18pt;
       line-height: 1.2;
       margin: 0;
       text-align: center;
@@ -653,7 +804,7 @@ import logo from '../../assets/MOI-Logo.svg';
     }
     .lanyard-school {
       margin: 0;
-      font-size: 18pt;
+      font-size: 10pt;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -664,7 +815,7 @@ import logo from '../../assets/MOI-Logo.svg';
       display: flex;
       flex-direction: column;
       width: 100%;
-      gap: 2.5mm;
+      gap: 1.5mm;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -675,9 +826,9 @@ import logo from '../../assets/MOI-Logo.svg';
       align-items: left;
       justify-content: left;
       text-align: left;
-      font-size: 10.5pt;
+      font-size: 8pt;
       gap: 0.75mm;
-      padding-top: 2mm;
+      padding-top: 1mm;
       border-top: 1px solid #dce3ea;
       width: 100%;
     }
@@ -688,10 +839,23 @@ import logo from '../../assets/MOI-Logo.svg';
       gap: 3mm;
       width: 100%;
     }
-    .lanyard-time { font-weight: 800; font-size: 12pt; color: #676767; text-align: left; }
-    .lanyard-session { font-weight: 700; font-size: 15pt; text-align: left; align-items: left; }
-    .lanyard-room { font-weight: 700; font-size: 13pt; white-space: nowrap; color: #676767;}
-    .lanyard-card:last-child {
+    .lanyard-time { font-weight: 800; font-size: 9pt; color: #676767; text-align: left; }
+    .lanyard-session { font-weight: 700; font-size: 10pt; text-align: left; align-items: left; }
+    .lanyard-room { font-weight: 700; font-size: 9pt; white-space: nowrap; color: #676767;}
+    .lanyard-barcode {
+      width: 100%;
+      max-width: 90mm;
+      min-height: 12mm;
+      margin-top: 3mm;
+      overflow: hidden;
+    }
+    .lanyard-barcode svg {
+      display: block;
+      width: 100% !important;
+      height: auto !important;
+      max-height: 16mm;
+    }
+    .lanyard-page:last-child {
       page-break-after: auto;
       break-after: auto;
     }
