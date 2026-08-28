@@ -9,8 +9,8 @@ import logo from '../../assets/MOI-Logo.svg';
       <p class="label-md eyebrow">Private admin tool</p>
       <h1 class="display-md">Event session planner</h1>
       <p class="body-md intro">
-        Upload an XLSX spreadsheet with the columns First name, Last name, School (optional), Session 1, Session 2, Session 3, and Session 4.
-        Rows with no session selections are removed before validation, and first/last names are reformatted with an initial capital.
+        Upload an XLSX spreadsheet with the columns First name, Last name, School (optional), Friday Session 1-4, and Saturday session or All Day selections.
+        Rows with no session selections are retained as warnings, and first/last names are reformatted with an initial capital.
       </p>
 
       <section class="card-settings" aria-label="Lanyard card settings">
@@ -133,6 +133,22 @@ import logo from '../../assets/MOI-Logo.svg';
       return (row.fridaySessions || []).some((s) => cleanCell(s).length > 0) || (row.saturdaySessions || []).some((s) => cleanCell(s).length > 0) || cleanCell(row.saturdayAllDay).length > 0;
     }
 
+    function hasFridaySessions(row) {
+      return (row.fridaySessions || []).some((session) => cleanCell(session).length > 0);
+    }
+
+    function hasSaturdaySessions(row) {
+      return (row.saturdaySessions || []).some((session) => cleanCell(session).length > 0) || cleanCell(row.saturdayAllDay).length > 0;
+    }
+
+    function isFridayRow(row) {
+      return (row.ticketType || '').toLocaleLowerCase().includes('friday') || hasFridaySessions(row);
+    }
+
+    function isSaturdayRow(row) {
+      return (row.ticketType || '').toLocaleLowerCase().includes('saturday') || hasSaturdaySessions(row);
+    }
+
     function findHeaderIndex(headers, candidates) {
       return headers.findIndex((header) => {
         const normalizedHeader = cleanCell(header).toLocaleLowerCase();
@@ -235,8 +251,8 @@ import logo from '../../assets/MOI-Logo.svg';
         const name = participantName(row);
         const normalizedName = normalizeName(row.firstName, row.lastName);
 
-        const isRowFriday = (row.ticketType || '').toLocaleLowerCase().includes('friday') || (row.fridaySessions || []).some((s) => !!s);
-        const isRowSaturday = (row.ticketType || '').toLocaleLowerCase().includes('saturday') || (row.saturdaySessions || []).some((s) => !!s) || !!cleanCell(row.saturdayAllDay);
+        const isRowFriday = isFridayRow(row);
+        const isRowSaturday = isSaturdayRow(row);
 
         if (!row.firstName || !row.lastName) {
           issues.push({ orderNumber: row.orderNumber, rowNumber: row.rowNumber, participantName: name, severity: 'error', message: 'Each kept row must include both a first name and a last name.' });
@@ -555,7 +571,7 @@ import logo from '../../assets/MOI-Logo.svg';
         if (attendeeFridayInput.files?.[0]) {
           result.validRows.forEach((row) => {
             const name = normalizeName(row.firstName, row.lastName);
-            const isRowFriday = (row.ticketType || '').toLocaleLowerCase().includes('friday') || (row.fridaySessions || []).some((s) => !!s);
+            const isRowFriday = isFridayRow(row);
             if (isRowFriday && name && !latestFridayAttendees.has(name)) {
               result.issues.push({ orderNumber: row.orderNumber, rowNumber: row.rowNumber, participantName: participantName(row), severity: 'error', message: 'No barcode found for this participant in the Friday attendees PDF.' });
             }
@@ -564,7 +580,7 @@ import logo from '../../assets/MOI-Logo.svg';
         if (attendeeSaturdayInput.files?.[0]) {
           result.validRows.forEach((row) => {
             const name = normalizeName(row.firstName, row.lastName);
-            const isRowSaturday = (row.ticketType || '').toLocaleLowerCase().includes('saturday') || (row.saturdaySessions || []).some((s) => !!s) || !!cleanCell(row.saturdayAllDay);
+            const isRowSaturday = isSaturdayRow(row);
             if (isRowSaturday && name && !latestSaturdayAttendees.has(name)) {
               result.issues.push({ orderNumber: row.orderNumber, rowNumber: row.rowNumber, participantName: participantName(row), severity: 'error', message: 'No barcode found for this participant in the Saturday attendees PDF.' });
             }
@@ -580,8 +596,8 @@ import logo from '../../assets/MOI-Logo.svg';
         latestErrorCount = result.issues.filter((i) => i.severity === 'error').length;
         latestRoomLookup = roomLookup;
         // enable per-day export buttons if rows are present for that day (allow printing even with errors)
-        const fridayExists = latestValidRows.some((r) => (r.ticketType || '').toLocaleLowerCase().includes('friday'));
-        const saturdayExists = latestValidRows.some((r) => (r.ticketType || '').toLocaleLowerCase().includes('saturday'));
+        const fridayExists = latestValidRows.some(isFridayRow);
+        const saturdayExists = latestValidRows.some(isSaturdayRow);
         exportFridayBtn.disabled = !latestValidRows.length || !fridayExists;
         exportSaturdayBtn.disabled = !latestValidRows.length || !saturdayExists;
         renderRows(result.validRows);
@@ -617,7 +633,7 @@ import logo from '../../assets/MOI-Logo.svg';
         setStatus('No rows available to export.', true);
         return;
       }
-      const rows = latestValidRows.filter((r) => (r.ticketType || '').toLocaleLowerCase().includes('friday'));
+      const rows = latestValidRows.filter(isFridayRow);
       if (!rows.length) {
         setStatus('No Friday lanyards found to export.', true);
         return;
@@ -637,7 +653,7 @@ import logo from '../../assets/MOI-Logo.svg';
         setStatus('No rows available to export.', true);
         return;
       }
-      const rows = latestValidRows.filter((r) => (r.ticketType || '').toLocaleLowerCase().includes('saturday'));
+      const rows = latestValidRows.filter(isSaturdayRow);
       if (!rows.length) {
         setStatus('No Saturday lanyards found to export.', true);
         return;
