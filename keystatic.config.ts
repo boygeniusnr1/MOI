@@ -41,6 +41,17 @@ export default config({
         name: fields.text({ label: 'Display Name' }),
         price: fields.number({ label: 'Price (NZD)' }),
         description: fields.text({ label: 'Description', multiline: true }),
+        images: fields.array(
+          fields.image({
+            label: 'Product Image',
+            directory: 'public/product-images',
+            publicPath: '/product-images/',
+          }),
+          {
+            label: 'Product Images',
+            itemLabel: props => props.value || 'Product Image',
+          }
+        ),
       },
     }),
     programmes: collection({

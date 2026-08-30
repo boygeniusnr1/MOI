@@ -35,11 +35,19 @@ const canceled = Astro.url.searchParams.get('canceled');
 			<div class="container shop-layout">
 				<div class="shop-grid">
 					{products.map(({ data }) => (
-						<div class="product-card surface-container-lowest shadow-ambient">
-							<div class="product-image"></div>
+						<div class="product-card surface-container-lowest shadow-ambient" data-product-id={data.id}>
+							<div class="product-image clickable">
+								{data.images && data.images.length > 0 ? (
+									<img src={data.images[0]} alt={data.name} />
+								) : (
+									<div class="image-placeholder"></div>
+								)}
+							</div>
 							<div class="product-content">
-								<h3 class="headline-md">{data.name}</h3>
-								<p class="body-md">{data.description}</p>
+								<div class="product-info-trigger clickable">
+									<h3 class="headline-md">{data.name}</h3>
+									<p class="body-md">{data.description}</p>
+								</div>
 								<div class="product-footer">
 									<span class="display-sm price">${data.price.toFixed(2)}</span>
 									<div class="add-to-cart-controls">
@@ -93,12 +101,164 @@ const canceled = Astro.url.searchParams.get('canceled');
 				</div>
 			</div>
 		</section>
+
+		<!-- Product Details Modal -->
+		<div id="product-modal" class="modal" aria-hidden="true">
+			<div class="modal-overlay"></div>
+			<div class="modal-container surface-container-lowest shadow-ambient">
+				<button class="modal-close" aria-label="Close modal">&times;</button>
+				<div class="modal-content">
+					<div class="modal-gallery">
+						<div class="main-image-container">
+							<img id="modal-main-image" src="" alt="" class="modal-main-image" />
+						</div>
+						<div id="modal-thumbnails" class="thumbnail-grid">
+							<!-- thumbnails will be injected here -->
+						</div>
+					</div>
+					<div class="modal-details">
+						<h2 id="modal-product-name" class="headline-lg">Product Name</h2>
+						<span id="modal-product-price" class="display-sm price">$0.00</span>
+						<p id="modal-product-description" class="body-md">Product Description</p>
+						<div class="modal-actions">
+							<div class="add-to-cart-controls">
+								<input type="number" id="modal-quantity" value="1" min="1" class="quantity-input" />
+								<button id="modal-add-to-cart-btn" class="btn-primary">Add to Cart</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Serialize products for client-side use -->
+		<script is:inline id="products-data" type="application/json" set:html={JSON.stringify(products.map(p => p.data))}></script>
 	</main>
 	<Footer />
 </Layout>
 
 <script>
 	import { cartItems, addToCart, removeFromCart, clearCart } from '../stores/cart';
+
+	// Parse product data serialized from server
+	const productsDataEl = document.getElementById('products-data');
+	const products = productsDataEl ? JSON.parse(productsDataEl.textContent || '[]') : [];
+
+	// Modal DOM Elements
+	const modal = document.getElementById('product-modal');
+	const modalClose = modal?.querySelector('.modal-close');
+	const modalOverlay = modal?.querySelector('.modal-overlay');
+	const modalMainImg = document.getElementById('modal-main-image') as HTMLImageElement;
+	const modalThumbnails = document.getElementById('modal-thumbnails');
+	const modalName = document.getElementById('modal-product-name');
+	const modalPrice = document.getElementById('modal-product-price');
+	const modalDesc = document.getElementById('modal-product-description');
+	const modalQtyInput = document.getElementById('modal-quantity') as HTMLInputElement;
+	const modalAddBtn = document.getElementById('modal-add-to-cart-btn') as HTMLButtonElement;
+
+	let currentModalProductId = '';
+
+	function openProductModal(productId: string) {
+		const product = products.find((p: any) => p.id === productId);
+		if (!product || !modal || !modalMainImg || !modalThumbnails || !modalName || !modalPrice || !modalDesc || !modalQtyInput) return;
+
+		currentModalProductId = productId;
+		modalName.textContent = product.name;
+		modalPrice.textContent = `$${product.price.toFixed(2)}`;
+		modalDesc.textContent = product.description;
+		modalQtyInput.value = '1';
+
+		// Handle images
+		const productImages = product.images || (product.image ? [product.image] : []);
+		modalThumbnails.innerHTML = '';
+
+		if (productImages.length > 0) {
+			modalMainImg.src = productImages[0];
+			modalMainImg.alt = product.name;
+			modalMainImg.style.display = 'block';
+
+			if (productImages.length > 1) {
+				productImages.forEach((imgUrl: string, idx: number) => {
+					const btn = document.createElement('button');
+					btn.className = `thumbnail-btn ${idx === 0 ? 'active' : ''}`;
+					btn.setAttribute('aria-label', `View image ${idx + 1}`);
+					btn.innerHTML = `<img src="${imgUrl}" alt="${product.name} thumbnail ${idx + 1}" />`;
+					
+					btn.addEventListener('click', () => {
+						// Fade effect
+						modalMainImg.style.opacity = '0';
+						setTimeout(() => {
+							modalMainImg.src = imgUrl;
+							modalMainImg.style.opacity = '1';
+						}, 150);
+
+						modalThumbnails.querySelectorAll('.thumbnail-btn').forEach(b => b.classList.remove('active'));
+						btn.classList.add('active');
+					});
+
+					modalThumbnails.appendChild(btn);
+				});
+				modalThumbnails.style.display = 'grid';
+			} else {
+				modalThumbnails.style.display = 'none';
+			}
+		} else {
+			// Fallback placeholder
+			modalMainImg.style.display = 'none';
+			modalThumbnails.style.display = 'none';
+		}
+
+		modal.classList.add('active');
+		modal.setAttribute('aria-hidden', 'false');
+		document.body.style.overflow = 'hidden';
+	}
+
+	function closeProductModal() {
+		if (!modal) return;
+		modal.classList.remove('active');
+		modal.setAttribute('aria-hidden', 'true');
+		document.body.style.overflow = '';
+	}
+
+	modalClose?.addEventListener('click', closeProductModal);
+	modalOverlay?.addEventListener('click', closeProductModal);
+
+	// Close on Esc key
+	window.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && modal?.classList.contains('active')) {
+			closeProductModal();
+		}
+	});
+
+	// Connect clickable cards to modal
+	document.querySelectorAll('.product-card').forEach(card => {
+		const productId = (card as HTMLElement).dataset.productId;
+		if (!productId) return;
+
+		card.querySelectorAll('.clickable').forEach(el => {
+			el.addEventListener('click', () => {
+				openProductModal(productId);
+			});
+		});
+	});
+
+	// Modal add to cart
+	modalAddBtn?.addEventListener('click', () => {
+		const product = products.find((p: any) => p.id === currentModalProductId);
+		if (!product || !modalQtyInput) return;
+
+		const quantity = parseInt(modalQtyInput.value) || 1;
+		addToCart({ id: product.id, name: product.name, price: product.price }, quantity);
+		
+		// Visual feedback
+		modalAddBtn.textContent = 'Added!';
+		modalAddBtn.disabled = true;
+		setTimeout(() => {
+			modalAddBtn.textContent = 'Add to Cart';
+			modalAddBtn.disabled = false;
+			closeProductModal();
+		}, 600);
+	});
 
 	// Handle success/cancel message cleanup
 	if (window.location.search.includes('success=true')) {
@@ -156,13 +316,13 @@ const canceled = Astro.url.searchParams.get('canceled');
 		updateCartUI(items);
 	});
 
-	// Add to cart buttons
+	// Add to cart buttons (direct from card)
 	document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
 		btn.addEventListener('click', (e) => {
 			const target = e.target as HTMLButtonElement;
 			const id = target.dataset.id!;
 			const name = target.dataset.name!;
-			const price = parseInt(target.dataset.price!);
+			const price = parseFloat(target.dataset.price!);
 			const quantityInput = document.querySelector(`.quantity-input[data-id="${id}"]`) as HTMLInputElement;
 			const quantity = parseInt(quantityInput.value) || 1;
 
@@ -258,6 +418,29 @@ const canceled = Astro.url.searchParams.get('canceled');
 	.product-image {
 		height: 250px;
 		background-color: var(--surface-container-high);
+		overflow: hidden;
+		position: relative;
+	}
+
+	.product-image img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.5s ease;
+	}
+
+	.product-card:hover .product-image img {
+		transform: scale(1.05);
+	}
+
+	.image-placeholder {
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(135deg, var(--surface-container-high), var(--surface-container-highest));
+	}
+
+	.product-info-trigger {
+		cursor: pointer;
 	}
 
 	.product-content {
@@ -457,6 +640,189 @@ const canceled = Astro.url.searchParams.get('canceled');
 	@media (max-width: 640px) {
 		.shop-grid {
 			grid-template-columns: 1fr;
+		}
+	}
+
+	/* Clickable elements */
+	.clickable {
+		cursor: pointer;
+	}
+
+	/* Modal CSS */
+	.modal {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: 2000;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.3s ease;
+	}
+
+	.modal.active {
+		opacity: 1;
+		pointer-events: all;
+	}
+
+	.modal-overlay {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(26, 32, 35, 0.65);
+		backdrop-filter: blur(12px);
+	}
+
+	.modal-container {
+		position: relative;
+		width: 92%;
+		max-width: 900px;
+		max-height: 90vh;
+		background-color: var(--surface-container-lowest);
+		border-radius: var(--radius-xl);
+		overflow-y: auto;
+		z-index: 2001;
+		transform: translateY(20px) scale(0.98);
+		transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+		border: 1px solid var(--outline-variant);
+		box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.18);
+	}
+
+	.modal.active .modal-container {
+		transform: translateY(0) scale(1);
+	}
+
+	.modal-close {
+		position: absolute;
+		top: 1.5rem;
+		right: 1.5rem;
+		background: var(--surface-container-high);
+		border: none;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		font-size: 1.75rem;
+		line-height: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		color: var(--on-surface);
+		transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+		z-index: 2002;
+	}
+
+	.modal-close:hover {
+		background: var(--error-container);
+		color: var(--error);
+		transform: scale(1.1) rotate(90deg);
+	}
+
+	.modal-content {
+		display: grid;
+		grid-template-columns: 1.2fr 1fr;
+		gap: 3.5rem;
+		padding: 3.5rem;
+	}
+
+	.modal-gallery {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.main-image-container {
+		width: 100%;
+		height: 380px;
+		background-color: var(--surface-container-high);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: 1px solid var(--outline-variant);
+	}
+
+	.modal-main-image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: opacity 0.2s ease;
+	}
+
+	.thumbnail-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+		gap: 1rem;
+	}
+
+	.thumbnail-btn {
+		aspect-ratio: 1;
+		border: 2px solid transparent;
+		border-radius: var(--radius-md);
+		overflow: hidden;
+		cursor: pointer;
+		padding: 0;
+		background-color: var(--surface-container-high);
+		transition: all 0.2s ease;
+	}
+
+	.thumbnail-btn:hover {
+		transform: translateY(-2px);
+	}
+
+	.thumbnail-btn.active {
+		border-color: var(--primary);
+	}
+
+	.thumbnail-btn img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.modal-details {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.modal-details h2 {
+		color: var(--on-surface);
+		margin-bottom: 0.5rem;
+	}
+
+	.modal-details p {
+		color: var(--on-surface-variant);
+		line-height: 1.6;
+	}
+
+	.modal-actions {
+		margin-top: auto;
+		padding-top: 2rem;
+		border-top: 1px solid var(--outline-variant);
+	}
+
+	@media (max-width: 768px) {
+		.modal-content {
+			grid-template-columns: 1fr;
+			padding: 2.5rem;
+			gap: 2rem;
+		}
+		
+		.modal-close {
+			top: 1rem;
+			right: 1rem;
+		}
+		
+		.main-image-container {
+			height: 280px;
 		}
 	}
 </style>

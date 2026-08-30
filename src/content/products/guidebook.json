@@ -1,6 +1,10 @@
 {
   "id": "guidebook",
   "name": "Inspiration Guidebook",
-  "price": 25.00,
-  "description": "A digital collection of project ideas and lesson plans for educators."
+  "price": 25,
+  "description": "A digital collection of project ideas and lesson plans for educators.",
+  "images": [
+    "/product-images/Steams-Kit-MOI.jpg",
+    "/product-images/Team-1-thumbs-UP.jpg"
+  ]
 }
