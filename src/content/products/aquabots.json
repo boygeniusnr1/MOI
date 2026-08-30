@@ -2,5 +2,6 @@
   "id": "aquabots",
   "name": "NZAquaBots Kit",
   "price": 149.00,
-  "description": "The complete hardware kit for building a competition-ready underwater robot."
+  "description": "The complete hardware kit for building a competition-ready underwater robot.",
+  "image": "/src/content/media/aquabots-kit.jpg"
 }
