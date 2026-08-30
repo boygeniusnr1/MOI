@@ -109,11 +109,19 @@ const canceled = Astro.url.searchParams.get('canceled');
 				<button class="modal-close" aria-label="Close modal">&times;</button>
 				<div class="modal-content">
 					<div class="modal-gallery">
-						<div class="main-image-container">
-							<img id="modal-main-image" src="" alt="" class="modal-main-image" />
-						</div>
-						<div id="modal-thumbnails" class="thumbnail-grid">
-							<!-- thumbnails will be injected here -->
+						<div class="main-image-container" id="modal-image-container">
+							<div class="slides-wrapper" id="modal-slides-wrapper">
+								<!-- Slides will be injected dynamically -->
+							</div>
+							<button class="nav-btn prev-btn" id="modal-prev-btn" aria-label="Previous image">
+								<svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+							</button>
+							<button class="nav-btn next-btn" id="modal-next-btn" aria-label="Next image">
+								<svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+							</button>
+							<div class="capsule-dots" id="modal-capsule-dots">
+								<!-- Dots will be injected dynamically -->
+							</div>
 						</div>
 					</div>
 					<div class="modal-details">
@@ -148,8 +156,11 @@ const canceled = Astro.url.searchParams.get('canceled');
 	const modal = document.getElementById('product-modal');
 	const modalClose = modal?.querySelector('.modal-close');
 	const modalOverlay = modal?.querySelector('.modal-overlay');
-	const modalMainImg = document.getElementById('modal-main-image') as HTMLImageElement;
-	const modalThumbnails = document.getElementById('modal-thumbnails');
+	const modalImageContainer = document.getElementById('modal-image-container');
+	const modalSlidesWrapper = document.getElementById('modal-slides-wrapper');
+	const modalPrevBtn = document.getElementById('modal-prev-btn') as HTMLButtonElement;
+	const modalNextBtn = document.getElementById('modal-next-btn') as HTMLButtonElement;
+	const modalCapsuleDots = document.getElementById('modal-capsule-dots');
 	const modalName = document.getElementById('modal-product-name');
 	const modalPrice = document.getElementById('modal-product-price');
 	const modalDesc = document.getElementById('modal-product-description');
@@ -157,10 +168,86 @@ const canceled = Astro.url.searchParams.get('canceled');
 	const modalAddBtn = document.getElementById('modal-add-to-cart-btn') as HTMLButtonElement;
 
 	let currentModalProductId = '';
+	let modalProductImageUrls: string[] = [];
+	let activeImageIndex = 0;
+
+	// Swipe gesture detection
+	let touchStartX = 0;
+	let touchEndX = 0;
+	const minSwipeDistance = 50;
+
+	function handleGesture() {
+		const swipeDistance = touchEndX - touchStartX;
+		if (Math.abs(swipeDistance) > minSwipeDistance) {
+			if (swipeDistance > 0) {
+				goToPrevSlide();
+			} else {
+				goToNextSlide();
+			}
+		}
+	}
+
+	if (modalImageContainer) {
+		modalImageContainer.addEventListener('touchstart', (e: TouchEvent) => {
+			touchStartX = e.changedTouches[0].screenX;
+		}, { passive: true });
+
+		modalImageContainer.addEventListener('touchend', (e: TouchEvent) => {
+			touchEndX = e.changedTouches[0].screenX;
+			handleGesture();
+		}, { passive: true });
+	}
+
+	function updateSlidePosition() {
+		if (!modalSlidesWrapper || !modalCapsuleDots) return;
+		modalSlidesWrapper.style.transform = `translateX(-${activeImageIndex * 100}%)`;
+		
+		modalCapsuleDots.querySelectorAll('.dot').forEach((dot, idx) => {
+			if (idx === activeImageIndex) {
+				dot.classList.add('active');
+			} else {
+				dot.classList.remove('active');
+			}
+		});
+	}
+
+	function goToSlide(index: number) {
+		if (index < 0 || index >= modalProductImageUrls.length) return;
+		activeImageIndex = index;
+		updateSlidePosition();
+	}
+
+	function goToNextSlide() {
+		if (modalProductImageUrls.length <= 1) return;
+		let nextIdx = activeImageIndex + 1;
+		if (nextIdx >= modalProductImageUrls.length) {
+			nextIdx = 0;
+		}
+		goToSlide(nextIdx);
+	}
+
+	function goToPrevSlide() {
+		if (modalProductImageUrls.length <= 1) return;
+		let prevIdx = activeImageIndex - 1;
+		if (prevIdx < 0) {
+			prevIdx = modalProductImageUrls.length - 1;
+		}
+		goToSlide(prevIdx);
+	}
+
+	modalPrevBtn?.addEventListener('click', (e) => {
+		e.stopPropagation();
+		goToPrevSlide();
+	});
+
+	modalNextBtn?.addEventListener('click', (e) => {
+		e.stopPropagation();
+		goToNextSlide();
+	});
 
 	function openProductModal(productId: string) {
 		const product = products.find((p: any) => p.id === productId);
-		if (!product || !modal || !modalMainImg || !modalThumbnails || !modalName || !modalPrice || !modalDesc || !modalQtyInput) return;
+		if (!product || !modal || !modalSlidesWrapper || !modalCapsuleDots || !modalName || !modalPrice || !modalDesc || !modalQtyInput) return;
 
 		currentModalProductId = productId;
 		modalName.textContent = product.name;
@@ -169,44 +256,56 @@ const canceled = Astro.url.searchParams.get('canceled');
 		modalQtyInput.value = '1';
 
 		// Handle images
-		const productImages = product.images || (product.image ? [product.image] : []);
-		modalThumbnails.innerHTML = '';
+		modalProductImageUrls = product.images || (product.image ? [product.image] : []);
+		activeImageIndex = 0;
+		modalSlidesWrapper.innerHTML = '';
+		modalCapsuleDots.innerHTML = '';
 
-		if (productImages.length > 0) {
-			modalMainImg.src = productImages[0];
-			modalMainImg.alt = product.name;
-			modalMainImg.style.display = 'block';
+		if (modalProductImageUrls.length > 0) {
+			// Populate slides
+			modalProductImageUrls.forEach((imgUrl: string) => {
+				const slideDiv = document.createElement('div');
+				slideDiv.className = 'slide';
+				slideDiv.innerHTML = `<img src="${imgUrl}" alt="${product.name}" />`;
+				modalSlidesWrapper.appendChild(slideDiv);
+			});
 
-			if (productImages.length > 1) {
-				productImages.forEach((imgUrl: string, idx: number) => {
-					const btn = document.createElement('button');
-					btn.className = `thumbnail-btn ${idx === 0 ? 'active' : ''}`;
-					btn.setAttribute('aria-label', `View image ${idx + 1}`);
-					btn.innerHTML = `<img src="${imgUrl}" alt="${product.name} thumbnail ${idx + 1}" />`;
-					
-					btn.addEventListener('click', () => {
-						// Fade effect
-						modalMainImg.style.opacity = '0';
-						setTimeout(() => {
-							modalMainImg.src = imgUrl;
-							modalMainImg.style.opacity = '1';
-						}, 150);
-
-						modalThumbnails.querySelectorAll('.thumbnail-btn').forEach(b => b.classList.remove('active'));
-						btn.classList.add('active');
+			if (modalProductImageUrls.length > 1) {
+				// Populate dots
+				modalProductImageUrls.forEach((_, idx: number) => {
+					const dotBtn = document.createElement('button');
+					dotBtn.className = `dot ${idx === 0 ? 'active' : ''}`;
+					dotBtn.setAttribute('aria-label', `Go to image ${idx + 1}`);
+					dotBtn.addEventListener('click', (e) => {
+						e.stopPropagation();
+						goToSlide(idx);
 					});
-
-					modalThumbnails.appendChild(btn);
+					modalCapsuleDots.appendChild(dotBtn);
 				});
-				modalThumbnails.style.display = 'grid';
+
+				// Show nav buttons and capsule dots
+				if (modalPrevBtn) modalPrevBtn.style.display = 'flex';
+				if (modalNextBtn) modalNextBtn.style.display = 'flex';
+				modalCapsuleDots.style.display = 'flex';
 			} else {
-				modalThumbnails.style.display = 'none';
+				// Hide nav buttons and capsule dots
+				if (modalPrevBtn) modalPrevBtn.style.display = 'none';
+				if (modalNextBtn) modalNextBtn.style.display = 'none';
+				modalCapsuleDots.style.display = 'none';
 			}
 		} else {
 			// Fallback placeholder
-			modalMainImg.style.display = 'none';
-			modalThumbnails.style.display = 'none';
+			const slideDiv = document.createElement('div');
+			slideDiv.className = 'slide';
+			slideDiv.innerHTML = `<div class="image-placeholder"></div>`;
+			modalSlidesWrapper.appendChild(slideDiv);
+
+			if (modalPrevBtn) modalPrevBtn.style.display = 'none';
+			if (modalNextBtn) modalNextBtn.style.display = 'none';
+			modalCapsuleDots.style.display = 'none';
 		}
+
+		updateSlidePosition();
 
 		modal.classList.add('active');
 		modal.setAttribute('aria-hidden', 'false');
@@ -681,8 +780,7 @@ const canceled = Astro.url.searchParams.get('canceled');
 
 	.modal-container {
 		position: relative;
-		width: 92%;
-		max-width: 900px;
+		width: calc(100vw - 10vh);
 		max-height: 90vh;
 		background-color: var(--surface-container-lowest);
 		border-radius: var(--radius-xl);
@@ -734,57 +832,114 @@ const canceled = Astro.url.searchParams.get('canceled');
 	.modal-gallery {
 		display: flex;
 		flex-direction: column;
-		gap: 1.5rem;
+		position: relative;
 	}
 
 	.main-image-container {
 		width: 100%;
-		height: 380px;
+		height: 480px;
 		background-color: var(--surface-container-high);
 		border-radius: var(--radius-lg);
 		overflow: hidden;
-		display: flex;
-		align-items: center;
-		justify-content: center;
+		position: relative;
 		border: 1px solid var(--outline-variant);
 	}
 
-	.modal-main-image {
+	.slides-wrapper {
+		display: flex;
+		width: 100%;
+		height: 100%;
+		transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+	}
+
+	.slide {
+		min-width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.slide img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: opacity 0.2s ease;
+		user-select: none;
+		-webkit-user-drag: none;
 	}
 
-	.thumbnail-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
-		gap: 1rem;
+	/* Slider Arrow Buttons */
+	.nav-btn {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		background: rgba(26, 32, 35, 0.4);
+		backdrop-filter: blur(4px);
+		border: none;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: #ffffff;
+		cursor: pointer;
+		transition: all 0.2s ease;
+		z-index: 10;
+		opacity: 0;
+		visibility: hidden;
 	}
 
-	.thumbnail-btn {
-		aspect-ratio: 1;
-		border: 2px solid transparent;
-		border-radius: var(--radius-md);
-		overflow: hidden;
+	.main-image-container:hover .nav-btn {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	.nav-btn:hover {
+		background: rgba(26, 32, 35, 0.8);
+		transform: translateY(-50%) scale(1.05);
+	}
+
+	.prev-btn {
+		left: 1rem;
+	}
+
+	.next-btn {
+		right: 1rem;
+	}
+
+	/* Capsule dots container */
+	.capsule-dots {
+		position: absolute;
+		bottom: 1.25rem;
+		left: 50%;
+		transform: translateX(-50%);
+		background: rgba(26, 32, 35, 0.4);
+		backdrop-filter: blur(6px);
+		padding: 0.5rem 1rem;
+		border-radius: 100px;
+		display: flex;
+		gap: 0.5rem;
+		align-items: center;
+		z-index: 10;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background-color: rgba(255, 255, 255, 0.4);
+		border: none;
 		cursor: pointer;
 		padding: 0;
-		background-color: var(--surface-container-high);
-		transition: all 0.2s ease;
+		transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
 	}
 
-	.thumbnail-btn:hover {
-		transform: translateY(-2px);
-	}
-
-	.thumbnail-btn.active {
-		border-color: var(--primary);
-	}
-
-	.thumbnail-btn img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
+	.dot.active {
+		background-color: #ffffff;
+		width: 18px; /* pill shape */
+		border-radius: 4px;
 	}
 
 	.modal-details {
@@ -810,6 +965,11 @@ const canceled = Astro.url.searchParams.get('canceled');
 	}
 
 	@media (max-width: 768px) {
+		.modal-container {
+			width: calc(100% - 2rem);
+			max-height: calc(100vh - 2rem);
+		}
+
 		.modal-content {
 			grid-template-columns: 1fr;
 			padding: 2.5rem;
@@ -822,7 +982,14 @@ const canceled = Astro.url.searchParams.get('canceled');
 		}
 		
 		.main-image-container {
-			height: 280px;
+			height: 320px;
+		}
+
+		.nav-btn {
+			opacity: 1;
+			visibility: visible;
+			width: 36px;
+			height: 36px;
 		}
 	}
 </style>
