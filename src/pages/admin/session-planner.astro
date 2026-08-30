@@ -45,6 +45,7 @@ import logo from '../../assets/MOI-Logo.svg';
         <div style="display:flex;gap:0.5rem;align-items:center;">
           <button id="export-friday-btn" class="btn-secondary" type="button" disabled>Export Friday PDF</button>
           <button id="export-saturday-btn" class="btn-secondary" type="button" disabled>Export Saturday PDF</button>
+          <button id="download-attendance-btn" class="btn-secondary" type="button" disabled>Download all attendance PDFs</button>
         </div>
       </form>
 
@@ -103,6 +104,7 @@ import logo from '../../assets/MOI-Logo.svg';
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
   <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';</script>
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script is:inline>
     const SESSION_COUNT = 4;
     const whitespacePattern = /\s+/g;
@@ -339,6 +341,7 @@ import logo from '../../assets/MOI-Logo.svg';
     const rowsBody = document.getElementById('rows-body');
     const exportFridayBtn = document.getElementById('export-friday-btn');
     const exportSaturdayBtn = document.getElementById('export-saturday-btn');
+    const downloadAttendanceBtn = document.getElementById('download-attendance-btn');
     const cardPreview = document.getElementById('card-preview');
     const timeLabels = Array.from({ length: SESSION_COUNT }, (_, index) => String(index + 1));
     let latestValidRows = [];
@@ -347,6 +350,118 @@ import logo from '../../assets/MOI-Logo.svg';
     let latestRoomLookup = new Map();
     let latestFridayAttendees = new Map();
     let latestSaturdayAttendees = new Map();
+
+    function getAttendanceSessions(rows) {
+      const sessions = new Map();
+      rows.forEach((row) => {
+        const addRowSession = (day, session, slotLabel) => {
+          const sessionName = cleanCell(session);
+          if (!sessionName) return;
+          const key = `${day}:${sessionName.toLocaleLowerCase()}:${String(slotLabel).toLocaleLowerCase()}`;
+          if (!sessions.has(key)) {
+            sessions.set(key, { day, name: sessionName, slotLabel, students: [] });
+          }
+          const attendanceSession = sessions.get(key);
+          const studentName = participantName(row);
+          if (!attendanceSession.students.includes(studentName)) attendanceSession.students.push(studentName);
+        };
+
+        (row.fridaySessions || []).forEach((session, index) => addRowSession('Friday', session, `Session ${index + 1}`));
+        (row.saturdaySessions || []).forEach((session, index) => addRowSession('Saturday', session, `Session ${index + 1}`));
+        if (cleanCell(row.saturdayAllDay)) addRowSession('Saturday', row.saturdayAllDay, 'All Day');
+      });
+
+      const getSlotOrder = (slotLabel) => {
+        const match = String(slotLabel).match(/session\s*(\d+)/i);
+        if (match) return Number(match[1]);
+        return /all day/i.test(String(slotLabel)) ? 99 : 0;
+      };
+
+      return Array.from(sessions.values())
+        .sort((a, b) => {
+          const nameCompare = a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+          if (nameCompare !== 0) return nameCompare;
+
+          const dayOrder = { Friday: 0, Saturday: 1 };
+          const dayCompare = (dayOrder[a.day] ?? 99) - (dayOrder[b.day] ?? 99);
+          if (dayCompare !== 0) return dayCompare;
+
+          return getSlotOrder(a.slotLabel) - getSlotOrder(b.slotLabel);
+        })
+        .map((session) => ({
+          ...session,
+          students: [...session.students].sort((left, right) => left.localeCompare(right, undefined, { sensitivity: 'base' })),
+        }));
+    }
+
+    function downloadAttendancePdf() {
+      const sessions = getAttendanceSessions(latestValidRows);
+      if (!sessions.length) {
+        setStatus('No selected sessions found for attendance lists.', true);
+        return;
+      }
+
+      if (!window.jspdf?.jsPDF) {
+        setStatus('The PDF generator did not load. Check the browser network connection and try again.', true);
+        return;
+      }
+
+      const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+      const pages = sessions.flatMap((session) => {
+        const studentPages = [];
+        for (let start = 0; start < session.students.length; start += 24) {
+          studentPages.push({ ...session, students: session.students.slice(start, start + 24), continuation: start > 0 });
+        }
+        return studentPages;
+      });
+
+      pages.forEach((session, pageIndex) => {
+        if (pageIndex > 0) pdf.addPage();
+
+        const roomNumber = latestRoomLookup.get(getSessionLookupKey(session.name));
+        const title = session.name + (session.continuation ? ' (continued)' : '');
+        const subtitle = `${session.day} • ${session.slotLabel}`;
+        const titleLines = pdf.splitTextToSize(title, 168);
+        const subtitleLines = pdf.splitTextToSize(subtitle, 168);
+        const titleY = 24;
+        const titleLineHeight = 9;
+
+        pdf.setTextColor(0, 0, 0);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(22);
+        pdf.text(titleLines, 105, titleY, { align: 'center', maxWidth: 174 });
+        const titleHeight = titleLines.length * titleLineHeight;
+        pdf.setFontSize(16);
+        pdf.text(subtitleLines, 105, titleY + titleHeight + 4, { align: 'center', maxWidth: 174 });
+        const subtitleHeight = subtitleLines.length * 7;
+        pdf.setFontSize(18);
+        pdf.text(`Room ${roomNumber || 'TBC'}`, 105, titleY + titleHeight + subtitleHeight + 12, { align: 'center' });
+
+        const tableTop = titleY + titleHeight + subtitleHeight + 26;
+        pdf.setFontSize(10);
+        pdf.setLineWidth(0.35);
+        pdf.line(18, tableTop - 7, 192, tableTop - 7);
+        pdf.text('STUDENT NAME', 18, tableTop);
+        pdf.text('CHECK', 181.5, tableTop, { align: 'center' });
+        pdf.line(18, tableTop + 4, 192, tableTop + 4);
+
+        session.students.forEach((student, studentIndex) => {
+          const rowTop = tableTop + 14 + studentIndex * 11;
+          if (rowTop > 274) return;
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(12);
+          pdf.text(student, 18, rowTop);
+          pdf.rect(178, rowTop - 5.5, 7, 7);
+          pdf.line(18, rowTop + 4, 192, rowTop + 4);
+        });
+
+        pdf.setFontSize(8);
+        pdf.text(`${session.students.length} student${session.students.length === 1 ? '' : 's'}`, 18, 286);
+      });
+
+      pdf.save('moi-session-attendance-lists.pdf');
+      setStatus(`Downloaded ${sessions.length} attendance list${sessions.length === 1 ? '' : 's'} in one PDF.`);
+    }
 
     function setStatus(message, isError = false) {
       status.textContent = message;
@@ -600,6 +715,7 @@ import logo from '../../assets/MOI-Logo.svg';
         const saturdayExists = latestValidRows.some(isSaturdayRow);
         exportFridayBtn.disabled = !latestValidRows.length || !fridayExists;
         exportSaturdayBtn.disabled = !latestValidRows.length || !saturdayExists;
+        downloadAttendanceBtn.disabled = !latestValidRows.some(hasAnySession);
         renderRows(result.validRows);
         renderCards(result.validRows);
         generateBarcodes();
@@ -667,6 +783,8 @@ import logo from '../../assets/MOI-Logo.svg';
       }
       await doPrintForRows(rows, 'saturday');
     });
+
+    downloadAttendanceBtn?.addEventListener('click', downloadAttendancePdf);
 
     function generateBarcodes() {
       Array.from(cardPreview.querySelectorAll('.lanyard-barcode')).forEach((el) => {
