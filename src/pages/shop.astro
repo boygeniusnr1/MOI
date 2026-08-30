@@ -845,14 +845,14 @@ const canceled = Astro.url.searchParams.get('canceled');
 		border: 1px solid var(--outline-variant);
 	}
 
-	.slides-wrapper {
+	:global(.slides-wrapper) {
 		display: flex;
 		width: 100%;
 		height: 100%;
 		transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 	}
 
-	.slide {
+	:global(.slide) {
 		min-width: 100%;
 		height: 100%;
 		display: flex;
@@ -860,7 +860,7 @@ const canceled = Astro.url.searchParams.get('canceled');
 		justify-content: center;
 	}
 
-	.slide img {
+	:global(.slide img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
@@ -869,7 +869,7 @@ const canceled = Astro.url.searchParams.get('canceled');
 	}
 
 	/* Slider Arrow Buttons */
-	.nav-btn {
+	:global(.nav-btn) {
 		position: absolute;
 		top: 50%;
 		transform: translateY(-50%);
@@ -890,26 +890,26 @@ const canceled = Astro.url.searchParams.get('canceled');
 		visibility: hidden;
 	}
 
-	.main-image-container:hover .nav-btn {
+	.main-image-container:hover :global(.nav-btn) {
 		opacity: 1;
 		visibility: visible;
 	}
 
-	.nav-btn:hover {
+	:global(.nav-btn:hover) {
 		background: rgba(26, 32, 35, 0.8);
 		transform: translateY(-50%) scale(1.05);
 	}
 
-	.prev-btn {
+	:global(.prev-btn) {
 		left: 1rem;
 	}
 
-	.next-btn {
+	:global(.next-btn) {
 		right: 1rem;
 	}
 
 	/* Capsule dots container */
-	.capsule-dots {
+	:global(.capsule-dots) {
 		position: absolute;
 		bottom: 1.25rem;
 		left: 50%;
@@ -925,7 +925,7 @@ const canceled = Astro.url.searchParams.get('canceled');
 		border: 1px solid rgba(255, 255, 255, 0.1);
 	}
 
-	.dot {
+	:global(.dot) {
 		width: 8px;
 		height: 8px;
 		border-radius: 50%;
@@ -936,7 +936,7 @@ const canceled = Astro.url.searchParams.get('canceled');
 		transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
 	}
 
-	.dot.active {
+	:global(.dot.active) {
 		background-color: #ffffff;
 		width: 18px; /* pill shape */
 		border-radius: 4px;
@@ -985,7 +985,7 @@ const canceled = Astro.url.searchParams.get('canceled');
 			height: 320px;
 		}
 
-		.nav-btn {
+		:global(.nav-btn) {
 			opacity: 1;
 			visibility: visible;
 			width: 36px;
