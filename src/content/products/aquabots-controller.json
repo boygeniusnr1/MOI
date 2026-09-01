@@ -1,0 +1,7 @@
+{
+  "id": "aquabots-controller",
+  "name": "AquaBots Controller",
+  "price": 39.00,
+  "description": "Spare controller for the NZAquaBots kit.",
+  "image": "/src/content/media/aquabots-controller.jpg"
+}
