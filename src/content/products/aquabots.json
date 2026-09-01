@@ -1,0 +1,11 @@
+{
+  "id": "aquabots",
+  "name": "NZAquaBots Kit",
+  "price": 149,
+  "description": "The complete hardware kit for building a competition-ready underwater robot.",
+  "images": [
+    "/product-images/Aquabots-kit.jpg",
+    "/product-images/Aquabots-controller.jpg",
+    "/product-images/Tether-cable.jpg"
+  ]
+}

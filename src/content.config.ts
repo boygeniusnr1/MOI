@@ -9,6 +9,7 @@ const products = defineCollection({
     price: z.number(),
     description: z.string(),
     image: z.string().optional(),
+    images: z.array(z.string()).optional(),
   }),
 });
 

@@ -1,6 +1,11 @@
 {
+  "id": "aquabots-controller",
   "name": "AQUABOTS controller",
   "price": 55,
   "description": "AQUABOTS replacement controller\n\n1 Controller Pack, including:\n\n1 Controller case with cover and screws\n1 Printed Circuit Board\n1 Fuse Holder\n1 Fuse 6.3A\n1 RJ45 Modular Jack\n2 Toggle Switches\n2 Pushbutton Switches\n2 Pushbutton Switch Caps\nCopper Cable\nA red and black alligator clip",
-  "image": "/product-images/Aquabots-controller.jpg"
+  "image": "/product-images/Aquabots-controller.jpg",
+  "images": [
+    "/product-images/Aquabots-controller.jpg",
+    "/product-images/Aquabots-kit.jpg"
+  ]
 }
