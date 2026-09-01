@@ -50,7 +50,7 @@ export default config({
           }),
           {
             label: 'Product Images',
-            itemLabel: props => props.value || 'Product Image',
+            itemLabel: props => (typeof props.value === 'string' ? props.value : props.value?.filename) || 'Product Image',
           }
         ),
       },
