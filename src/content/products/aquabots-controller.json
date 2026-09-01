@@ -1,7 +1,7 @@
 {
-  "id": "aquabots-controller",
-  "name": "AquaBots Controller",
+  "name": "AQUABOTS Controller",
   "price": 55,
   "description": "AQUABOTS replacement controller\n\n1 Controller Pack, including:\n\n1 Controller case with cover and screws\n1 Printed Circuit Board\n1 Fuse Holder\n1 Fuse 6.3A\n1 RJ45 Modular Jack\n2 Toggle Switches\n2 Pushbutton Switches\n2 Pushbutton Switch Caps\nCopper Cable\nA red and black alligator clip\n\nIf your controller no longer works please try the following:\n\n1. Clean the connection point to the ethernet cable\n2. Resolder connections and make sure no solder is touching other solder points, that all solder connections are shiny volcanoes\n3. Swap the fuse for a different fuse\n\nIf you need a new controller, make sure to cut the copper cable off and reuse for your new controller.\n\nRemove the fuse from your controller and keep for future use",
-  "image": "/src/content/media/aquabots-controller.jpg"
+  "image": "/product-images/aquabots-controller.jpg",
+  "images": []
 }
