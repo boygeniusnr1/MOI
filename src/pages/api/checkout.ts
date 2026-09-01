@@ -22,17 +22,24 @@ export const POST: APIRoute = async ({ request }) => {
 
     // Fetch products from content collection
     const allProducts = await getCollection('products');
+    const origin = new URL(request.url).origin;
     
     const line_items = items.map(item => {
       const product = allProducts.find(p => p.data.id === item.id);
       if (!product) {
         throw new Error(`Product ${item.id} not found`);
       }
+      
+      const productImages = product.data.images && product.data.images.length > 0
+        ? [new URL(product.data.images[0], origin).toString()]
+        : undefined;
+
       return {
         price_data: {
           currency: 'nzd',
           product_data: {
             name: product.data.name,
+            images: productImages,
           },
           unit_amount: Math.round(product.data.price * 100), // convert to cents
         },
