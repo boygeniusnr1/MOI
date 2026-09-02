@@ -555,8 +555,19 @@ const canceled = Astro.url.searchParams.get('canceled');
 
 	.product-content p {
 		color: var(--on-surface-variant);
-		margin-bottom: 2rem;
+		margin-bottom: 1.25rem;
 		flex-grow: 1;
+		/* Clamp description to 3 lines with ellipsis */
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		line-height: 1.4;
+		/* Fallback height: exact 3 lines at the chosen line-height */
+		max-height: calc(1.4em * 3);
+		/* Allow soft hyphenation to avoid mid-word truncation */
+		hyphens: auto;
 	}
 
 	.product-footer {
