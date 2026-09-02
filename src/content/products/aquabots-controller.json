@@ -1,7 +1,9 @@
 {
   "name": "AQUABOTS Controller",
   "price": 55,
-  "description": "AQUABOTS replacement controller\n\n1 Controller Pack, including:\n\n1 Controller case with cover and screws\n1 Printed Circuit Board\n1 Fuse Holder\n1 Fuse 6.3A\n1 RJ45 Modular Jack\n2 Toggle Switches\n2 Pushbutton Switches\n2 Pushbutton Switch Caps\nCopper Cable\nA red and black alligator clip\n\nIf your controller no longer works please try the following:\n\n1. Clean the connection point to the ethernet cable\n2. Resolder connections and make sure no solder is touching other solder points, that all solder connections are shiny volcanoes\n3. Swap the fuse for a different fuse\n\nIf you need a new controller, make sure to cut the copper cable off and reuse for your new controller.\n\nRemove the fuse from your controller and keep for future use",
+  "description": "AQUABOTS replacement controller\\n\\n\n\n1 Controller Pack, including:\\n\\n\n\n1 Controller case with cover and screws\\n\n1 Printed Circuit Board\\n\n1 Fuse Holder\\n\n1 Fuse 6.3A\\n\n1 RJ45 Modular Jack\\n\n2 Toggle Switches\\n\n2 Pushbutton Switches\\n\n2 Pushbutton Switch Caps\\n\nCopper Cable\\n\nA red and black alligator clip\\n\\n\n\nIf your controller no longer works please try the following:\\n\\n\n\n1. Clean the connection point to the ethernet cable\\n\n2. Resolder connections and make sure no solder is touching other solder points, that all solder connections are shiny volcanoes\\n\n3. Swap the fuse for a different fuse\\n\\n\n\nIf you need a new controller, make sure to cut the copper cable off and reuse for your new controller.\\n\\n\n\nRemove the fuse from your controller and keep for future use",
   "image": "/product-images/aquabots-controller.jpg",
-  "images": []
+  "images": [
+    "/product-images/aquabots-controller/images/0.jpg"
+  ]
 }
