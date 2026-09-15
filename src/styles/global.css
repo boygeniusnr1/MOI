@@ -56,14 +56,14 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --surface: #121920;
-  --on-surface: #e7eef4;
-  --on-surface-variant: #a9b8c4;
+  --surface: #0b1116;
+  --on-surface: #cbd5dc;
+  --on-surface-variant: #8998a4;
 
-  --surface-container-low: #1c252e;
-  --surface-container-lowest: #171f27;
-  --surface-container-high: #263038;
-  --surface-container-highest: #323e49;
+  --surface-container-low: #111a22;
+  --surface-container-lowest: #141e27;
+  --surface-container-high: #1b2731;
+  --surface-container-highest: #24323d;
 
   --outline-variant: #5c6870;
   --error: #ffb4ab;
@@ -71,7 +71,7 @@
 
   --ghost-border: rgba(255, 255, 255, 0.14);
   --divider-subtle: rgba(255, 255, 255, 0.1);
-  --glass-bg: rgba(22, 29, 36, 0.85);
+  --glass-bg: rgba(17, 26, 34, 0.9);
   --glass-border-top: rgba(255, 255, 255, 0.08);
   --shadow-ambient-color: rgba(0, 0, 0, 0.45);
   --btn-primary-hover-shadow: rgba(75, 175, 213, 0.35);
@@ -81,10 +81,10 @@
    * In dark mode, headings and tags still inherit --on-surface (light text),
    * so leaving those tokens unchanged yields illegible light-on-neon-yellow.
    */
-  --secondary: #ffe175;
-  --on-secondary: #1a1608;
-  --secondary-container: #4a3d12;
-  --on-secondary-container: #f5ebc8;
+  --secondary: #d5b93d;
+  --on-secondary: #15130a;
+  --secondary-container: #3a3215;
+  --on-secondary-container: #ded5a9;
 
   --tertiary: #e8b626;
   --on-tertiary: #1a1608;
