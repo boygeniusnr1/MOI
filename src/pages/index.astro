@@ -195,6 +195,18 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 		gap: 4rem;
 		overflow: hidden;
 		background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(238, 244, 249, 0.98) 45%, rgba(255, 255, 255, 0.95) 100%);
+		background-size: 180% 180%;
+		background-position: 0% 50%;
+		animation: hero-gradient-drift 18s ease-in-out infinite alternate;
+	}
+
+	@keyframes hero-gradient-drift {
+		0% {
+			background-position: 0% 50%;
+		}
+		100% {
+			background-position: 100% 50%;
+		}
 	}
 
 	.hero-content,
@@ -315,6 +327,13 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 
 	:global([data-theme='dark']) .hero {
 		background: linear-gradient(135deg, #0b1116 0%, #111a22 55%, #0b1116 100%);
+		background-size: 180% 180%;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero {
+			animation: none;
+		}
 	}
 
 	:global([data-theme='dark']) .hero-content h1 {
