@@ -15,24 +15,25 @@ import Footer from '../components/Footer.astro';
 					<p class="body-md">Get the latest news on workshops, competitions, and educational resources delivered to your inbox.</p>
 				</div>
 				
-				<form class="signup-form">
+				<form class="signup-form" data-subscribe-form>
 					<div class="form-group">
 						<label for="name" class="label-sm">Name</label>
-						<input type="text" id="name" name="name" placeholder="Your Name" required />
+						<input type="text" id="name" name="name" placeholder="Your Name" autocomplete="name" required />
 					</div>
 					<div class="form-group">
 						<label for="email" class="label-sm">Email</label>
-						<input type="email" id="email" name="email" placeholder="your@email.com" required />
+						<input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required />
 					</div>
 					<div class="form-group checkbox-group">
-						<input type="checkbox" id="newsletter" name="newsletter" checked />
+						<input type="checkbox" id="newsletter" name="newsletter" value="true" checked required />
 						<label for="newsletter" class="body-sm">I want to receive the monthly newsletter</label>
 					</div>
 					<div class="form-group checkbox-group">
-						<input type="checkbox" id="events" name="events" />
+						<input type="checkbox" id="events" name="events" value="true" />
 						<label for="events" class="body-sm">Notify me about upcoming events in my region</label>
 					</div>
-					<button type="submit" class="btn-primary">Subscribe Now</button>
+					<button type="submit" class="btn-primary" data-submit>Subscribe Now</button>
+					<p class="form-message body-sm" data-form-message role="status" aria-live="polite"></p>
 				</form>
 				
 				<p class="footer-text body-sm">
@@ -43,6 +44,41 @@ import Footer from '../components/Footer.astro';
 	</main>
 	<Footer />
 </Layout>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('[data-subscribe-form]');
+	const submitButton = form?.querySelector<HTMLButtonElement>('[data-submit]');
+	const message = form?.querySelector<HTMLElement>('[data-form-message]');
+
+	form?.addEventListener('submit', async (event) => {
+		event.preventDefault();
+		if (!submitButton || !message) return;
+
+		submitButton.disabled = true;
+		message.textContent = 'Subscribing…';
+		message.className = 'form-message body-sm';
+
+		try {
+			const response = await fetch('/api/subscribe', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(Object.fromEntries(new FormData(form))),
+			});
+			const result = await response.json() as { message?: string; error?: string };
+
+			if (!response.ok) throw new Error(result.error || 'Subscription failed.');
+
+			message.textContent = result.message || 'Thanks! Please check your inbox to confirm your subscription.';
+			message.classList.add('success');
+			form.reset();
+		} catch (error) {
+			message.textContent = error instanceof Error ? error.message : 'We could not subscribe you right now.';
+			message.classList.add('error');
+		} finally {
+			submitButton.disabled = false;
+		}
+	});
+</script>
 
 <style>
 	main {
@@ -140,6 +176,25 @@ import Footer from '../components/Footer.astro';
 	.btn-primary {
 		width: 100%;
 		margin-top: 1rem;
+	}
+
+	.form-message {
+		min-height: 1.5rem;
+		text-align: center;
+		color: var(--on-surface-variant);
+	}
+
+	.form-message.success {
+		color: #237a4b;
+	}
+
+	.form-message.error {
+		color: #b3261e;
+	}
+
+	.btn-primary:disabled {
+		cursor: wait;
+		opacity: 0.65;
 	}
 
 	.footer-text {
