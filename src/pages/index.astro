@@ -363,11 +363,6 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 		opacity: 0.18;
 	}
 
-	:global([data-theme='dark']) .sponsor-card {
-		background-color: var(--surface-container-lowest);
-		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
-	}
-
 	.hero-visual .card .label-md {
 		color: var(--primary);
 		display: block;
@@ -557,8 +552,7 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 		transition: transform 0.3s ease;
 		background-color: rgb(255, 255, 255);
 		border: 1px solid rgba(255,255,255,0.04);
-		box-shadow: 0 8px 20px rgba(2,6,23,0.6);
-		backdrop-filter: blur(6px);
+		box-shadow: 0 8px 20px rgba(2, 6, 23, 0.18);
 	}
 
 	.sponsor-card:hover {
