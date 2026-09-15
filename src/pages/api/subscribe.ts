@@ -56,14 +56,18 @@ export const POST: APIRoute = async ({ request }) => {
 				},
 				body: JSON.stringify({
 					email_address: email,
-					status_if_new: 'pending',
+					status: 'pending',
 					merge_fields: mergeFields,
 					tags,
 				}),
 			},
 		);
 
-		const mailchimpBody = (await mailchimpResponse.json()) as { title?: string; detail?: string };
+		const mailchimpBody = (await mailchimpResponse.json()) as {
+			title?: string;
+			detail?: string;
+			errors?: Array<{ field?: string; message?: string }>;
+		};
 
 		if (!mailchimpResponse.ok) {
 			if (mailchimpResponse.status === 400 && mailchimpBody.title === 'Member Exists') {
@@ -77,6 +81,7 @@ export const POST: APIRoute = async ({ request }) => {
 				status: mailchimpResponse.status,
 				title: mailchimpBody.title,
 				detail: mailchimpBody.detail,
+				errors: mailchimpBody.errors,
 				serverPrefix,
 			});
 			return Response.json({ error: 'We could not subscribe you right now. Please try again later.' }, { status: 502 });
