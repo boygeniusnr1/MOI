@@ -1,22 +1,22 @@
 :root {
   color-scheme: light;
 
-  --primary: #4BAFD5;
-  --primary-container: #71c5e4;
+  --primary: #0f6a89;
+  --primary-container: #34b8df;
   --on-primary: #ffffff;
   
-  --secondary: #ffeb3b;
+  --secondary: #ffd93d;
   --on-secondary: #171c1f;
-  --secondary-container: #fff176;
+  --secondary-container: #ffe57a;
 
-  --tertiary: #ffc107;
+  --tertiary: #ffb454;
   --on-tertiary: #171c1f;
 
   --surface: #f5fafe;
   --on-surface: #171c1f;
   --on-surface-variant: #40484c;
   
-  --surface-container-low: #eff4f8;
+  --surface-container-low: #eef4f9;
   --surface-container-lowest: #ffffff;
   --surface-container-high: #e1e9ee;
   --surface-container-highest: #d6e0e6;
@@ -30,17 +30,17 @@
   --glass-bg: rgba(245, 250, 254, 0.8);
   --glass-border-top: rgba(64, 72, 76, 0.1);
   --shadow-ambient-color: rgba(23, 28, 31, 0.06);
-  --btn-primary-hover-shadow: rgba(75, 175, 213, 0.2);
+  --btn-primary-hover-shadow: rgba(15, 106, 137, 0.22);
 
-  --display-lg: 3.5rem;
-  --display-md: 2.5rem;
-  --display-sm: 1.75rem;
+  --display-lg: clamp(3.2rem, 7vw, 6rem);
+  --display-md: clamp(2.2rem, 5vw, 3.4rem);
+  --display-sm: clamp(1.6rem, 3vw, 2.4rem);
   
   --headline-lg: 1.5rem;
   --headline-md: 1.25rem;
   --headline-sm: 1.125rem;
   
-  --body-lg: 1rem;
+  --body-lg: 1.125rem;
   --body-md: 0.875rem;
   --body-sm: 0.75rem;
   
@@ -48,9 +48,9 @@
   --label-md: 0.875rem;
   --label-sm: 0.75rem;
   
-  --radius-xl: 0.75rem;
-  --radius-md: 0.5rem;
-  --radius-sm: 0.125rem;
+  --radius-xl: 1rem;
+  --radius-md: 0.625rem;
+  --radius-sm: 0.25rem;
 }
 
 [data-theme='dark'] {
