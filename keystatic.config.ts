@@ -8,7 +8,7 @@ export default config({
           owner: 'boygeniusnr1',
           name: 'MOI'
         },
-        clientId: 'Iv23li8fsd89NkNJKBHM',
+        clientId: import.meta.env.KEYSTATIC_GITHUB_CLIENT_ID,
       }
     : {
         kind: 'local',
