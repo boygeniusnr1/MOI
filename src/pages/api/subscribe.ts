@@ -27,10 +27,14 @@ export const POST: APIRoute = async ({ request }) => {
 
 		const apiKey = import.meta.env.MAILCHIMP_API_KEY;
 		const audienceId = import.meta.env.MAILCHIMP_AUDIENCE_ID;
-		const serverPrefix = import.meta.env.MAILCHIMP_SERVER_PREFIX;
+		const serverPrefix = (import.meta.env.MAILCHIMP_SERVER_PREFIX || apiKey?.split('-').pop() || '').trim().toLowerCase();
 
 		if (!apiKey || !audienceId || !serverPrefix) {
 			console.error('Mailchimp is not configured. Set MAILCHIMP_API_KEY, MAILCHIMP_AUDIENCE_ID, and MAILCHIMP_SERVER_PREFIX.');
+			return Response.json({ error: 'The mailing list is temporarily unavailable. Please try again later.' }, { status: 503 });
+		}
+		if (!/^[a-z0-9]+$/.test(serverPrefix)) {
+			console.error('Mailchimp server prefix is invalid:', serverPrefix);
 			return Response.json({ error: 'The mailing list is temporarily unavailable. Please try again later.' }, { status: 503 });
 		}
 
@@ -52,14 +56,18 @@ export const POST: APIRoute = async ({ request }) => {
 				},
 				body: JSON.stringify({
 					email_address: email,
-					status_if_new: 'pending',
+					status: 'pending',
 					merge_fields: mergeFields,
 					tags,
 				}),
 			},
 		);
 
-		const mailchimpBody = (await mailchimpResponse.json()) as { title?: string; detail?: string };
+		const mailchimpBody = (await mailchimpResponse.json()) as {
+			title?: string;
+			detail?: string;
+			errors?: Array<{ field?: string; message?: string }>;
+		};
 
 		if (!mailchimpResponse.ok) {
 			if (mailchimpResponse.status === 400 && mailchimpBody.title === 'Member Exists') {
@@ -69,7 +77,13 @@ export const POST: APIRoute = async ({ request }) => {
 				);
 			}
 
-			console.error('Mailchimp subscription failed:', mailchimpBody.detail || mailchimpBody.title || 'Unknown error');
+			console.error('Mailchimp subscription failed:', {
+				status: mailchimpResponse.status,
+				title: mailchimpBody.title,
+				detail: mailchimpBody.detail,
+				errors: mailchimpBody.errors,
+				serverPrefix,
+			});
 			return Response.json({ error: 'We could not subscribe you right now. Please try again later.' }, { status: 502 });
 		}
 
