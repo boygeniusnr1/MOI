@@ -76,7 +76,7 @@ export const POST: APIRoute = async ({ request }) => {
 
 		const site = import.meta.env.SITE || origin;
 		const session = await stripe.checkout.sessions.create({
-			ui_mode: 'embedded',
+			ui_mode: 'embedded_page',
 			line_items: lineItems,
 			mode: 'payment',
 			return_url: `${site}/shop?session_id={CHECKOUT_SESSION_ID}`,
