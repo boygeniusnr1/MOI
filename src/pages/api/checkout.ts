@@ -96,6 +96,16 @@ export const POST: APIRoute = async ({ request }) => {
 
 		return Response.json({ clientSecret: session.client_secret });
 	} catch (error) {
+		if (error instanceof Stripe.errors.StripeError) {
+			console.error('Stripe checkout session failed:', {
+				type: error.type,
+				code: error.code,
+				message: error.message,
+				param: error.param,
+			});
+			return Response.json({ error: error.message }, { status: 502 });
+		}
+
 		console.error('Stripe checkout session failed:', error);
 		return Response.json({ error: 'Unable to start checkout. Please try again.' }, { status: 502 });
 	}
