@@ -450,7 +450,7 @@ const canceled = Astro.url.searchParams.get('canceled');
 			if (!stripe) throw new Error('Stripe could not be loaded.');
 
 			embeddedCheckout?.unmount();
-			embeddedCheckout = await stripe.initEmbeddedCheckout({
+			embeddedCheckout = await stripe.createEmbeddedCheckoutPage({
 				clientSecret: data.clientSecret,
 			});
 			stripeCheckoutContainer.hidden = false;
