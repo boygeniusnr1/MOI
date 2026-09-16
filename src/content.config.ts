@@ -10,6 +10,7 @@ const products = defineCollection({
     description: z.string(),
     image: z.string().optional(),
     images: z.array(z.string()).optional(),
+    shippingExempt: z.boolean().default(false),
   }),
 });
 

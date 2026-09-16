@@ -6,7 +6,6 @@ import { getCollection } from 'astro:content';
 
 const products = await getCollection('products');
 
-const success = Astro.url.searchParams.get('success');
 const canceled = Astro.url.searchParams.get('canceled');
 ---
 
@@ -15,11 +14,6 @@ const canceled = Astro.url.searchParams.get('canceled');
 	<main>
 		<section class="page-hero">
 			<div class="container">
-				{success && (
-					<div class="alert success shadow-ambient">
-						<p class="body-md"><strong>Success!</strong> Your order has been placed. Check your email for confirmation.</p>
-					</div>
-				)}
 				{canceled && (
 					<div class="alert error shadow-ambient">
 						<p class="body-md"><strong>Canceled.</strong> Your payment was not processed. Please try again if you wish to complete your purchase.</p>
@@ -78,6 +72,9 @@ const canceled = Astro.url.searchParams.get('canceled');
 							<span class="headline-sm" id="cart-total-price">$0.00</span>
 						</div>
 						<button id="checkout-btn" class="btn-primary full-width" disabled>Checkout</button>
+					</div>
+					<div id="stripe-checkout-container" class="stripe-checkout-container" hidden>
+						<div id="stripe-checkout"></div>
 					</div>
 				</aside>
 			</div>
@@ -146,7 +143,11 @@ const canceled = Astro.url.searchParams.get('canceled');
 </Layout>
 
 <script>
+	import { loadStripe } from '@stripe/stripe-js';
 	import { cartItems, addToCart, removeFromCart, clearCart } from '../stores/cart';
+
+	const stripePromise = loadStripe(import.meta.env.PUBLIC_STRIPE_PUBLISHABLE_KEY);
+	let embeddedCheckout: { mount: (selector: string) => void; unmount: () => void } | null = null;
 
 	// Parse product data serialized from server
 	const productsDataEl = document.getElementById('products-data');
@@ -359,18 +360,11 @@ const canceled = Astro.url.searchParams.get('canceled');
 		}, 600);
 	});
 
-	// Handle success/cancel message cleanup
-	if (window.location.search.includes('success=true')) {
-		clearCart();
-		// Remove query param without reload
-		const url = new URL(window.location.href);
-		url.searchParams.delete('success');
-		window.history.replaceState({}, '', url);
-	}
-
 	const cartItemsContainer = document.getElementById('cart-items');
 	const cartTotalPrice = document.getElementById('cart-total-price');
 	const checkoutBtn = document.getElementById('checkout-btn') as HTMLButtonElement;
+	const stripeCheckoutContainer = document.getElementById('stripe-checkout-container') as HTMLElement;
+	const stripeCheckout = document.getElementById('stripe-checkout');
 
 	function updateCartUI(items: any) {
 		if (!cartItemsContainer || !cartTotalPrice || !checkoutBtn) return;
@@ -447,26 +441,55 @@ const canceled = Astro.url.searchParams.get('canceled');
 				body: JSON.stringify({ items })
 			});
 
-			const data = await response.json();
-			if (data.url) {
-				window.location.href = data.url;
-			} else {
-				alert('Checkout error: ' + (data.error || 'Unknown error'));
-				checkoutBtn.disabled = false;
-				checkoutBtn.textContent = 'Checkout';
+			const data = await response.json() as { clientSecret?: string; error?: string };
+			if (!response.ok || !data.clientSecret || !stripeCheckout) {
+				throw new Error(data.error || 'Unable to start checkout.');
 			}
+
+			const stripe = await stripePromise;
+			if (!stripe) throw new Error('Stripe could not be loaded.');
+
+			embeddedCheckout?.unmount();
+			embeddedCheckout = await stripe.initEmbeddedCheckout({
+				clientSecret: data.clientSecret,
+			});
+			stripeCheckoutContainer.hidden = false;
+			embeddedCheckout.mount('#stripe-checkout');
+			checkoutBtn.hidden = true;
+			document.getElementById('cart-items')?.setAttribute('hidden', '');
+			document.querySelector('.cart-total')?.setAttribute('hidden', '');
 		} catch (err) {
-			console.error(err);
-			alert('Failed to connect to checkout');
+			console.error('Embedded Checkout failed:', err);
+			alert(err instanceof Error ? err.message : 'Failed to connect to checkout.');
 			checkoutBtn.disabled = false;
 			checkoutBtn.textContent = 'Checkout';
 		}
 	});
+
+	const sessionId = new URLSearchParams(window.location.search).get('session_id');
+	if (sessionId) {
+		fetch(`/api/checkout-session?session_id=${encodeURIComponent(sessionId)}`)
+			.then(async (response) => {
+				const result = await response.json() as { complete?: boolean };
+				if (!response.ok || !result.complete) return;
+				clearCart();
+				const notice = document.createElement('div');
+				notice.className = 'alert success shadow-ambient';
+				notice.innerHTML = '<p class="body-md"><strong>Success!</strong> Your order has been placed. Check your email for confirmation.</p>';
+				document.querySelector('.page-hero .container')?.prepend(notice);
+				window.history.replaceState({}, '', '/shop');
+			})
+			.catch((error) => console.error('Unable to verify checkout session:', error));
+	}
 </script>
 
 <style>
 	main {
 		padding-top: 100px;
+	}
+
+	.stripe-checkout-container {
+		margin-top: 1.5rem;
 	}
 
 	.page-hero {
