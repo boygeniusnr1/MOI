@@ -1,7 +1,24 @@
 {
   "title": "INSPIRE Festival 2026",
   "date": "September 4-5, 2026",
-  "description": "Our flagship STEAMS festival returns for 2026 at Nayland College with more workshops, challenges, and inspiration.",
+  "description": "Two days of hands-on workshops and mind-bending discussions across Science, Technology, Engineering, Arts, Maths, and Society (STEAMS) — for ages 8–13 (up to Year 8).",
   "location": "Nayland College, Nelson",
-  "link": "/events/inspire-2026"
+  "link": "/events/inspire-2026",
+  "heroSubtitle": "4–5 September 2026 | Nayland College | $60/child/day",
+  "sections": [
+    {
+      "title": "A celebration of curiosity",
+      "content": "Since 2012, INSPIRE has grown from a small pilot into a 650+ student annual celebration of curiosity, connecting classroom theory to real, world-changing careers. Delivered by New Zealand's top scientists, professionals, and mentored college students, it's where future leaders and creative thinkers get their spark."
+    },
+    {
+      "title": "How it works",
+      "content": "**Friday** — 1–2 hour taster workshops\n\n**Saturday** — 2–4 hour deep-dive workshops for students ready to get stuck in"
+    },
+    {
+      "title": "Why students love it",
+      "content": "Real challenges, real mentors, real-world impact and every year, students tell us they want *more*."
+    }
+  ],
+  "noteTitle": "A note on supervision",
+  "note": "MOI follows all reasonable health and safety practices, and every workshop is supervised by our team of mentored college students. Independent attendees are very welcome but attend at their own risk; ultimate responsibility for unaccompanied students rests with them and their families."
 }

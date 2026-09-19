@@ -41,6 +41,11 @@ export default config({
         name: fields.text({ label: 'Display Name' }),
         price: fields.number({ label: 'Price (NZD)' }),
         description: fields.text({ label: 'Description', multiline: true }),
+        shippingExempt: fields.checkbox({
+          label: 'Shipping exempt',
+          description: 'Enable for event registrations and other digital products that do not require shipping.',
+          defaultValue: false,
+        }),
         image: fields.text({ label: 'Image (relative path or URL)', description: 'Path to uploaded image (e.g. /src/content/media/image.jpg)' }),
         images: fields.array(
           fields.image({
@@ -73,6 +78,19 @@ export default config({
           defaultValue: 'Education',
         }),
         link: fields.text({ label: 'Link (e.g. /programmes/aquabots)' }),
+        image: fields.image({
+          label: 'Feature Image',
+          directory: 'public/programme-images',
+          publicPath: '/programme-images/',
+        }),
+        images: fields.array(
+          fields.image({
+            label: 'Programme Photo',
+            directory: 'public/programme-images',
+            publicPath: '/programme-images/',
+          }),
+          { label: 'Programme Photos', itemLabel: props => props.value?.filename || 'Programme Photo' }
+        ),
         heroTitle: fields.text({ label: 'Hero Title (optional)' }),
         heroSubtitle: fields.text({ label: 'Hero Subtitle (optional)', multiline: true }),
         philosophy: fields.object({
@@ -129,6 +147,25 @@ export default config({
           }),
           { label: 'FAQs', itemLabel: props => props.fields.question.value }
         ),
+        sections: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Section Title' }),
+            content: fields.text({ label: 'Section Content', multiline: true }),
+            image: fields.image({
+              label: 'Section Image',
+              directory: 'public/programme-images',
+              publicPath: '/programme-images/',
+            }),
+          }),
+          { label: 'Content Sections', itemLabel: props => props.fields.title.value }
+        ),
+        highlights: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Highlight Title' }),
+            content: fields.text({ label: 'Highlight Content', multiline: true }),
+          }),
+          { label: 'Highlights', itemLabel: props => props.fields.title.value }
+        ),
       },
     }),
     events: collection({
@@ -142,6 +179,41 @@ export default config({
         description: fields.text({ label: 'Description', multiline: true }),
         location: fields.text({ label: 'Location' }),
         link: fields.text({ label: 'Link' }),
+        image: fields.image({
+          label: 'Feature Image',
+          directory: 'public/event-images',
+          publicPath: '/event-images/',
+        }),
+        images: fields.array(
+          fields.image({
+            label: 'Event Photo',
+            directory: 'public/event-images',
+            publicPath: '/event-images/',
+          }),
+          { label: 'Event Photos', itemLabel: props => props.value?.filename || 'Event Photo' }
+        ),
+        heroSubtitle: fields.text({ label: 'Hero Subtitle', multiline: true }),
+        sections: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Section Title' }),
+            content: fields.text({ label: 'Section Content', multiline: true }),
+            image: fields.image({
+              label: 'Section Image',
+              directory: 'public/event-images',
+              publicPath: '/event-images/',
+            }),
+          }),
+          { label: 'Content Sections', itemLabel: props => props.fields.title.value }
+        ),
+        highlights: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Highlight Title' }),
+            content: fields.text({ label: 'Highlight Content', multiline: true }),
+          }),
+          { label: 'Highlights', itemLabel: props => props.fields.title.value }
+        ),
+        noteTitle: fields.text({ label: 'Note Title' }),
+        note: fields.text({ label: 'Note Content', multiline: true }),
       },
     }),
   },

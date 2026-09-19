@@ -32,6 +32,7 @@ const programmes = await getCollection('programmes');
 				<div class="programme-grid">
 					{programmes.map((prog) => (
 						<div class="programme-card surface-container-lowest shadow-ambient">
+							{prog.data.image && <img src={prog.data.image} alt="" loading="lazy" />}
 							<span class="category label-sm">{prog.data.category}</span>
 							<h2 class="display-sm">{prog.data.title || prog.id}</h2>
 							<p class="body-md">{prog.data.description}</p>
@@ -102,6 +103,13 @@ const programmes = await getCollection('programmes');
 		flex-direction: column;
 		gap: 1.5rem;
 		align-items: flex-start;
+	}
+
+	.programme-card img {
+		width: calc(100% + 8rem);
+		height: 220px;
+		object-fit: cover;
+		margin: -4rem -4rem 1rem;
 	}
 
 	.programme-card p {

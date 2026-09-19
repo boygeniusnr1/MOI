@@ -23,7 +23,9 @@ const events = await getCollection('events');
 				<div class="events-grid">
 					{events.map((event) => (
 						<div class="event-card surface-container-lowest shadow-ambient">
-							<div class="event-image"></div>
+							<div class="event-image">
+								{event.data.image && <img src={event.data.image} alt="" loading="lazy" />}
+							</div>
 							<div class="event-content">
 								<span class="event-date label-sm">{event.data.date}</span>
 								<h3 class="display-sm">{event.data.title || event.id}</h3>
@@ -98,6 +100,12 @@ const events = await getCollection('events');
 	.event-image {
 		height: 200px;
 		background-color: var(--surface-container-high);
+	}
+
+	.event-image img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 
 	.event-content {

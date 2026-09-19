@@ -14,6 +14,13 @@ import Footer from '../components/Footer.astro';
 				<p class="body-lg">Our mission is made possible through the generous support of organizations that believe in the power of STEAMS education.</p>
 			</div>
 		</section>
+		<section class="mission-section">
+			<div class="container mission-content">
+				<h2 class="display-md">Ministry of Inspiration runs on heart, hustle, and an oily rag.</h2>
+				<p class="body-lg">We're powered by grants, donations, and student fees — every dollar working hard to keep STEAMS experiences accessible for our community's young people. There's no fat to trim here: any surplus goes straight back into materials and scholarships, so more students get the chance to discover, create, and grow.</p>
+				<p class="body-lg">If you'd like to help fuel the mission by sponsoring MOI locally, regionally, or nationally please contact <a href="mailto:amy@ministryofinspiration.org">amy@ministryofinspiration.org</a>.</p>
+			</div>
+		</section>
 		<section class="sponsors-tier surface-container-low">
 			<div class="container">
 				<h2 class="label-md tier-title">Our Sponsors</h2>
@@ -194,6 +201,31 @@ import Footer from '../components/Footer.astro';
 		max-width: 600px;
 		margin-top: 2rem;
 		color: var(--on-surface-variant);
+	}
+
+	.mission-section {
+		padding: 0 0 6rem;
+	}
+
+	.mission-content {
+		max-width: 900px;
+	}
+
+	.mission-content h2 {
+		max-width: 760px;
+		margin-bottom: 2rem;
+	}
+
+	.mission-content p {
+		max-width: 760px;
+		margin-top: 1.25rem;
+		color: var(--on-surface-variant);
+	}
+
+	.mission-content a {
+		color: var(--primary);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
 	.sponsors-tier {

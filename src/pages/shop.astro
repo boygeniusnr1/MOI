@@ -6,7 +6,6 @@ import { getCollection } from 'astro:content';
 
 const products = await getCollection('products');
 
-const success = Astro.url.searchParams.get('success');
 const canceled = Astro.url.searchParams.get('canceled');
 ---
 
@@ -15,11 +14,6 @@ const canceled = Astro.url.searchParams.get('canceled');
 	<main>
 		<section class="page-hero">
 			<div class="container">
-				{success && (
-					<div class="alert success shadow-ambient">
-						<p class="body-md"><strong>Success!</strong> Your order has been placed. Check your email for confirmation.</p>
-					</div>
-				)}
 				{canceled && (
 					<div class="alert error shadow-ambient">
 						<p class="body-md"><strong>Canceled.</strong> Your payment was not processed. Please try again if you wish to complete your purchase.</p>
@@ -141,12 +135,31 @@ const canceled = Astro.url.searchParams.get('canceled');
 
 		<!-- Serialize products for client-side use -->
 		<script is:inline id="products-data" type="application/json" set:html={JSON.stringify(products.map(p => p.data))}></script>
+		<div id="checkout-modal" class="checkout-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+			<div class="checkout-modal-overlay" data-checkout-close></div>
+			<section class="checkout-modal-panel surface-container-lowest shadow-ambient">
+				<div class="checkout-modal-header">
+					<div>
+						<span class="label-md">Secure checkout</span>
+						<h2 id="checkout-modal-title" class="headline-lg">Complete your order</h2>
+					</div>
+					<button class="checkout-modal-close" type="button" aria-label="Close checkout" data-checkout-close>&times;</button>
+				</div>
+				<div id="stripe-checkout-container" class="stripe-checkout-container">
+					<div id="stripe-checkout"></div>
+				</div>
+			</section>
+		</div>
 	</main>
 	<Footer />
 </Layout>
 
 <script>
+	import { loadStripe } from '@stripe/stripe-js';
 	import { cartItems, addToCart, removeFromCart, clearCart } from '../stores/cart';
+
+	const stripePromise = loadStripe(import.meta.env.PUBLIC_STRIPE_PUBLISHABLE_KEY);
+	let embeddedCheckout: { mount: (selector: string) => void; unmount: () => void } | null = null;
 
 	// Parse product data serialized from server
 	const productsDataEl = document.getElementById('products-data');
@@ -359,18 +372,23 @@ const canceled = Astro.url.searchParams.get('canceled');
 		}, 600);
 	});
 
-	// Handle success/cancel message cleanup
-	if (window.location.search.includes('success=true')) {
-		clearCart();
-		// Remove query param without reload
-		const url = new URL(window.location.href);
-		url.searchParams.delete('success');
-		window.history.replaceState({}, '', url);
-	}
-
 	const cartItemsContainer = document.getElementById('cart-items');
 	const cartTotalPrice = document.getElementById('cart-total-price');
 	const checkoutBtn = document.getElementById('checkout-btn') as HTMLButtonElement;
+	const stripeCheckoutContainer = document.getElementById('stripe-checkout-container') as HTMLElement;
+	const stripeCheckout = document.getElementById('stripe-checkout');
+	const checkoutModal = document.getElementById('checkout-modal') as HTMLElement;
+	const checkoutCloseButtons = checkoutModal?.querySelectorAll<HTMLElement>('[data-checkout-close]');
+	const pageScrollLock = () => { document.body.style.overflow = checkoutModal?.classList.contains('active') ? 'hidden' : ''; };
+
+	const closeCheckoutModal = () => {
+		if (!checkoutModal) return;
+		checkoutModal.classList.remove('active');
+		checkoutModal.setAttribute('aria-hidden', 'true');
+		pageScrollLock();
+	};
+
+	checkoutCloseButtons?.forEach((button) => button.addEventListener('click', closeCheckoutModal));
 
 	function updateCartUI(items: any) {
 		if (!cartItemsContainer || !cartTotalPrice || !checkoutBtn) return;
@@ -447,26 +465,64 @@ const canceled = Astro.url.searchParams.get('canceled');
 				body: JSON.stringify({ items })
 			});
 
-			const data = await response.json();
-			if (data.url) {
-				window.location.href = data.url;
-			} else {
-				alert('Checkout error: ' + (data.error || 'Unknown error'));
-				checkoutBtn.disabled = false;
-				checkoutBtn.textContent = 'Checkout';
+			const data = await response.json() as { clientSecret?: string; error?: string };
+			if (!response.ok || !data.clientSecret || !stripeCheckout) {
+				throw new Error(data.error || 'Unable to start checkout.');
 			}
+
+			const stripe = await stripePromise;
+			if (!stripe) throw new Error('Stripe could not be loaded.');
+
+			embeddedCheckout?.unmount();
+			embeddedCheckout = await stripe.createEmbeddedCheckoutPage({
+				clientSecret: data.clientSecret,
+			});
+			stripeCheckoutContainer.hidden = false;
+			embeddedCheckout.mount('#stripe-checkout');
+			checkoutModal.classList.add('active');
+			checkoutModal.setAttribute('aria-hidden', 'false');
+			pageScrollLock();
+			checkoutBtn.hidden = true;
+			document.getElementById('cart-items')?.setAttribute('hidden', '');
+			document.querySelector('.cart-total')?.setAttribute('hidden', '');
 		} catch (err) {
-			console.error(err);
-			alert('Failed to connect to checkout');
+			console.error('Embedded Checkout failed:', err);
+			alert(err instanceof Error ? err.message : 'Failed to connect to checkout.');
 			checkoutBtn.disabled = false;
 			checkoutBtn.textContent = 'Checkout';
 		}
 	});
+
+	window.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && checkoutModal?.classList.contains('active')) closeCheckoutModal();
+	});
+
+	const sessionId = new URLSearchParams(window.location.search).get('session_id');
+	if (sessionId) {
+		fetch(`/api/checkout-session?session_id=${encodeURIComponent(sessionId)}`)
+			.then(async (response) => {
+				const result = await response.json() as { complete?: boolean };
+				if (!response.ok || !result.complete) return;
+				clearCart();
+				const notice = document.createElement('div');
+				notice.className = 'alert success shadow-ambient';
+				notice.innerHTML = '<p class="body-md"><strong>Success!</strong> Your order has been placed. Check your email for confirmation.</p>';
+				document.querySelector('.page-hero .container')?.prepend(notice);
+				window.history.replaceState({}, '', '/shop');
+			})
+			.catch((error) => console.error('Unable to verify checkout session:', error));
+	}
 </script>
 
 <style>
 	main {
 		padding-top: 100px;
+	}
+
+	.stripe-checkout-container {
+		min-height: min(720px, calc(100vh - 190px));
+		overflow: auto;
+		padding: 0 0.25rem 0.5rem;
 	}
 
 	.page-hero {
@@ -751,6 +807,26 @@ const canceled = Astro.url.searchParams.get('canceled');
 		.shop-grid {
 			grid-template-columns: 1fr;
 		}
+
+		.checkout-modal {
+			align-items: flex-end;
+			padding: 0;
+		}
+
+		.checkout-modal-panel {
+			height: 94dvh;
+			max-height: 94dvh;
+			border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+		}
+
+		.checkout-modal-header {
+			padding: 1.25rem 1.25rem 1rem;
+		}
+
+		.checkout-modal-panel .stripe-checkout-container {
+			max-height: none;
+			padding: 0.75rem 1rem 1.5rem;
+		}
 	}
 
 	/* Clickable elements */
@@ -805,6 +881,99 @@ const canceled = Astro.url.searchParams.get('canceled');
 
 	.modal.active .modal-container {
 		transform: translateY(0) scale(1);
+	}
+
+	.checkout-modal {
+		position: fixed;
+		inset: 0;
+		z-index: 2100;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: clamp(1rem, 4vw, 3rem);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.3s ease;
+	}
+
+	.checkout-modal.active {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	.checkout-modal-overlay {
+		position: absolute;
+		inset: 0;
+		background: rgba(23, 28, 31, 0.72);
+		backdrop-filter: blur(14px);
+	}
+
+	.checkout-modal-panel {
+		position: relative;
+		z-index: 1;
+		width: min(920px, 100%);
+		height: min(900px, calc(100dvh - 2rem));
+		max-height: calc(100dvh - 2rem);
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border-radius: var(--radius-xl);
+		transform: translateY(18px) scale(0.98);
+		transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.checkout-modal.active .checkout-modal-panel {
+		transform: translateY(0) scale(1);
+	}
+
+	.checkout-modal-header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: 2rem 2.25rem 1.25rem;
+		background: var(--surface-container-low);
+	}
+
+	.checkout-modal-header .label-md {
+		display: block;
+		margin-bottom: 0.5rem;
+		color: var(--primary);
+	}
+
+	.checkout-modal-header h2 {
+		margin: 0;
+	}
+
+	.checkout-modal-close {
+		display: grid;
+		width: 42px;
+		height: 42px;
+		flex: 0 0 auto;
+		place-items: center;
+		border: 0;
+		border-radius: 50%;
+		background: var(--surface-container-highest);
+		color: var(--on-surface);
+		font-size: 1.75rem;
+		line-height: 1;
+		cursor: pointer;
+		transition: transform 0.2s ease, background-color 0.2s ease;
+	}
+
+	.checkout-modal-close:hover {
+		background: var(--error-container);
+		color: var(--error);
+		transform: rotate(90deg);
+	}
+
+	.checkout-modal-panel .stripe-checkout-container {
+		flex: 1 1 auto;
+		min-height: 0;
+		max-height: none;
+		overflow-y: auto;
+		padding: 1.25rem 2.25rem 2.25rem;
+		background: var(--surface-container-lowest);
 	}
 
 	.modal-close {
