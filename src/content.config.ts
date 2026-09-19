@@ -72,6 +72,8 @@ const programmes = defineCollection({
     description: z.string(),
     category: z.enum(['Robotics', 'Education', 'Workshop']),
     link: z.string(),
+    image: z.string().optional(),
+    images: z.array(z.string()).optional(),
     heroTitle: z.string().optional(),
     heroSubtitle: z.string().optional(),
     philosophy: z.object({
@@ -113,6 +115,15 @@ const programmes = defineCollection({
       question: z.string(),
       answer: z.string(),
     })).optional(),
+    sections: z.array(z.object({
+      title: z.string(),
+      content: z.string(),
+      image: z.string().optional(),
+    })).optional(),
+    highlights: z.array(z.object({
+      title: z.string(),
+      content: z.string(),
+    })).optional(),
   }),
 });
 
@@ -124,6 +135,20 @@ const events = defineCollection({
     description: z.string(),
     location: z.string(),
     link: z.string(),
+    image: z.string().optional(),
+    images: z.array(z.string()).optional(),
+    heroSubtitle: z.string().optional(),
+    sections: z.array(z.object({
+      title: z.string(),
+      content: z.string(),
+      image: z.string().optional(),
+    })).optional(),
+    highlights: z.array(z.object({
+      title: z.string(),
+      content: z.string(),
+    })).optional(),
+    noteTitle: z.string().optional(),
+    note: z.string().optional(),
   }),
 });
 

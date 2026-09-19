@@ -2,9 +2,17 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('events', 'inspire-2026');
+if (!entry) {
+	return Astro.redirect('/404');
+}
+
+const { data } = entry;
 ---
 
-<Layout title="INSPIRE Festival 2026 | Ministry of Inspiration">
+<Layout title={`${data.title} | Ministry of Inspiration`}>
 	<Header />
 	<main>
 		<section class="event-hero">
@@ -12,42 +20,45 @@ import Footer from '../../components/Footer.astro';
 				<nav class="breadcrumb label-sm">
 					<a href="/events">Events</a> / INSPIRE Festival 2026
 				</nav>
-				<h1 class="display-lg">INSPIRE <span class="highlight">Festival</span> 2026</h1>
-				<p class="body-lg">A celebration of curiosity, creativity, and innovation in the heart of Nelson.</p>
+				<h1 class="display-lg">{data.title}</h1>
+				<p class="body-lg">{data.heroSubtitle || data.description}</p>
 			</div>
 		</section>
 
 		<section class="event-details surface-container-low">
 			<div class="container grid-2">
 				<div class="content">
-					<h2 class="display-sm">Two Days of Wonder</h2>
-					<p class="body-md">
-						INSPIRE Festival is our flagship event, bringing together hundreds of students from across the South Island for an immersive STEAMS experience.
-					</p>
-					<p class="body-md">
-						With over 50 different workshops led by industry professionals, scientists, and artists, students have the opportunity to explore everything from forensic science and aerospace engineering to digital arts and social entrepreneurship.
-					</p>
+					{data.sections?.map((section, index) => (
+						<div class="content-section">
+							<h2 class={index === 0 ? 'display-sm' : 'headline-md'}>{section.title}</h2>
+							{section.content.split('\n\n').map(paragraph => (
+								<p class="body-md" set:html={paragraph.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>').replace(' — ', ' &mdash; ')} />
+							))}
+						</div>
+					))}
 					
 					<div class="event-info-grid">
 						<div class="info-item">
 							<span class="label-md">Date</span>
-							<span class="body-md">September 4 - 5, 2026</span>
+							<span class="body-md">{data.date}</span>
 						</div>
 						<div class="info-item">
 							<span class="label-md">Location</span>
-							<span class="body-md">Nayland College, Nelson</span>
+							<span class="body-md">{data.location}</span>
 						</div>
 						<div class="info-item">
 							<span class="label-md">Tickets</span>
-							<span class="body-md">Early bird opens Oct 2025</span>
+							<span class="body-md">$60/child/day</span>
 						</div>
 					</div>
 				</div>
 				<div class="visual-card surface-container-lowest shadow-ambient">
-					<div class="image-placeholder"></div>
+					<div class="image-placeholder">
+						{data.image && <img src={data.image} alt="" />}
+					</div>
 					<div class="card-content">
-						<h3 class="headline-md">Get Notified</h3>
-						<p class="body-sm">Don't miss out on early bird tickets and workshop announcements.</p>
+						<h3 class="headline-md">Get involved</h3>
+						<p class="body-sm">Don't miss out on workshop announcements and future event updates.</p>
 						<div class="card-actions">
 							<a href="/signup" class="btn-primary">Join Mailing List</a>
 							<a href="/contact" class="btn-secondary">Volunteer for 2026</a>
@@ -57,25 +68,14 @@ import Footer from '../../components/Footer.astro';
 			</div>
 		</section>
 
+		{data.note && (
 		<section class="workshop-highlights">
 			<div class="container">
-				<h2 class="display-md">What to expect</h2>
-				<div class="highlights-grid">
-					<div class="highlight-item surface-container-lowest shadow-ambient">
-						<h3 class="headline-md">Hands-on Workshops</h3>
-						<p class="body-sm">Get messy and creative in our interactive sessions led by experts.</p>
-					</div>
-					<div class="highlight-item surface-container-lowest shadow-ambient">
-						<h3 class="headline-md">Keynote Speakers</h3>
-						<p class="body-sm">Be INSPIRED by visionary leaders from the world of STEAMS.</p>
-					</div>
-					<div class="highlight-item surface-container-lowest shadow-ambient">
-						<h3 class="headline-md">Community Expo</h3>
-						<p class="body-sm">Explore local innovations and meet the people shaping our future.</p>
-					</div>
-				</div>
+				<h2 class="display-md">{data.noteTitle}</h2>
+				<p class="body-lg supervision-note">{data.note}</p>
 			</div>
 		</section>
+		)}
 	</main>
 	<Footer />
 </Layout>
@@ -155,6 +155,12 @@ import Footer from '../../components/Footer.astro';
 		background-color: var(--surface-container-high);
 	}
 
+	.image-placeholder img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
 	.card-content {
 		padding: 2.5rem;
 	}
@@ -179,14 +185,12 @@ import Footer from '../../components/Footer.astro';
 	}
 
 	.workshop-highlights h2 {
-		text-align: center;
 		margin-bottom: 6rem;
 	}
 
-	.highlights-grid {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 2rem;
+	.supervision-note {
+		max-width: 800px;
+		color: var(--on-surface-variant);
 	}
 
 	.highlight-item {
