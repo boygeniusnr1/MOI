@@ -57,6 +57,14 @@ const about = defineCollection({
   }),
 });
 
+const policies = defineCollection({
+  loader: glob({ pattern: "policies.mdoc", base: "./src/content/pages" }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string().optional(),
+  }),
+});
+
 const programmes = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/programmes" }),
   schema: z.object({
@@ -124,6 +132,7 @@ export const collections = {
   'media': media,
   'home': home,
   'about': about,
+  'policies': policies,
   'programmes': programmes,
   'events': events,
 };

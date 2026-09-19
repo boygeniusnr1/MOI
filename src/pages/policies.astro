@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getEntry, render } from 'astro:content';
+
+const policies = await getEntry('policies', 'policies');
+const { title = 'Policies', subtitle = 'Important information' } = policies?.data || {};
+const { Content } = policies ? await render(policies) : { Content: null };
+---
+
+<Layout title={`${title} | Ministry of Inspiration`}>
+	<Header />
+	<main>
+		<section class="page-hero">
+			<div class="container">
+				<span class="label-md">{subtitle}</span>
+				<h1 class="display-lg">{title}</h1>
+			</div>
+		</section>
+
+		<section class="policies-section surface-container-low">
+			<div class="container">
+				<article class="policies-content surface-container-lowest shadow-ambient">
+					{Content ? <Content /> : <p>Policy information is currently unavailable.</p>}
+				</article>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	main {
+		padding-top: 100px;
+	}
+
+	.page-hero {
+		padding: 8rem 0 4rem;
+	}
+
+	.policies-section {
+		padding: 4rem 0 8rem;
+	}
+
+	.policies-content {
+		max-width: 860px;
+		margin: 0 auto;
+		padding: clamp(2rem, 5vw, 5rem);
+		border-radius: var(--radius-xl);
+	}
+
+	.policies-content :global(h2) {
+		margin-top: 3rem;
+		margin-bottom: 1rem;
+		color: var(--primary);
+	}
+
+	.policies-content :global(h2:first-child) {
+		margin-top: 0;
+	}
+
+	.policies-content :global(p) {
+		max-width: 72ch;
+		margin-bottom: 1.25rem;
+		color: var(--on-surface-variant);
+	}
+
+	.policies-content :global(a) {
+		color: var(--primary);
+	}
+</style>
