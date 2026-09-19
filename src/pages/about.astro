@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import { getEntry, render } from 'astro:content';
 
 const about = await getEntry('about', 'about');
-const { title, subtitle, mission } = about?.data || {
+const { title, subtitle } = about?.data || {
 	title: "Building a culture of curiosity and innovation",
 	subtitle: "Who we are"
 };
@@ -26,12 +26,6 @@ const { Content } = about ? await render(about) : { Content: null };
 		<section class="content-section">
 			<div class="container grid-2">
 				<div class="text-content">
-					{mission && (
-						<>
-							<h2 class="display-sm">{mission.title}</h2>
-							<p class="body-lg">{mission.text}</p>
-						</>
-					)}
 					<div class="story-content content body-md">
 						{Content ? <Content /> : (
 							<p>The Ministry of Inspiration is a Nelson-based charitable trust dedicated to inspiring young minds through STEAMS learning.</p>
@@ -88,6 +82,11 @@ const { Content } = about ? await render(about) : { Content: null };
 
 	.text-content p {
 		margin-bottom: 2rem;
+	}
+
+	.story-content :global(p:first-child) {
+		font-size: 1.25rem;
+		line-height: 1.6;
 		color: var(--on-surface-variant);
 	}
 
