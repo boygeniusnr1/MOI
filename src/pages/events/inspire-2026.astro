@@ -10,6 +10,17 @@ if (!entry) {
 }
 
 const { data } = entry;
+const keyInfo = data.keyInfo || {
+	where: 'Nayland College, Nelson',
+	when: '4-5th September 2026',
+	cost: '$60 per student per day',
+	bookingsLabel: 'Click here',
+	bookingsUrl: 'https://www.eventbrite.co.nz/e/inspire-festival-tickets-1981551629265?aff=oddtdtcreator',
+	scheduleLabel: 'Click here',
+	scheduleUrl: 'https://heyzine.com/flip-book/79774ff44c.html',
+	contactLabel: 'Questions',
+	contactEmail: 'amy@ministryofinspiration.org'
+};
 ---
 
 <Layout title={`${data.title} | Ministry of Inspiration`}>
@@ -22,6 +33,22 @@ const { data } = entry;
 				</nav>
 				<h1 class="display-lg">{data.title}</h1>
 				<p class="body-lg">{data.heroSubtitle || data.description}</p>
+			</div>
+		</section>
+
+		<section class="key-info">
+			<div class="container">
+				<div class="key-info-card surface-container-lowest shadow-ambient">
+					<h2 class="display-sm">Key Information 2026</h2>
+					<ul class="key-info-list">
+						{keyInfo.where && <li><strong>Where:</strong> {keyInfo.where}</li>}
+						{keyInfo.when && <li><strong>When:</strong> {keyInfo.when}</li>}
+						{keyInfo.cost && <li><strong>Cost:</strong> {keyInfo.cost}</li>}
+						{keyInfo.bookingsUrl && <li><strong>Bookings:</strong> <a href={keyInfo.bookingsUrl} target="_blank" rel="noopener noreferrer">{keyInfo.bookingsLabel || 'Click here'}</a></li>}
+						{keyInfo.scheduleUrl && <li><strong>2026 Schedule:</strong> <a href={keyInfo.scheduleUrl} target="_blank" rel="noopener noreferrer">{keyInfo.scheduleLabel || 'Click here'}</a></li>}
+						{keyInfo.contactEmail && <li><strong>{keyInfo.contactLabel || 'Questions'}:</strong> <a href={`mailto:${keyInfo.contactEmail}`}>{keyInfo.contactEmail}</a></li>}
+					</ul>
+				</div>
 			</div>
 		</section>
 
@@ -115,6 +142,32 @@ const { data } = entry;
 		grid-template-columns: 1.2fr 1fr;
 		gap: 6rem;
 		align-items: start;
+	}
+
+	.key-info {
+		padding: 0 0 4rem;
+	}
+
+	.key-info-card {
+		padding: 2rem 2.5rem;
+		border-radius: var(--radius-xl);
+	}
+
+	.key-info-card h2 {
+		margin-bottom: 1.5rem;
+	}
+
+	.key-info-list {
+		list-style: none;
+		display: grid;
+		gap: 0.75rem;
+		color: var(--on-surface-variant);
+	}
+
+	.key-info-list a {
+		color: var(--primary);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
 	.event-details {

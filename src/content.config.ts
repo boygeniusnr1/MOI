@@ -138,6 +138,17 @@ const events = defineCollection({
     image: z.string().optional(),
     images: z.array(z.string()).optional(),
     heroSubtitle: z.string().optional(),
+    keyInfo: z.object({
+      where: z.string().optional(),
+      when: z.string().optional(),
+      cost: z.string().optional(),
+      bookingsLabel: z.string().optional(),
+      bookingsUrl: z.string().optional(),
+      scheduleLabel: z.string().optional(),
+      scheduleUrl: z.string().optional(),
+      contactLabel: z.string().optional(),
+      contactEmail: z.string().optional(),
+    }).optional(),
     sections: z.array(z.object({
       title: z.string(),
       content: z.string(),

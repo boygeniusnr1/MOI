@@ -193,6 +193,17 @@ export default config({
           { label: 'Event Photos', itemLabel: props => props.value?.filename || 'Event Photo' }
         ),
         heroSubtitle: fields.text({ label: 'Hero Subtitle', multiline: true }),
+        keyInfo: fields.object({
+          where: fields.text({ label: 'Location' }),
+          when: fields.text({ label: 'When' }),
+          cost: fields.text({ label: 'Cost' }),
+          bookingsLabel: fields.text({ label: 'Bookings Label', defaultValue: 'Click here' }),
+          bookingsUrl: fields.text({ label: 'Bookings URL' }),
+          scheduleLabel: fields.text({ label: 'Schedule Label', defaultValue: 'Click here' }),
+          scheduleUrl: fields.text({ label: 'Schedule URL' }),
+          contactLabel: fields.text({ label: 'Contact Label', defaultValue: 'Questions' }),
+          contactEmail: fields.text({ label: 'Contact Email' }),
+        }, { label: 'Key Information' }),
         sections: fields.array(
           fields.object({
             title: fields.text({ label: 'Section Title' }),
