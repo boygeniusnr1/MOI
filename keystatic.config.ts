@@ -151,6 +151,7 @@ export default config({
           fields.object({
             title: fields.text({ label: 'Section Title' }),
             content: fields.text({ label: 'Section Content', multiline: true }),
+            items: fields.array(fields.text({ label: 'Item' }), { label: 'Section Items' }),
             image: fields.image({
               label: 'Section Image',
               directory: 'public/programme-images',
