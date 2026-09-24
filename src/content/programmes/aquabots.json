@@ -1,6 +1,58 @@
 {
   "title": "NZAquaBots",
-  "description": "An underwater robotics programme for students from Year 5 to 13.",
+  "description": "Aotearoa's only national underwater robotics programme for school-aged children.",
   "category": "Robotics",
-  "link": "/programmes/aquabots"
+  "link": "/programmes/aquabots",
+  "heroTitle": "NZAquaBots",
+  "heroSubtitle": "Aotearoa's only national underwater robotics programme for school-aged children.",
+  "sections": [
+    {
+      "title": "What is NZAquaBots?",
+      "content": "Teams design, build, and pilot their own underwater ROV, tackling Kiwi-themed challenges that change every year to reflect what's happening across NZ and the world.\n\nAlong the way, students dive into real engineering — problem-solving, teamwork, marine engineering, electronics, tool safety, and technical communication."
+    },
+    {
+      "title": "The competition pathway",
+      "content": "NZAquaBots is a national pathway from a first build to international opportunity.",
+      "items": [
+        "Compete regionally across Northland, Auckland, Rotorua, Whakatane, Gisborne, Masterton, Wellington, Nelson, Marlborough, and Christchurch.",
+        "The top 9 teams (3 per age group) advance to Nationals, held in late November at a rotating location.",
+        "National champions may earn a spot representing Aotearoa at Sea Perch or MATE in the USA."
+      ]
+    },
+    {
+      "title": "How do I get involved?",
+      "content": "Anyone can jump in — grab a kit and start building today!"
+    },
+    {
+      "title": "Ready to compete?",
+      "content": "Follow the pathway from your first build to the national stage.",
+      "items": [
+        "Build your AquaBot to the current year's rules (see Resources).",
+        "Compete regionally.",
+        "Place in the top 3 to advance to Nationals.",
+        "Win your Division at Nationals and you may represent NZ internationally."
+      ]
+    },
+    {
+      "title": "What do I need?",
+      "content": "Everything's in one kit, available from our shop — just add a locally-sourced battery. Parts may vary slightly by region, and the kit is reusable year after year as teams adapt their build to each new challenge."
+    },
+    {
+      "title": "What support's on offer?",
+      "content": "Free support for schools in our supported areas — mix and match what you need.",
+      "items": [
+        "Build Days — We bring the gear, your team builds a working robot, ready to test. In-person or online.",
+        "Teaching & Learning Guide — Everything you need to support your team, from activities to the science and maths behind it all.",
+        "Online Masterclasses — Free help nailing your Factsheet, Presentation, and Technical Report, with expert feedback along the way.",
+        "Pool Practice Sessions — Free sessions, thanks to our generous host schools, so every team gets pool time.",
+        "A Coordinator On Call — Stuck? We're just an email or call away."
+      ]
+    }
+  ],
+  "registrationLinks": [
+    {
+      "label": "Shop AquaBot kits",
+      "url": "/shop"
+    }
+  ]
 }
