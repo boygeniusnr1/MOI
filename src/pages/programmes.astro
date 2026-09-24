@@ -3,8 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
+import { getEntry } from 'astro:content';
 
 const programmes = await getCollection('programmes');
+const site = await getEntry('site', 'site');
+const content = site?.data.listings;
 ---
 
 <Layout title="Programmes | Ministry of Inspiration">
@@ -12,15 +15,15 @@ const programmes = await getCollection('programmes');
 	<main>
 		<section class="page-hero">
 			<div class="container">
-				<span class="label-md">Our Offerings</span>
-				<h1 class="display-lg">Empowering the next generation of <span class="highlight">innovators</span></h1>
+				<span class="label-md">{content?.programmesEyebrow || 'Our Offerings'}</span>
+				<h1 class="display-lg">{content?.programmesTitle || 'Empowering the next generation of innovators'}</h1>
 			</div>
 		</section>
 
 		<section class="programmes-list">
 			<div class="container">
 				<div class="filter-bar">
-					<span class="label-sm">Filter by Category:</span>
+					<span class="label-sm">{content?.programmesFilterLabel || 'Filter by Category:'}</span>
 					<div class="filter-chips">
 						<span class="chip active label-sm">All</span>
 						<span class="chip label-sm">Robotics</span>
@@ -36,7 +39,7 @@ const programmes = await getCollection('programmes');
 							<span class="category label-sm">{prog.data.category}</span>
 							<h2 class="display-sm">{prog.data.title || prog.id}</h2>
 							<p class="body-md">{prog.data.description}</p>
-							<a href={prog.data.link} class="btn-tertiary">Learn More</a>
+							<a href={prog.data.link} class="btn-tertiary">{content?.learnMoreLabel || 'Learn More'}</a>
 						</div>
 					))}
 				</div>

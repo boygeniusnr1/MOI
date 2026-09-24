@@ -2,6 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getEntry } from 'astro:content';
+
+const site = await getEntry('site', 'site');
+const content = site?.data.sponsors;
 ---
 
 <Layout title="Our Sponsors | Ministry of Inspiration">
@@ -9,32 +13,31 @@ import Footer from '../components/Footer.astro';
 	<main>
 		<section class="page-hero">
 			<div class="container">
-				<span class="label-md">Partners in Inspiration</span>
-				<h1 class="display-lg">Supported by <span class="highlight">Visionaries</span></h1>
-				<p class="body-lg">Our mission is made possible through the generous support of organizations that believe in the power of STEAMS education.</p>
+				<span class="label-md">{content?.eyebrow || 'Partners in Inspiration'}</span>
+				<h1 class="display-lg">{content?.title || 'Supported by Visionaries'}</h1>
+				<p class="body-lg">{content?.description || 'Our mission is made possible through the generous support of organizations that believe in the power of STEAMS education.'}</p>
 			</div>
 		</section>
 		<section class="mission-section">
 			<div class="container mission-content">
-				<h2 class="display-md">Ministry of Inspiration runs on heart, hustle, and an oily rag.</h2>
-				<p class="body-lg">We're powered by grants, donations, and student fees — every dollar working hard to keep STEAMS experiences accessible for our community's young people. There's no fat to trim here: any surplus goes straight back into materials and scholarships, so more students get the chance to discover, create, and grow.</p>
-				<p class="body-lg">If you'd like to help fuel the mission by sponsoring MOI locally, regionally, or nationally please contact <a href="mailto:amy@ministryofinspiration.org">amy@ministryofinspiration.org</a>.</p>
+				<h2 class="display-md">{content?.missionTitle || 'Ministry of Inspiration runs on heart, hustle, and an oily rag.'}</h2>
+				{(content?.missionParagraphs || []).map((paragraph) => <p class="body-lg">{paragraph}</p>)}
 			</div>
 		</section>
 		<section class="sponsors-tier surface-container-low">
 			<div class="container">
-				<h2 class="label-md tier-title">Our Sponsors</h2>
+				<h2 class="label-md tier-title">{content?.sponsorsTitle || 'Our Sponsors'}</h2>
 				<div class="sponsors-grid community">
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
+					{(content?.logos || []).map((logo) => <div class="sponsor-card surface-container-lowest shadow-ambient">
 						<img
-  							src="/sponsors/TheTrusts_Horizontal.png"
-  							alt="The Trusts"
-  							width="240"
+  							src={logo.image}
+  							alt={logo.name}
+  							width={logo.width || 240}
   							height=auto
   							loading="lazy"
   							decoding="async"
 						/>
-					</div>
+					</div>)}
 					<div class="sponsor-card surface-container-lowest shadow-ambient">
 						<img
   							src="/sponsors/Spark-Logo.svg"
