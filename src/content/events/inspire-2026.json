@@ -4,6 +4,9 @@
   "description": "Two days of hands-on workshops and mind-bending discussions across Science, Technology, Engineering, Arts, Maths, and Society (STEAMS) — for ages 8–13 (up to Year 8).",
   "location": "Nayland College, Nelson",
   "link": "/events/inspire-2026",
+  "images": [
+    "/event-images/inspire-2026/images/0.jpg"
+  ],
   "heroSubtitle": "4–5 September 2026 | Nayland College | $60/child/day",
   "keyInfo": {
     "where": "Nayland College, Nelson",
@@ -30,6 +33,7 @@
       "content": "Real challenges, real mentors, real-world impact and every year, students tell us they want *more*."
     }
   ],
+  "highlights": [],
   "noteTitle": "A note on supervision",
   "note": "MOI follows all reasonable health and safety practices, and every workshop is supervised by our team of mentored college students. Independent attendees are very welcome but attend at their own risk; ultimate responsibility for unaccompanied students rests with them and their families."
 }
