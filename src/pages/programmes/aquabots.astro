@@ -34,7 +34,22 @@ const { data } = entry;
 							<h2 class={index === 0 ? 'display-sm' : 'headline-lg'}>{section.title}</h2>
 						</div>
 						<div class="content-copy">
-							{section.content.split('\n\n').map(paragraph => <p class="body-lg">{paragraph}</p>)}
+							{section.content.split('\n\n').filter(Boolean).map(paragraph => {
+								const linkIndex = section.linkText && section.linkUrl
+									? paragraph.indexOf(section.linkText)
+									: -1;
+								return (
+									<p class="body-lg">
+										{linkIndex < 0 ? paragraph : (
+											<>
+												{paragraph.slice(0, linkIndex)}
+												<a href={section.linkUrl}>{section.linkText}</a>
+												{paragraph.slice(linkIndex + section.linkText.length)}
+											</>
+										)}
+									</p>
+								);
+							})}
 							{section.items && (
 								<ul class="pathway-list">
 									{section.items.map(item => <li class="body-md">{item}</li>)}
@@ -139,6 +154,16 @@ const { data } = entry;
 	.content-copy p {
 		margin-bottom: 1.5rem;
 		color: var(--on-surface-variant);
+	}
+
+	.content-copy a {
+		color: var(--primary);
+		font-weight: 700;
+		text-underline-offset: 0.18em;
+	}
+
+	.content-copy a:hover {
+		color: var(--on-surface);
 	}
 
 	.pathway-list {
