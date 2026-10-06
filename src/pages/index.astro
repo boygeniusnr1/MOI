@@ -6,6 +6,8 @@ import SteamsTooltip from '../components/SteamsTooltip.astro';
 import { getEntry } from 'astro:content';
 
 const home = await getEntry('home', 'home');
+const site = await getEntry('site', 'site');
+const siteContent = site?.data.home;
 const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 	heroTitle: "Inspiring young minds through STEAMS learning",
 	heroSubtitle: "The Ministry of Inspiration is a charitable trust that aims to inspire curiosity, creativity, and challenge through hands-on learning in Science, Technology, Engineering, Arts, Maths, and Society.",
@@ -42,14 +44,12 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 				<div class="blob blob-1"></div>
 				<div class="blob blob-2"></div>
 				<div class="card glass shadow-ambient">
-					<span class="label-md">This term</span>
-					<h3 class="display-sm">INSPIRE Festival 2026</h3>
+					<span class="label-md">{siteContent?.upcomingLabel || 'Upcoming Event'}</span>
+					<h3 class="display-sm">{siteContent?.upcomingTitle || 'INSPIRE Festival 2026'}</h3>
 					<ul class="event-list">
-						<li>School sessions</li>
-						<li>Creative labs</li>
-						<li>Regional showcase</li>
+						{(siteContent?.upcomingHighlights || ['School sessions', 'Creative labs', 'Regional showcase']).map(highlight => <li>{highlight}</li>)}
 					</ul>
-					<a href="/events/inspire-2026" class="btn-tertiary">Register Now</a>
+					<a href="/events/inspire-2026" class="btn-tertiary">{siteContent?.upcomingLinkLabel || 'Register Now'}</a>
 				</div>
 			</div>
 		</section>
@@ -88,17 +88,17 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 			<div class="container">
 				<div class="hubs-layout">
 					<div class="hubs-content">
-						<span class="label-md">Our Base</span>
-						<h2 class="display-md">Based in Nelson</h2>
-						<p class="body-lg">The Ministry of Inspiration is proudly based in Nelson, serving as a central catalyst for <SteamsTooltip>STEAMS</SteamsTooltip> innovation across the region and beyond.</p>
+						<span class="label-md">{siteContent?.baseLabel || 'Our Base'}</span>
+						<h2 class="display-md">{siteContent?.baseTitle || 'Based in Nelson'}</h2>
+						<p class="body-lg">{siteContent?.baseDescription || 'The Ministry of Inspiration is proudly based in Nelson, serving as a central catalyst for STEAMS innovation across the region and beyond.'}</p>
 						<div class="hub-list">
 							<div class="hub-item">
-								<h3 class="headline-md">Nelson Headquarters</h3>
-								<p class="body-sm">Our main operational base where we design and deliver our flagship programmes.</p>
+								<h3 class="headline-md">{siteContent?.headquartersTitle || 'Nelson Headquarters'}</h3>
+								<p class="body-sm">{siteContent?.headquartersDescription || 'Our main operational base where we design and deliver our flagship programmes.'}</p>
 							</div>
 							<div class="hub-item">
-								<h3 class="headline-md">National Reach</h3>
-								<p class="body-sm">While based in Nelson, our competitions and festivals attract students from all over New Zealand.</p>
+								<h3 class="headline-md">{siteContent?.reachTitle || 'National Reach'}</h3>
+								<p class="body-sm">{siteContent?.reachDescription || 'While based in Nelson, our competitions and festivals attract students from all over New Zealand.'}</p>
 							</div>
 						</div>
 					</div>
@@ -115,8 +115,8 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 		<section class="sponsors surface-container-lowest">
 			<div class="container">
 				<div class="sponsors-header">
-					<h2 class="display-sm">Supported by Visionaries</h2>
-					<p class="body-md">Our work is made possible through the generous support of our partners.</p>
+					<h2 class="display-sm">{siteContent?.sponsorsTitle || 'Supported by Visionaries'}</h2>
+					<p class="body-md">{siteContent?.sponsorsDescription || 'Our work is made possible through the generous support of our partners.'}</p>
 				</div>
 				<div class="sponsors-grid">
 					<div class="sponsor-card surface-container-lowest shadow-ambient">

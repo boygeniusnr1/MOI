@@ -2,6 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getEntry } from 'astro:content';
+
+const site = await getEntry('site', 'site');
+const content = site?.data.contact;
 ---
 
 <Layout title="Contact Us | Ministry of Inspiration">
@@ -9,9 +13,9 @@ import Footer from '../components/Footer.astro';
 	<main>
 		<section class="page-hero">
 			<div class="container">
-				<span class="label-md">Get in touch</span>
-				<h1 class="display-lg">Let's start a <span class="highlight">conversation</span></h1>
-				<p class="body-lg">Have questions about our programmes or want to get involved? We'd love to hear from you.</p>
+				<span class="label-md">{content?.eyebrow || 'Get in touch'}</span>
+				<h1 class="display-lg">{content?.title || "Let's start a conversation"}</h1>
+				<p class="body-lg">{content?.description || "Have questions about our programmes or want to get involved? We'd love to hear from you."}</p>
 			</div>
 		</section>
 
@@ -19,29 +23,26 @@ import Footer from '../components/Footer.astro';
 			<div class="container grid-2">
 				<div class="contact-info">
 					<div class="info-block">
-						<h3 class="display-sm">Headquarters</h3>
-						<p class="body-md">Nelson, New Zealand</p>
+						<h3 class="display-sm">{content?.headquartersTitle || 'Headquarters'}</h3>
+						<p class="body-md">{content?.headquarters || 'Nelson, New Zealand'}</p>
 					</div>
 					<div class="info-block">
-						<h3 class="display-sm">Email</h3>
-						<p class="body-md"><a href="mailto:info@ministryofinspiration.org" class="body-md">info@ministryofinspiration.org</a></p>
+						<h3 class="display-sm">{content?.emailTitle || 'Email'}</h3>
+						<p class="body-md"><a href={`mailto:${content?.email || 'info@ministryofinspiration.org'}`} class="body-md">{content?.email || 'info@ministryofinspiration.org'}</a></p>
 					</div>
 					<div class="info-block">
-						<h3 class="display-sm">Social</h3>
+						<h3 class="display-sm">{content?.socialTitle || 'Social'}</h3>
 						<div class="social-links">
-							<a href="https://www.facebook.com/moinelson/" class="btn-tertiary">Facebook</a>
-							<a href="https://www.instagram.com/ministryofinspirationorg/" class="btn-tertiary">Instagram</a>
-							<a href="https://x.com/INSPIREnelson/" class="btn-tertiary">X</a>
-							<a href="https://nz.linkedin.com/company/ministry-of-inspiration" class="btn-tertiary">LinkedIn</a>
+							{(content?.socials || []).map((social) => <a href={social.url} class="btn-tertiary">{social.label}</a>)}
 						</div>
 					</div>
 				</div>
 
 				<div class="contact-cta-container surface-container-lowest shadow-ambient">
-					<h3 class="display-sm">Send us an email</h3>
-					<p class="body-md">The quickest way to reach us is via email. We aim to respond to all inquiries within 24-48 hours.</p>
-					<a href="mailto:info@ministryofinspiration.org" class="btn-primary email-btn">
-						Email Us
+					<h3 class="display-sm">{content?.emailCtaTitle || 'Send us an email'}</h3>
+					<p class="body-md">{content?.emailCtaDescription || 'The quickest way to reach us is via email. We aim to respond to all inquiries within 24-48 hours.'}</p>
+					<a href={`mailto:${content?.email || 'info@ministryofinspiration.org'}`} class="btn-primary email-btn">
+						{content?.emailButton || 'Email Us'}
 					</a>
 				</div>
 			</div>
@@ -133,4 +134,3 @@ import Footer from '../components/Footer.astro';
 		}
 	}
 </style>
-

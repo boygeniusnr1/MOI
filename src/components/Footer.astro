@@ -5,6 +5,21 @@ import footerLogoMobile from '../assets/MOI-Blue.svg';
 import facebookIcon from '../../facebook.svg?url';
 import xIcon from '../../x.svg?url';
 import instagramIcon from '../../instagram.svg?url';
+import { getEntry } from 'astro:content';
+
+const site = await getEntry('site', 'site');
+const footer = site?.data.footer ?? {
+  description: 'Inspiring young minds to be curious, to grow and to be challenged through STEAMS learning. Based in Nelson, New Zealand.',
+  programmesHeading: 'Programmes',
+  organizationHeading: 'Organisation',
+  newsletterHeading: 'Stay INSPIRED',
+  newsletterDescription: 'Join our mailing list for updates on events and programmes.',
+  newsletterButton: 'Join',
+  copyright: '© 2026 Ministry of Inspiration. All rights reserved.',
+  programmeLinks: [],
+  organizationLinks: [],
+  socialLinks: [],
+};
 ---
 <footer class="footer surface-container-low">
   <div class="container">
@@ -14,50 +29,41 @@ import instagramIcon from '../../instagram.svg?url';
           <Image src={footerLogo} alt="Ministry of Inspiration Logo" class="logo-img" loading="lazy" decoding="async" width={483} height={75} />
           <Image src={footerLogoMobile} alt="Ministry of Inspiration Logo" class="logo-mobile-img" loading="lazy" decoding="async" width={475} height={227} />
         </a>
-        <p class="body-sm">Inspiring young minds to be curious, to grow and to be challenged through STEAMS learning. Based in Nelson, New Zealand.</p>
+        <p class="body-sm">{footer.description}</p>
         <div class="social-links">
-          <a href="https://www.facebook.com/moinelson/" class="social-link" aria-label="Facebook">
-            <img src={facebookIcon} alt="" width="20" height="20" />
-          </a>
-          <a href="https://x.com/INSPIREnelson/" class="social-link" aria-label="X">
-            <img src={xIcon} alt="" width="20" height="20" />
-          </a>
-          <a href="https://www.instagram.com/ministryofinspirationorg/" class="social-link" aria-label="Instagram">
-            <img src={instagramIcon} alt="" width="20" height="20" />
-          </a>
+          {footer.socialLinks.map((link) => (
+            <a href={link.url} class="social-link" aria-label={link.label}>
+              <img src={link.label === 'Facebook' ? facebookIcon : link.label === 'Instagram' ? instagramIcon : xIcon} alt="" width="20" height="20" />
+            </a>
+          ))}
         </div>
       </div>
       <div class="footer-nav">
-        <h4 class="label-md brand-accent">Programmes</h4>
+        <h4 class="label-md brand-accent">{footer.programmesHeading}</h4>
         <ul>
-          <li><a href="/programmes/aquabots" class="body-sm">NZAquaBots</a></li>
-          <li><a href="/programmes/robocup" class="body-sm">Robocup Jr</a></li>
-          <li><a href="/programmes/steams" class="body-sm">STEAMS School</a></li>
+          {footer.programmeLinks.map((link) => <li><a href={link.url} class="body-sm">{link.label}</a></li>)}
         </ul>
       </div>
       <div class="footer-nav">
-        <h4 class="label-md brand-accent">Organization</h4>
+        <h4 class="label-md brand-accent">{footer.organizationHeading}</h4>
         <ul>
-          <li><a href="/about" class="body-sm">About Us</a></li>
-          <li><a href="/sponsors" class="body-sm">Sponsors</a></li>
-          <li><a href="/contact" class="body-sm">Contact</a></li>
-          <li><a href="/policies" class="body-sm">Policies</a></li>
+          {footer.organizationLinks.map((link) => <li><a href={link.url} class="body-sm">{link.label}</a></li>)}
         </ul>
       </div>
       <div class="footer-newsletter">
-        <h4 class="label-md brand-accent">Stay INSPIRED</h4>
-        <p class="body-sm">Join our mailing list for updates on events and programmes.</p>
+        <h4 class="label-md brand-accent">{footer.newsletterHeading}</h4>
+        <p class="body-sm">{footer.newsletterDescription}</p>
         <form class="newsletter-form" data-subscribe-form>
           <label class="sr-only" for="footer-email">Email address</label>
           <input type="email" id="footer-email" name="email" placeholder="Email Address" autocomplete="email" class="body-sm" required />
           <input type="hidden" name="newsletter" value="true" />
-          <button type="submit" class="btn-primary" data-submit>Join</button>
+          <button type="submit" class="btn-primary" data-submit>{footer.newsletterButton}</button>
         </form>
         <p class="newsletter-message body-sm" data-form-message role="status" aria-live="polite"></p>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="body-sm">&copy; 2026 Ministry of Inspiration. All rights reserved.</p>
+      <p class="body-sm">{footer.copyright}</p>
     </div>
   </div>
 </footer>

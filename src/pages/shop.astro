@@ -3,8 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
+import { getEntry } from 'astro:content';
 
 const products = await getCollection('products');
+const site = await getEntry('site', 'site');
+const content = site?.data.shop;
 
 const canceled = Astro.url.searchParams.get('canceled');
 ---
@@ -19,9 +22,9 @@ const canceled = Astro.url.searchParams.get('canceled');
 						<p class="body-md"><strong>Canceled.</strong> Your payment was not processed. Please try again if you wish to complete your purchase.</p>
 					</div>
 				)}
-				<span class="label-md">Learning Resources</span>
-				<h1 class="display-lg">STEAMS <span class="highlight">Shop</span></h1>
-				<p class="body-lg">Equip your classroom or home with our curated STEAMS kits and educational resources.</p>
+				<span class="label-md">{content?.eyebrow || 'Learning Resources'}</span>
+				<h1 class="display-lg">{content?.title || 'STEAMS Shop'}</h1>
+				<p class="body-lg">{content?.description || 'Equip your classroom or home with our curated STEAMS kits and educational resources.'}</p>
 			</div>
 		</section>
 
@@ -62,16 +65,16 @@ const canceled = Astro.url.searchParams.get('canceled');
 				</div>
 
 				<aside class="cart-sidebar surface-container-lowest shadow-ambient" id="cart-sidebar">
-					<h3 class="headline-sm">Your Cart</h3>
+					<h3 class="headline-sm">{content?.cartTitle || 'Your Cart'}</h3>
 					<div id="cart-items" class="cart-items-list">
-						<p class="body-md empty-msg">Your cart is empty</p>
+						<p class="body-md empty-msg">{content?.emptyCart || 'Your cart is empty'}</p>
 					</div>
 					<div class="cart-footer">
 						<div class="cart-total">
-							<span class="label-md">Total</span>
+							<span class="label-md">{content?.totalLabel || 'Total'}</span>
 							<span class="headline-sm" id="cart-total-price">$0.00</span>
 						</div>
-						<button id="checkout-btn" class="btn-primary full-width" disabled>Checkout</button>
+						<button id="checkout-btn" class="btn-primary full-width" disabled>{content?.checkoutLabel || 'Checkout'}</button>
 					</div>
 				</aside>
 			</div>
@@ -81,16 +84,16 @@ const canceled = Astro.url.searchParams.get('canceled');
 			<div class="container">
 				<div class="features-grid">
 					<div class="feature-item">
-						<h4 class="label-md">Educational Discounts</h4>
-						<p class="body-sm">We offer bulk pricing for schools and community groups. Contact us for a quote.</p>
+						<h4 class="label-md">{content?.educationalDiscountsTitle || 'Educational Discounts'}</h4>
+						<p class="body-sm">{content?.educationalDiscountsText || 'We offer bulk pricing for schools and community groups. Contact us for a quote.'}</p>
 					</div>
 					<div class="feature-item">
-						<h4 class="label-md">NZ Wide Shipping</h4>
-						<p class="body-sm">Fast and reliable shipping to all corners of Aotearoa.</p>
+						<h4 class="label-md">{content?.shippingTitle || 'NZ Wide Shipping'}</h4>
+						<p class="body-sm">{content?.shippingText || 'Fast and reliable shipping to all corners of Aotearoa.'}</p>
 					</div>
 					<div class="feature-item">
-						<h4 class="label-md">Support Our Mission</h4>
-						<p class="body-sm">100% of proceeds go back into funding our educational programmes.</p>
+						<h4 class="label-md">{content?.missionTitle || 'Support Our Mission'}</h4>
+						<p class="body-sm">{content?.missionText || '100% of proceeds go back into funding our educational programmes.'}</p>
 					</div>
 				</div>
 			</div>

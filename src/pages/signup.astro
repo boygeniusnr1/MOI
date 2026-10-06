@@ -2,6 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getEntry } from 'astro:content';
+
+const site = await getEntry('site', 'site');
+const content = site?.data.signup;
 ---
 
 <Layout title="Sign Up | Ministry of Inspiration">
@@ -10,35 +14,33 @@ import Footer from '../components/Footer.astro';
 		<section class="signup-container">
 			<div class="signup-card surface-container-lowest shadow-ambient">
 				<div class="signup-header">
-					<span class="label-md">Join the Movement</span>
-					<h1 class="display-md">Stay <span class="highlight">INSPIRED</span></h1>
-					<p class="body-md">Get the latest news on workshops, competitions, and educational resources delivered to your inbox.</p>
+					<span class="label-md">{content?.eyebrow || 'Join the Movement'}</span>
+					<h1 class="display-md">{content?.title || 'Stay INSPIRED'}</h1>
+					<p class="body-md">{content?.description || 'Get the latest news on workshops, competitions, and educational resources delivered to your inbox.'}</p>
 				</div>
 				
 				<form class="signup-form" data-subscribe-form>
 					<div class="form-group">
-						<label for="name" class="label-sm">Name</label>
-						<input type="text" id="name" name="name" placeholder="Your Name" autocomplete="name" required />
+						<label for="name" class="label-sm">{content?.nameLabel || 'Name'}</label>
+						<input type="text" id="name" name="name" placeholder={content?.namePlaceholder || 'Your Name'} autocomplete="name" required />
 					</div>
 					<div class="form-group">
-						<label for="email" class="label-sm">Email</label>
-						<input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required />
+						<label for="email" class="label-sm">{content?.emailLabel || 'Email'}</label>
+						<input type="email" id="email" name="email" placeholder={content?.emailPlaceholder || 'your@email.com'} autocomplete="email" required />
 					</div>
 					<div class="form-group checkbox-group">
 						<input type="checkbox" id="newsletter" name="newsletter" value="true" checked required />
-						<label for="newsletter" class="body-sm">I want to receive the monthly newsletter</label>
+						<label for="newsletter" class="body-sm">{content?.newsletterLabel || 'I want to receive the monthly newsletter'}</label>
 					</div>
 					<div class="form-group checkbox-group">
 						<input type="checkbox" id="events" name="events" value="true" />
-						<label for="events" class="body-sm">Notify me about upcoming events in my region</label>
+						<label for="events" class="body-sm">{content?.eventsLabel || 'Notify me about upcoming events in my region'}</label>
 					</div>
-					<button type="submit" class="btn-primary" data-submit>Subscribe Now</button>
+					<button type="submit" class="btn-primary" data-submit>{content?.submitLabel || 'Subscribe Now'}</button>
 					<p class="form-message body-sm" data-form-message role="status" aria-live="polite"></p>
 				</form>
 				
-				<p class="footer-text body-sm">
-					We respect your privacy. Unsubscribe at any time.
-				</p>
+				<p class="footer-text body-sm">{content?.privacyNote || 'We respect your privacy. Unsubscribe at any time.'}</p>
 			</div>
 		</section>
 	</main>
