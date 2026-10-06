@@ -234,6 +234,8 @@ const programmes = defineCollection({
       content: z.string(),
       image: z.string().optional(),
       items: z.array(z.string()).optional(),
+      linkText: z.string().optional(),
+      linkUrl: z.string().optional(),
     })).optional(),
     highlights: z.array(z.object({
       title: z.string(),
