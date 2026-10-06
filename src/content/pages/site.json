@@ -1,0 +1,148 @@
+{
+  "navigation": {
+    "programmes": "Programmes",
+    "events": "Events",
+    "media": "Media",
+    "shop": "Shop",
+    "about": "About",
+    "signUp": "Sign Up"
+  },
+  "footer": {
+    "description": "Inspiring young minds to be curious, to grow and to be challenged through STEAMS learning. Based in Nelson, New Zealand.",
+    "programmesHeading": "Programmes",
+    "organizationHeading": "Organisation",
+    "newsletterHeading": "Stay INSPIRED",
+    "newsletterDescription": "Join our mailing list for updates on events and programmes.",
+    "newsletterButton": "Join",
+    "copyright": "© 2026 Ministry of Inspiration. All rights reserved.",
+    "programmeLinks": [
+      { "label": "NZAquaBots", "url": "/programmes/aquabots" },
+      { "label": "Robocup Jr", "url": "/programmes/robocup" },
+      { "label": "STEAMS School", "url": "/programmes/steams" }
+    ],
+    "organizationLinks": [
+      { "label": "About Us", "url": "/about" },
+      { "label": "Sponsors", "url": "/sponsors" },
+      { "label": "Contact", "url": "/contact" },
+      { "label": "Policies", "url": "/policies" }
+    ],
+    "socialLinks": [
+      { "label": "Facebook", "url": "https://www.facebook.com/moinelson/" },
+      { "label": "X", "url": "https://x.com/INSPIREnelson/" },
+      { "label": "Instagram", "url": "https://www.instagram.com/ministryofinspirationorg/" }
+    ]
+  },
+  "home": {
+    "upcomingLabel": "Upcoming Event",
+    "upcomingTitle": "INSPIRE Festival 2026",
+    "upcomingHighlights": [
+      "School sessions",
+      "Creative labs",
+      "Regional showcase"
+    ],
+    "upcomingLinkLabel": "Register Now",
+    "baseLabel": "Our Base",
+    "baseTitle": "Based in Nelson",
+    "baseDescription": "The Ministry of Inspiration is proudly based in Nelson, serving as a central catalyst for STEAMS innovation across the region and beyond.",
+    "headquartersTitle": "Nelson Headquarters",
+    "headquartersDescription": "Our main operational base where we design and deliver our flagship programmes.",
+    "reachTitle": "National Reach",
+    "reachDescription": "While based in Nelson, our competitions and festivals attract students from all over New Zealand.",
+    "sponsorsTitle": "Supported by Visionaries",
+    "sponsorsDescription": "Our work is made possible through the generous support of our partners."
+  },
+  "contact": {
+    "eyebrow": "Get in touch",
+    "title": "Let's start a conversation",
+    "description": "Have questions about our programmes or want to get involved? We'd love to hear from you.",
+    "headquartersTitle": "Headquarters",
+    "headquarters": "Nelson, New Zealand",
+    "emailTitle": "Email",
+    "socialTitle": "Social",
+    "emailCtaTitle": "Send us an email",
+    "emailCtaDescription": "The quickest way to reach us is via email. We aim to respond to all inquiries within 24-48 hours.",
+    "emailButton": "Email Us",
+    "email": "info@ministryofinspiration.org",
+    "socials": [
+      { "label": "Facebook", "url": "https://www.facebook.com/moinelson/" },
+      { "label": "Instagram", "url": "https://www.instagram.com/ministryofinspirationorg/" },
+      { "label": "X", "url": "https://x.com/INSPIREnelson/" },
+      { "label": "LinkedIn", "url": "https://nz.linkedin.com/company/ministry-of-inspiration" }
+    ]
+  },
+  "sponsors": {
+    "eyebrow": "Partners in Inspiration",
+    "title": "Supported by Visionaries",
+    "description": "Our mission is made possible through the generous support of organizations that believe in the power of STEAMS education.",
+    "missionTitle": "Ministry of Inspiration runs on heart, hustle, and an oily rag.",
+    "missionParagraphs": [
+      "We're powered by grants, donations, and student fees — every dollar working hard to keep STEAMS experiences accessible for our community's young people. There's no fat to trim here: any surplus goes straight back into materials and scholarships, so more students get the chance to discover, create, and grow.",
+      "If you'd like to help fuel the mission by sponsoring MOI locally, regionally, or nationally please contact amy@ministryofinspiration.org."
+    ],
+    "sponsorsTitle": "Our Sponsors",
+    "ctaTitle": "Become a Sponsor",
+    "ctaDescription": "Join us in shaping the future of New Zealand's young innovators.",
+    "ctaButton": "Get in touch",
+    "logos": [
+      { "name": "The Trusts", "image": "/sponsors/TheTrusts_Horizontal.png", "width": 240 },
+      { "name": "Spark", "image": "/sponsors/Spark-Logo.svg", "width": 240 },
+      { "name": "Scott", "image": "/sponsors/Scott-Logo.svg", "width": 240 },
+      { "name": "Bay Trust", "image": "/sponsors/Bay-Trust-Logo.png", "width": 240 },
+      { "name": "Tapuae Roa", "image": "/sponsors/Tapuae-Roa-Logo.png", "width": 240 },
+      { "name": "Lion Foundation", "image": "/sponsors/Lion-Foundation-Logo.png", "width": 240 },
+      { "name": "Lotto NZ", "image": "/sponsors/Lotto-NZ-Logo.png", "width": 240 },
+      { "name": "Rotorua Trust", "image": "/sponsors/Rotorua-Trust-Logo.png", "width": 240 },
+      { "name": "Trust Horizon", "image": "/sponsors/Trust-Horizon-Logo.png", "width": 240 },
+      { "name": "Pub Charity", "image": "/sponsors/Pub-Charity-Logo.jpg", "width": 240 },
+      { "name": "Garin College", "image": "/sponsors/Garin-College-Logo.png", "width": 140 },
+      { "name": "Blue Sky Community Trust", "image": "/sponsors/Blue-Sky-Community-Trust.png", "width": 240 },
+      { "name": "NBS", "image": "/sponsors/NBS-Logo.png", "width": 240 },
+      { "name": "Resene", "image": "/sponsors/Resene-Logo.png", "width": 240 },
+      { "name": "Jaycar", "image": "/sponsors/Jaycar-Logo.png", "width": 240 },
+      { "name": "June Gray Charitable Trust", "image": "/sponsors/June-Gray-Logo.png", "width": 240 },
+      { "name": "Tasman District Council", "image": "/sponsors/TDC-Logo.png", "width": 240 },
+      { "name": "Modern Teaching Aids", "image": "/sponsors/MTA-Logo.svg", "width": 240 }
+    ]
+  },
+  "signup": {
+    "eyebrow": "Join the Movement",
+    "title": "Stay INSPIRED",
+    "description": "Get the latest news on workshops, competitions, and educational resources delivered to your inbox.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your Name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "your@email.com",
+    "newsletterLabel": "I want to receive the monthly newsletter",
+    "eventsLabel": "Notify me about upcoming events in my region",
+    "submitLabel": "Subscribe Now",
+    "privacyNote": "We respect your privacy. Unsubscribe at any time."
+  },
+  "shop": {
+    "eyebrow": "Learning Resources",
+    "title": "STEAMS Shop",
+    "description": "Equip your classroom or home with our curated STEAMS kits and educational resources.",
+    "educationalDiscountsTitle": "Educational Discounts",
+    "educationalDiscountsText": "We offer bulk pricing for schools and community groups. Contact us for a quote.",
+    "shippingTitle": "NZ Wide Shipping",
+    "shippingText": "Fast and reliable shipping to all corners of Aotearoa.",
+    "missionTitle": "Support Our Mission",
+    "missionText": "100% of proceeds go back into funding our educational programmes.",
+    "cartTitle": "Your Cart",
+    "emptyCart": "Your cart is empty",
+    "totalLabel": "Total",
+    "checkoutLabel": "Checkout"
+  },
+  "listings": {
+    "programmesEyebrow": "Our Offerings",
+    "programmesTitle": "Empowering the next generation of innovators",
+    "programmesFilterLabel": "Filter by Category:",
+    "eventsEyebrow": "What's On",
+    "eventsTitle": "Upcoming Events & Festivals",
+    "eventsDescription": "Join us for hands-on workshops, competitive challenges, and community festivals in Nelson and across New Zealand.",
+    "mediaEyebrow": "News & Stories",
+    "mediaTitle": "MOI Media",
+    "mediaDescription": "Latest updates, festival highlights, and educational insights from the Ministry of Inspiration.",
+    "learnMoreLabel": "Learn More",
+    "readMoreLabel": "Read More"
+  }
+}

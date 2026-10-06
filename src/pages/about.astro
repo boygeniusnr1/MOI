@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import { getEntry, render } from 'astro:content';
 
 const about = await getEntry('about', 'about');
-const { title, subtitle } = about?.data || {
+const { title, subtitle, teamTitle, teamHeading, teamDescription, visualKicker, visualWord, visualFooter } = about?.data || {
 	title: "Building a culture of curiosity and innovation",
 	subtitle: "Who we are"
 };
@@ -33,21 +33,21 @@ const { Content } = about ? await render(about) : { Content: null };
 					</div>
 				</div>
 				<div class="visual-content surface-container-low shadow-ambient" aria-label="STEAMS learning at MOI">
-					<span class="visual-kicker label-sm">The MOI approach</span>
-					<div class="visual-word">MAKE<br />IT<br /><em>MATTER.</em></div>
-					<span class="visual-footer label-sm">Science · Technology · Engineering · Arts · Maths · Society</span>
+					<span class="visual-kicker label-sm">{visualKicker || 'The MOI approach'}</span>
+					<div class="visual-word">{(visualWord || 'MAKE IT MATTER.').split(' ').map((word, index) => <span class:list={{ 'accent-word': index === 2 }}>{word}<br /></span>)}</div>
+					<span class="visual-footer label-sm">{visualFooter || 'Science · Technology · Engineering · Arts · Maths · Society'}</span>
 				</div>
 			</div>
 		</section>
 
 		<section class="team surface-container-low">
 			<div class="container">
-				<h2 class="display-md">The Visionaries</h2>
+				<h2 class="display-md">{teamTitle || 'The Visionaries'}</h2>
 				<div class="team-grid">
 					<div class="team-card surface-container-lowest shadow-ambient">
 						<div class="avatar-placeholder"></div>
-						<h3 class="headline-md">The Team</h3>
-						<p class="body-sm">Dedicated educators, engineers, and artists working together to INSPIRE the next generation in Nelson.</p>
+						<h3 class="headline-md">{teamHeading || 'The Team'}</h3>
+						<p class="body-sm">{teamDescription || 'Dedicated educators, engineers, and artists working together to INSPIRE the next generation in Nelson.'}</p>
 					</div>
 				</div>
 			</div>
@@ -162,9 +162,8 @@ const { Content } = about ? await render(about) : { Content: null };
 		color: var(--on-surface);
 	}
 
-	.visual-word em {
+	.visual-word .accent-word {
 		color: var(--primary);
-		font-style: normal;
 	}
 
 	.team {

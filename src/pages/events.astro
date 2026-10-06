@@ -3,8 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
+import { getEntry } from 'astro:content';
 
 const events = await getCollection('events');
+const site = await getEntry('site', 'site');
+const content = site?.data.listings;
 ---
 
 <Layout title="Events | Ministry of Inspiration">
@@ -12,9 +15,9 @@ const events = await getCollection('events');
 	<main>
 		<section class="page-hero">
 			<div class="container">
-				<span class="label-md">What's On</span>
-				<h1 class="display-lg">Upcoming <span class="highlight">Events</span> & Festivals</h1>
-				<p class="body-lg">Join us for hands-on workshops, competitive challenges, and community festivals in Nelson and across New Zealand.</p>
+				<span class="label-md">{content?.eventsEyebrow || "What's On"}</span>
+				<h1 class="display-lg">{content?.eventsTitle || 'Upcoming Events & Festivals'}</h1>
+				<p class="body-lg">{content?.eventsDescription || 'Join us for hands-on workshops, competitive challenges, and community festivals in Nelson and across New Zealand.'}</p>
 			</div>
 		</section>
 
@@ -32,7 +35,7 @@ const events = await getCollection('events');
 								<p class="body-md">{event.data.description}</p>
 								<div class="event-footer">
 									<span class="event-location label-sm">{event.data.location}</span>
-									<a href={event.data.link} class="btn-tertiary">Learn More</a>
+									<a href={event.data.link} class="btn-tertiary">{content?.learnMoreLabel || 'Learn More'}</a>
 								</div>
 							</div>
 						</div>
