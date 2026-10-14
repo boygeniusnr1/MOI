@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import ThemeToggle from './ThemeToggle.astro';
 import headerLogo from '../assets/MOI-Logo-Blue.svg';
 import headerLogoMobile from '../assets/MOI-Blue.svg';
@@ -18,8 +17,8 @@ const navigation = site?.data.navigation ?? {
 <header class="header glass shadow-ambient">
   <div class="container">
     <a href="/" class="logo-link">
-      <Image
-        src={headerLogo}
+      <img
+        src={headerLogo.src}
         alt="Ministry of Inspiration Logo"
         class="logo-img"
         loading="eager"
@@ -27,14 +26,14 @@ const navigation = site?.data.navigation ?? {
         width={483}
         height={75}
       />
-      <Image
-        src={headerLogoMobile}
+      <img
+        src={headerLogoMobile.src}
         alt="Ministry of Inspiration Logo"
         class="logo-mobile-img"
         loading="eager"
         decoding="async"
         width={475}
-        height={227}
+        height={185}
       />
     </a>
     <nav class="primary-nav" aria-label="Primary navigation">
@@ -530,13 +529,15 @@ const navigation = site?.data.navigation ?? {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 0;
+    width: 100%;
     height: 2px;
     background-color: var(--primary-container);
-    transition: width 0.3s ease;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
   }
 
   nav a:hover::after {
-    width: 100%;
+    transform: scaleX(1);
   }
 </style>
