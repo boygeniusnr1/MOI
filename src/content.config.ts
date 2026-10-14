@@ -72,6 +72,7 @@ const site = defineCollection({
       upcomingLabel: z.string(),
       upcomingTitle: z.string(),
       upcomingDescription: z.string(),
+      upcomingHighlights: z.array(z.string()),
       upcomingLinkLabel: z.string(),
       baseLabel: z.string(),
       baseTitle: z.string(),

@@ -296,6 +296,7 @@ export default config({
           upcomingLabel: fields.text({ label: 'Upcoming Label' }),
           upcomingTitle: fields.text({ label: 'Upcoming Title' }),
           upcomingDescription: fields.text({ label: 'Upcoming Description', multiline: true }),
+          upcomingHighlights: fields.array(fields.text({ label: 'Highlight' }), { label: 'Upcoming Highlights' }),
           upcomingLinkLabel: fields.text({ label: 'Upcoming Link Label' }),
           baseLabel: fields.text({ label: 'Base Label' }),
           baseTitle: fields.text({ label: 'Base Title' }),

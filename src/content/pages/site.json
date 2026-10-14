@@ -36,6 +36,11 @@
     "upcomingLabel": "Upcoming Event",
     "upcomingTitle": "INSPIRE Festival 2026",
     "upcomingDescription": "Join us for a celebration of curiosity and innovation.",
+    "upcomingHighlights": [
+      "School sessions",
+      "Creative labs",
+      "Regional showcase"
+    ],
     "upcomingLinkLabel": "Register Now",
     "baseLabel": "Our Base",
     "baseTitle": "Based in Nelson",
@@ -92,12 +97,8 @@
       { "name": "Pub Charity", "image": "/sponsors/Pub-Charity-Logo.jpg", "width": 240 },
       { "name": "Garin College", "image": "/sponsors/Garin-College-Logo.png", "width": 140 },
       { "name": "Blue Sky Community Trust", "image": "/sponsors/Blue-Sky-Community-Trust.png", "width": 240 },
-      { "name": "NBS", "image": "/sponsors/NBS-Logo.png", "width": 240 },
-      { "name": "Resene", "image": "/sponsors/Resene-Logo.png", "width": 240 },
-      { "name": "Jaycar", "image": "/sponsors/Jaycar-Logo.png", "width": 240 },
       { "name": "June Gray Charitable Trust", "image": "/sponsors/June-Gray-Logo.png", "width": 240 },
-      { "name": "Tasman District Council", "image": "/sponsors/TDC-Logo.png", "width": 240 },
-      { "name": "Modern Teaching Aids", "image": "/sponsors/MTA-Logo.svg", "width": 240 }
+      { "name": "Tasman District Council", "image": "/sponsors/TDC-Logo.png", "width": 240 }
     ]
   },
   "signup": {
