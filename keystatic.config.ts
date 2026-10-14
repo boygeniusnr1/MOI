@@ -338,7 +338,15 @@ export default config({
           logos: fields.array(fields.object({
             name: fields.text({ label: 'Name' }),
             image: fields.image({ label: 'Logo', directory: 'public/sponsors', publicPath: '/sponsors/' }),
-            width: fields.number({ label: 'Width', validation: { min: 80, max: 400 } }),
+            widthMode: fields.select({
+              label: 'Width Behavior',
+              options: [
+                { label: 'Custom width', value: 'custom' },
+                { label: 'Auto (use image size)', value: 'auto' },
+              ],
+              defaultValue: 'custom',
+            }),
+            width: fields.number({ label: 'Custom Width (px)', validation: { min: 80, max: 400 } }),
           }), { label: 'Sponsor Logos', itemLabel: props => props.fields.name.value }),
         }, { label: 'Sponsors Page' }),
         signup: fields.object({
