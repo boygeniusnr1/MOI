@@ -25,9 +25,11 @@
     },
     {
       "title": "Ready to compete?",
-      "content": "",
+      "content": "See Resources for this year's rules and build guides.",
+      "linkText": "Resources",
+      "linkUrl": "/programmes/aquabots/resources",
       "items": [
-        "Build your AquaBot to the current year's rules (see Resources)",
+        "Build your AquaBot to the current year's rules",
         "Compete regionally",
         "Place top 3 → advance to Nationals",
         "Win your Division at Nationals and you may represent NZ internationally."
@@ -55,6 +57,14 @@
     {
       "label": "Shop AquaBot kits",
       "url": "/shop"
+    },
+    {
+      "label": "AquaBots Resources",
+      "url": "/programmes/aquabots/resources"
+    },
+    {
+      "label": "AquaBots Resources",
+      "url": "/programmes/aquabots/resources"
     }
   ]
 }

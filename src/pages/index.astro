@@ -8,6 +8,7 @@ import { getEntry } from 'astro:content';
 const home = await getEntry('home', 'home');
 const site = await getEntry('site', 'site');
 const siteContent = site?.data.home;
+const sponsorLogos = site?.data.sponsors.logos || [];
 const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 	heroTitle: "Inspiring young minds through STEAMS learning",
 	heroSubtitle: "The Ministry of Inspiration is a charitable trust that aims to inspire curiosity, creativity, and challenge through hands-on learning in Science, Technology, Engineering, Arts, Maths, and Society.",
@@ -46,6 +47,7 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 				<div class="card glass shadow-ambient">
 					<span class="label-md">{siteContent?.upcomingLabel || 'Upcoming Event'}</span>
 					<h3 class="display-sm">{siteContent?.upcomingTitle || 'INSPIRE Festival 2026'}</h3>
+					<p class="body-sm">{siteContent?.upcomingDescription || 'Join us for a celebration of curiosity and innovation.'}</p>
 					<ul class="event-list">
 						{(siteContent?.upcomingHighlights || ['School sessions', 'Creative labs', 'Regional showcase']).map(highlight => <li>{highlight}</li>)}
 					</ul>
@@ -112,70 +114,21 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 			</div>
 		</section>
 
-		<section class="sponsors surface-container-lowest">
+		{ sponsorLogos.length > 0 && <section class="sponsors surface-container-lowest">
 			<div class="container">
 				<div class="sponsors-header">
 					<h2 class="display-sm">{siteContent?.sponsorsTitle || 'Supported by Visionaries'}</h2>
 					<p class="body-md">{siteContent?.sponsorsDescription || 'Our work is made possible through the generous support of our partners.'}</p>
 				</div>
 				<div class="sponsors-grid">
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/TheTrusts_Horizontal.png" alt="The Trusts" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/Spark-Logo.svg" alt="Spark" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/Scott-Logo.svg" alt="Scott" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/Bay-Trust-Logo.png" alt="Bay Trust" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/Tapuae-Roa-Logo.png" alt="Tapuae Roa" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/Lion-Foundation-Logo.png" alt="Lion Foundation" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/Lotto-NZ-Logo.png" alt="Lotto NZ" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/Rotorua-Trust-Logo.png" alt="Rotorua Trust" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/Trust-Horizon-Logo.png" alt="Trust Horizon" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/Pub-Charity-Logo.jpg" alt="Pub Charity" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/Garin-College-Logo.png" alt="Garin College" width="140" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/Blue-Sky-Community-Trust.png" alt="Blue Sky Community Trust" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/NBS-Logo.png" alt="NBS" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/Resene-Logo.png" alt="Resene" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/Jaycar-Logo.png" alt="Jaycar" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/June-Gray-Logo.png" alt="June Gray Charitable Trust" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/TDC-Logo.png" alt="Tasman District Council" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
-					<div class="sponsor-card surface-container-lowest shadow-ambient">
-						<img src="/sponsors/MTA-Logo.svg" alt="Modern Teaching Aids" width="240" height="auto" loading="lazy" decoding="async" />
-					</div>
+					{sponsorLogos.map((logo) => (
+						<div class="sponsor-card surface-container-lowest shadow-ambient">
+							<img src={logo.image} alt={logo.name} width={logo.width || 240} height="auto" loading="lazy" decoding="async" />
+						</div>
+					))}
 				</div>
 			</div>
-		</section>
+		</section> }
 	</main>
 	<Footer />
 </Layout>
