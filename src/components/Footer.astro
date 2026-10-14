@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import footerLogo from '../assets/MOI-Logo-Blue.svg';
 import footerLogoMobile from '../assets/MOI-Blue.svg';
 import facebookIcon from '../../facebook.svg?url';
@@ -26,8 +25,8 @@ const footer = site?.data.footer ?? {
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="/" class="logo-link">
-          <Image src={footerLogo} alt="Ministry of Inspiration Logo" class="logo-img" loading="lazy" decoding="async" width={483} height={75} />
-          <Image src={footerLogoMobile} alt="Ministry of Inspiration Logo" class="logo-mobile-img" loading="lazy" decoding="async" width={475} height={227} />
+          <img src={footerLogo.src} alt="Ministry of Inspiration Logo" class="logo-img" loading="lazy" decoding="async" width={483} height={75} />
+          <img src={footerLogoMobile.src} alt="Ministry of Inspiration Logo" class="logo-mobile-img" loading="lazy" decoding="async" width={475} height={185} />
         </a>
         <p class="body-sm">{footer.description}</p>
         <div class="social-links">
