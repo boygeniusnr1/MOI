@@ -78,6 +78,7 @@ export default config({
           defaultValue: 'Education',
         }),
         link: fields.text({ label: 'Link (e.g. /programmes/aquabots)' }),
+        linkLabel: fields.text({ label: 'Link Button Label (optional)' }),
         image: fields.image({
           label: 'Feature Image',
           directory: 'public/programme-images',
@@ -152,6 +153,8 @@ export default config({
             title: fields.text({ label: 'Section Title' }),
             content: fields.text({ label: 'Section Content', multiline: true }),
             items: fields.array(fields.text({ label: 'Item' }), { label: 'Section Items' }),
+            linkText: fields.text({ label: 'Inline Link Text' }),
+            linkUrl: fields.text({ label: 'Inline Link URL' }),
             image: fields.image({
               label: 'Section Image',
               directory: 'public/programme-images',
@@ -378,6 +381,75 @@ export default config({
           learnMoreLabel: fields.text({ label: 'Learn More Label' }),
           readMoreLabel: fields.text({ label: 'Read More Label' }),
         }, { label: 'Listing Pages' }),
+      },
+    }),
+    aquabotsResources: singleton({
+      label: 'AquaBots Resources Page',
+      path: 'src/content/pages/aquabots-resources',
+      format: { data: 'json' },
+      schema: {
+        title: fields.text({ label: 'Page Title' }),
+        description: fields.text({ label: 'Page Description', multiline: true }),
+        programmeLinkLabel: fields.text({ label: 'AquaBots Breadcrumb Label' }),
+        indexTitle: fields.text({ label: 'Section Index Title' }),
+        eventSection: fields.object({
+          title: fields.text({ label: 'Events Section Title' }),
+          description: fields.text({ label: 'Events Section Description', multiline: true }),
+          eventLabel: fields.text({ label: 'Event Column Label' }),
+          dateLabel: fields.text({ label: 'Date Column Label' }),
+          locationLabel: fields.text({ label: 'Location Column Label' }),
+          linkLabel: fields.text({ label: 'Registration Link Label' }),
+          events: fields.array(
+            fields.object({
+              title: fields.text({ label: 'Event Name' }),
+              date: fields.text({ label: 'Date' }),
+              location: fields.text({ label: 'Location / Venue' }),
+              linkLabel: fields.text({ label: 'Optional Link Label' }),
+              url: fields.text({ label: 'Optional Link URL' }),
+            }),
+            { label: 'Event Dates and Locations', itemLabel: props => props.fields.title.value }
+          ),
+        }, { label: 'Event Dates and Locations' }),
+        groups: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Group Title' }),
+            description: fields.text({ label: 'Group Description', multiline: true }),
+            resources: fields.array(
+              fields.object({
+                title: fields.text({ label: 'Resource Title' }),
+                description: fields.text({ label: 'Resource Description', multiline: true }),
+                linkLabel: fields.text({ label: 'Link Label' }),
+                file: fields.file({
+                  label: 'Uploaded File',
+                  directory: 'public/resources/aquabots',
+                  publicPath: '/resources/aquabots/',
+                }),
+                url: fields.text({ label: 'External URL' }),
+              }),
+              { label: 'Resources', itemLabel: props => props.fields.title.value }
+            ),
+          }),
+          { label: 'Resource Groups', itemLabel: props => props.fields.title.value }
+        ),
+        masterclasses: fields.object({
+          title: fields.text({ label: 'Masterclasses Section Title' }),
+          description: fields.text({ label: 'Description', multiline: true }),
+          schedule: fields.text({ label: 'Schedule / Timing' }),
+          topics: fields.array(
+            fields.object({
+              title: fields.text({ label: 'Topic Title' }),
+              description: fields.text({ label: 'Topic Description', multiline: true }),
+            }),
+            { label: 'Masterclass Topics', itemLabel: props => props.fields.title.value }
+          ),
+        }, { label: 'Online Masterclasses' }),
+        contact: fields.object({
+          title: fields.text({ label: 'Contact Section Title' }),
+          description: fields.text({ label: 'Contact Description', multiline: true }),
+          name: fields.text({ label: 'Contact Name' }),
+          email: fields.text({ label: 'Contact Email' }),
+          linkLabel: fields.text({ label: 'Contact Link Label' }),
+        }, { label: 'Contact Details' }),
       },
     }),
     about: singleton({

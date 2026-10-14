@@ -153,6 +153,58 @@ const site = defineCollection({
   }),
 });
 
+const aquabotsResources = defineCollection({
+  loader: glob({ pattern: "aquabots-resources.json", base: "./src/content/pages" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    programmeLinkLabel: z.string(),
+    indexTitle: z.string(),
+    eventSection: z.object({
+      title: z.string(),
+      description: z.string(),
+      eventLabel: z.string(),
+      dateLabel: z.string(),
+      locationLabel: z.string(),
+      linkLabel: z.string(),
+      events: z.array(z.object({
+        title: z.string(),
+        date: z.string(),
+        location: z.string(),
+        linkLabel: z.string().optional(),
+        url: z.string().optional(),
+      })),
+    }),
+    groups: z.array(z.object({
+      title: z.string(),
+      description: z.string(),
+      resources: z.array(z.object({
+        title: z.string(),
+        description: z.string(),
+        linkLabel: z.string(),
+        file: z.string().nullable().optional(),
+        url: z.string().optional(),
+      })),
+    })),
+    masterclasses: z.object({
+      title: z.string(),
+      description: z.string(),
+      schedule: z.string(),
+      topics: z.array(z.object({
+        title: z.string(),
+        description: z.string(),
+      })),
+    }),
+    contact: z.object({
+      title: z.string(),
+      description: z.string(),
+      name: z.string(),
+      email: z.string(),
+      linkLabel: z.string(),
+    }),
+  }),
+});
+
 const about = defineCollection({
   loader: glob({ pattern: "about.mdoc", base: "./src/content/pages" }),
   schema: z.object({
@@ -186,6 +238,7 @@ const programmes = defineCollection({
     description: z.string(),
     category: z.enum(['Robotics', 'Education', 'Workshop']),
     link: z.string(),
+    linkLabel: z.string().optional(),
     image: z.string().optional(),
     images: z.array(z.string()).optional(),
     heroTitle: z.string().optional(),
@@ -234,6 +287,8 @@ const programmes = defineCollection({
       content: z.string(),
       image: z.string().optional(),
       items: z.array(z.string()).optional(),
+      linkText: z.string().optional(),
+      linkUrl: z.string().optional(),
     })).optional(),
     highlights: z.array(z.object({
       title: z.string(),
@@ -283,6 +338,7 @@ export const collections = {
   'media': media,
   'home': home,
   'site': site,
+  'aquabotsResources': aquabotsResources,
   'about': about,
   'policies': policies,
   'programmes': programmes,

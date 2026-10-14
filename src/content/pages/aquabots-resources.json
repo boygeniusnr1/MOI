@@ -1,0 +1,221 @@
+{
+  "title": "AquaBots Resources",
+  "description": "Build your AquaBot, prepare for competition, and learn from teams who have taken part. Find build guides, competition information, teaching materials, and example submissions.",
+  "programmeLinkLabel": "NZAquaBots",
+  "indexTitle": "In this guide",
+  "eventSection": {
+    "title": "Event dates and locations",
+    "description": "Find your regional competition and the 2026 National event. Regional dates and venues will be added as they are confirmed.",
+    "eventLabel": "Event",
+    "dateLabel": "Date",
+    "locationLabel": "Location",
+    "linkLabel": "Registration",
+    "events": [
+      {
+        "title": "Northland regional competition",
+        "date": "To be confirmed",
+        "location": "Northland (venue to be confirmed)"
+      },
+      {
+        "title": "Auckland regional competition",
+        "date": "To be confirmed",
+        "location": "Auckland (venue to be confirmed)"
+      },
+      {
+        "title": "Rotorua regional competition",
+        "date": "To be confirmed",
+        "location": "Rotorua (venue to be confirmed)"
+      },
+      {
+        "title": "Whakatane regional competition",
+        "date": "To be confirmed",
+        "location": "Whakatane (venue to be confirmed)"
+      },
+      {
+        "title": "Gisborne regional competition",
+        "date": "To be confirmed",
+        "location": "Gisborne (venue to be confirmed)"
+      },
+      {
+        "title": "Masterton regional competition",
+        "date": "To be confirmed",
+        "location": "Masterton (venue to be confirmed)"
+      },
+      {
+        "title": "Wellington regional competition",
+        "date": "To be confirmed",
+        "location": "Wellington (venue to be confirmed)"
+      },
+      {
+        "title": "Nelson regional competition",
+        "date": "To be confirmed",
+        "location": "Nelson (venue to be confirmed)"
+      },
+      {
+        "title": "Marlborough regional competition",
+        "date": "To be confirmed",
+        "location": "Marlborough (venue to be confirmed)"
+      },
+      {
+        "title": "Christchurch regional competition",
+        "date": "To be confirmed",
+        "location": "Christchurch (venue to be confirmed)"
+      },
+      {
+        "title": "2026 NZAquaBots Nationals",
+        "date": "29 November 2026",
+        "location": "Stadium 2000, Marlborough",
+        "linkLabel": "Register for Nationals",
+        "url": "https://www.eventbrite.co.nz/e/nzaquabots-2026-nationals-tickets-1996778491219"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "title": "Build guides",
+      "description": "Plan your build, learn how the controller works, and prepare your robot for the water.",
+      "resources": [
+        {
+          "title": "NZ Aquabot Build Instructions",
+          "description": "Step-by-step student instructions for building an NZ AquaBot.",
+          "linkLabel": "Download build guide",
+          "file": "/resources/aquabots/nz-aquabot-build-instructions.docx"
+        },
+        {
+          "title": "Controller Only Build Instructions",
+          "description": "Online instructions for building the controller.",
+          "linkLabel": "Open instructions",
+          "url": "https://nzaquabots.github.io/"
+        },
+        {
+          "title": "Seaperch Build Instructions - including controller",
+          "description": "A printable build guide for a SeaPerch-style ROV, including its controller.",
+          "linkLabel": "Download build guide",
+          "file": "/resources/aquabots/seaperch-build-instructions.pdf"
+        },
+        {
+          "title": "Cutting Guide for Pipes",
+          "description": "Reference measurements for preparing the pipes used in the build.",
+          "linkLabel": "Download cutting guide",
+          "file": "/resources/aquabots/pipe-cutting-guide.pdf"
+        },
+        {
+          "title": "Propellor Help Guide",
+          "description": "A short guide to the AquaBot propellers.",
+          "linkLabel": "Download propeller guide",
+          "file": "/resources/aquabots/propeller-help-guide.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Rules and Nationals",
+      "description": "Check the regional rules and find information about the national competition.",
+      "resources": [
+        {
+          "title": "2026 NZ Aquabots Rules - Regionals (updated 7 April)",
+          "description": "The 2026 regional competition rules.",
+          "linkLabel": "Download regional rules",
+          "file": "/resources/aquabots/2026-regional-rules.pdf"
+        },
+        {
+          "title": "2026 Nationals Information",
+          "description": "Registration, dates, technical-report and factsheet deadlines, and practical details for the 2026 National competition.",
+          "linkLabel": "View Nationals information",
+          "url": "https://www.eventbrite.co.nz/e/nzaquabots-2026-nationals-tickets-1996778491219"
+        }
+      ]
+    },
+    {
+      "title": "Teaching and learning",
+      "description": "Classroom ideas and background for teachers, mentors, and teams.",
+      "resources": [
+        {
+          "title": "Teaching and Learning Guide (2024)",
+          "description": "Activities and supporting material for teaching and learning through AquaBots.",
+          "linkLabel": "Download teaching guide",
+          "file": "/resources/aquabots/teaching-and-learning-guide-2024.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Team examples",
+      "description": "See how previous teams presented their designs, engineering decisions, and research.",
+      "resources": [
+        {
+          "title": "Example Technical Report from SeaPerch",
+          "description": "A sample SeaPerch technical design report.",
+          "linkLabel": "View example report",
+          "file": "/resources/aquabots/seaperch-example-technical-report.pdf"
+        },
+        {
+          "title": "Sample Technical Report - High School",
+          "description": "A high-school example technical report.",
+          "linkLabel": "View example report",
+          "file": "/resources/aquabots/high-school-sample-technical-report.pdf"
+        },
+        {
+          "title": "Sample Technical Report - Primary School (2025)",
+          "description": "A primary-school example technical report published in 2025.",
+          "linkLabel": "View example report",
+          "file": "/resources/aquabots/primary-sample-technical-report-1.pdf"
+        },
+        {
+          "title": "Sample Technical Report - Lynmore Primary",
+          "description": "A second primary-school example technical report from Lynmore Primary.",
+          "linkLabel": "View example report",
+          "file": "/resources/aquabots/primary-sample-technical-report-2.pdf"
+        },
+        {
+          "title": "Sample Factsheet - Primary School",
+          "description": "An example AquaBots factsheet from a primary-school team.",
+          "linkLabel": "View example factsheet",
+          "file": "/resources/aquabots/primary-sample-factsheet.pdf"
+        },
+        {
+          "title": "Sample Factsheet - Intermediate",
+          "description": "An example AquaBots factsheet from an intermediate team.",
+          "linkLabel": "View example factsheet",
+          "file": "/resources/aquabots/intermediate-sample-factsheet.png"
+        },
+        {
+          "title": "Sample Factsheet - High School 1",
+          "description": "A high-school example AquaBots factsheet.",
+          "linkLabel": "View example factsheet",
+          "file": "/resources/aquabots/high-school-sample-factsheet-1.pdf"
+        },
+        {
+          "title": "Sample Factsheet - High School 2",
+          "description": "A second high-school example AquaBots factsheet.",
+          "linkLabel": "View example factsheet",
+          "file": "/resources/aquabots/high-school-sample-factsheet-2.png"
+        }
+      ]
+    }
+  ],
+  "masterclasses": {
+    "title": "Online masterclasses",
+    "description": "Free, practical two-hour online sessions to help competing teams prepare the written and spoken parts of their entry.",
+    "schedule": "Dates to be confirmed. Contact Amy for upcoming session details.",
+    "topics": [
+      {
+        "title": "Factsheet",
+        "description": "Plan a clear, one-page poster about your team and AquaBot."
+      },
+      {
+        "title": "Presentation",
+        "description": "Prepare a 10-minute presentation about your team's learning journey."
+      },
+      {
+        "title": "Technical report",
+        "description": "Get help documenting your design, engineering decisions, and testing."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Questions about AquaBots?",
+    "description": "For event information, resource questions, or support with your team, get in touch with our AquaBots coordinator.",
+    "name": "Amy",
+    "email": "amy@ministryofinspiration.org",
+    "linkLabel": "Email Amy"
+  }
+}

@@ -12,10 +12,10 @@
     },
     {
       "title": "The competition pathway",
-      "content": "NZAquaBots is a national pathway from a first build to international opportunity.",
+      "content": "",
       "items": [
-        "Compete regionally across Northland, Auckland, Rotorua, Whakatane, Gisborne, Masterton, Wellington, Nelson, Marlborough, and Christchurch.",
-        "The top 9 teams (3 per age group) advance to Nationals, held in late November at a rotating location.",
+        "Compete regionally across Northland, Auckland, Rotorua, Whakatane, Gisborne, Masterton, Wellington, Nelson, Marlborough, and Christchurch",
+        "Top 9 teams (3 per age group) advance to Nationals, held late November at a rotating location",
         "National champions may earn a spot representing Aotearoa at Sea Perch or MATE in the USA."
       ]
     },
@@ -25,17 +25,21 @@
     },
     {
       "title": "Ready to compete?",
-      "content": "Follow the pathway from your first build to the national stage.",
+      "content": "See Resources for this year's rules and build guides.",
+      "linkText": "Resources",
+      "linkUrl": "/programmes/aquabots/resources",
       "items": [
-        "Build your AquaBot to the current year's rules (see Resources).",
-        "Compete regionally.",
-        "Place in the top 3 to advance to Nationals.",
+        "Build your AquaBot to the current year's rules",
+        "Compete regionally",
+        "Place top 3 → advance to Nationals",
         "Win your Division at Nationals and you may represent NZ internationally."
       ]
     },
     {
       "title": "What do I need?",
-      "content": "Everything's in one kit, available from our shop — just add a locally-sourced battery. Parts may vary slightly by region, and the kit is reusable year after year as teams adapt their build to each new challenge."
+      "content": "Everything's in one kit, available from our shop — just add a locally-sourced battery. Parts may vary slightly by region, and the kit is reusable year after year as teams adapt their build to each new challenge.",
+      "linkText": "shop",
+      "linkUrl": "/shop/"
     },
     {
       "title": "What support's on offer?",
@@ -53,6 +57,10 @@
     {
       "label": "Shop AquaBot kits",
       "url": "/shop"
+    },
+    {
+      "label": "AquaBots Resources",
+      "url": "/programmes/aquabots/resources"
     }
   ]
 }

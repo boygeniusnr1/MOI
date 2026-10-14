@@ -1,0 +1,638 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('aquabotsResources', 'aquabots-resources');
+if (!entry) {
+	throw new Error('AquaBots Resources content is missing from Keystatic.');
+}
+
+const { data } = entry;
+const groups = data.groups.map((group, index) => ({
+	...group,
+	id: `aquabots-resource-group-${index + 1}`,
+}));
+const eventsId = 'aquabots-event-dates';
+const masterclassesId = 'aquabots-online-masterclasses';
+const contactId = 'aquabots-contact';
+const resourceWithoutLink = groups
+	.flatMap(group => group.resources)
+	.find(resource => !resource.file && !resource.url);
+if (resourceWithoutLink) {
+	throw new Error(`AquaBots resource "${resourceWithoutLink.title}" needs an uploaded file or URL.`);
+}
+const eventWithoutLink = data.eventSection.events.find(event => Boolean(event.linkLabel) !== Boolean(event.url));
+if (eventWithoutLink) {
+	throw new Error(`AquaBots event "${eventWithoutLink.title}" needs both a link label and a URL, or neither.`);
+}
+if (!data.contact.email.includes('@')) {
+	throw new Error('A valid contact email is required for the AquaBots Resources page.');
+}
+---
+
+<Layout title={`${data.title} | Ministry of Inspiration`} description={data.description}>
+	<Header />
+	<main class="resources-page">
+		<section class="resources-intro">
+			<div class="container">
+				<nav class="breadcrumb label-sm" aria-label="Breadcrumb">
+					<a href="/programmes">Programmes</a>
+					<span aria-hidden="true">/</span>
+					<a href="/programmes/aquabots">{data.programmeLinkLabel}</a>
+					<span aria-hidden="true">/</span>
+					<span aria-current="page">{data.title}</span>
+				</nav>
+				<div class="intro-copy">
+					<h1 class="display-lg">{data.title}</h1>
+					<p class="body-lg">{data.description}</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="resources-content" aria-label={data.title}>
+			<div class="container resources-layout">
+				<nav class="resource-index" aria-label={data.indexTitle}>
+					<h2 class="label-md">{data.indexTitle}</h2>
+					<ul>
+						<li><a href={`#${eventsId}`}>{data.eventSection.title}</a></li>
+						{groups.map(group => (
+							<li>
+								<a href={`#${group.id}`}>{group.title}</a>
+							</li>
+						))}
+						<li><a href={`#${masterclassesId}`}>{data.masterclasses.title}</a></li>
+						<li><a href={`#${contactId}`}>{data.contact.title}</a></li>
+					</ul>
+				</nav>
+
+				<div class="resource-groups">
+					<section class="resource-group schedule-group" id={eventsId} aria-labelledby={`${eventsId}-title`}>
+						<header class="group-heading">
+							<h2 class="headline-lg" id={`${eventsId}-title`}>{data.eventSection.title}</h2>
+							<p class="body-md">{data.eventSection.description}</p>
+						</header>
+						<div class="schedule-scroll">
+							<table class="event-schedule">
+								<thead>
+									<tr>
+										<th scope="col">{data.eventSection.eventLabel}</th>
+										<th scope="col">{data.eventSection.dateLabel}</th>
+										<th scope="col">{data.eventSection.locationLabel}</th>
+										<th scope="col"><span class="visually-hidden">{data.eventSection.linkLabel}</span></th>
+									</tr>
+								</thead>
+								<tbody>
+									{data.eventSection.events.map(event => (
+										<tr>
+											<th scope="row">{event.title}</th>
+											<td data-label={data.eventSection.dateLabel}>{event.date}</td>
+											<td data-label={data.eventSection.locationLabel}>{event.location}</td>
+											<td class="event-action">
+												{event.url && event.linkLabel && (
+													<a
+														class="resource-link label-md"
+														href={event.url}
+														target={/^https?:\/\//i.test(event.url) ? '_blank' : undefined}
+														rel={/^https?:\/\//i.test(event.url) ? 'noopener noreferrer' : undefined}
+													>
+														<span>{event.linkLabel}</span>
+													</a>
+												)}
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</div>
+					</section>
+
+					{groups.map(group => (
+						<section class="resource-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+							<header class="group-heading">
+								<h2 class="headline-lg" id={`${group.id}-title`}>{group.title}</h2>
+								<p class="body-md">{group.description}</p>
+							</header>
+							<ul class="resource-list">
+								{group.resources.map(resource => {
+									const href = resource.file || resource.url!;
+									const isExternal = /^https?:\/\//i.test(href);
+									return (
+										<li class="resource-item">
+											<div class="resource-copy">
+												<h3 class="headline-sm">
+													<a
+														href={href}
+														target={isExternal ? '_blank' : undefined}
+														rel={isExternal ? 'noopener noreferrer' : undefined}
+														download={resource.file ? true : undefined}
+													>
+														{resource.title}
+													</a>
+												</h3>
+												<p class="body-md">{resource.description}</p>
+											</div>
+											<a
+												class="resource-link label-md"
+												href={href}
+												target={isExternal ? '_blank' : undefined}
+												rel={isExternal ? 'noopener noreferrer' : undefined}
+												download={resource.file ? true : undefined}
+											>
+												<span>{resource.linkLabel}</span>
+												<svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+													<path d="M5 12h13m-5-5 5 5-5 5" />
+												</svg>
+											</a>
+										</li>
+									);
+								})}
+							</ul>
+						</section>
+					))}
+
+					<section class="resource-group masterclass-group" id={masterclassesId} aria-labelledby={`${masterclassesId}-title`}>
+						<header class="group-heading">
+							<h2 class="headline-lg" id={`${masterclassesId}-title`}>{data.masterclasses.title}</h2>
+							<p class="body-md">{data.masterclasses.description}</p>
+						</header>
+						<ul class="masterclass-topics">
+							{data.masterclasses.topics.map(topic => (
+								<li>
+									<h3 class="headline-sm">{topic.title}</h3>
+									<p class="body-md">{topic.description}</p>
+								</li>
+							))}
+						</ul>
+						<p class="schedule-note body-md">{data.masterclasses.schedule}</p>
+					</section>
+				</div>
+			</div>
+		</section>
+
+		<section class="contact-section" id={contactId} aria-labelledby={`${contactId}-title`}>
+			<div class="container contact-layout">
+				<div>
+					<h2 class="display-sm" id={`${contactId}-title`}>{data.contact.title}</h2>
+					<p class="body-lg">{data.contact.description}</p>
+				</div>
+				<div class="contact-action">
+					<p class="contact-name">{data.contact.name}</p>
+					<a class="btn-primary" href={`mailto:${data.contact.email}`}>{data.contact.linkLabel}</a>
+					<a class="contact-email" href={`mailto:${data.contact.email}`}>{data.contact.email}</a>
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	.resources-page {
+		--resources-accent: #006782;
+		padding-top: 100px;
+	}
+
+	:global([data-theme='dark']) .resources-page {
+		--resources-accent: var(--primary-container);
+	}
+
+	.resources-intro {
+		padding: 2rem 0 4.5rem;
+		background:
+			radial-gradient(circle at 82% 10%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 27%),
+			var(--surface);
+	}
+
+	.breadcrumb {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+		margin-bottom: 3.5rem;
+		color: var(--on-surface-variant);
+	}
+
+	.breadcrumb a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.breadcrumb a:hover,
+	.breadcrumb a:focus-visible {
+		color: var(--resources-accent);
+	}
+
+	.intro-copy {
+		max-width: 860px;
+	}
+
+	.intro-copy h1 {
+		margin-bottom: 1.25rem;
+	}
+
+	.intro-copy p {
+		max-width: 68ch;
+		color: var(--on-surface-variant);
+		font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+	}
+
+	.resources-content {
+		padding: 1.25rem 0 8rem;
+		background-color: var(--surface-container-low);
+	}
+
+	.resources-layout {
+		display: grid;
+		grid-template-columns: minmax(180px, 0.55fr) minmax(0, 1.45fr);
+		gap: clamp(3rem, 7vw, 7rem);
+		align-items: start;
+	}
+
+	.resource-index {
+		position: sticky;
+		top: 8rem;
+		align-self: start;
+		padding: 1.5rem 1.25rem 1.5rem 0;
+	}
+
+	.resource-index h2 {
+		margin-bottom: 1.25rem;
+		color: var(--resources-accent);
+	}
+
+	.resource-index ul {
+		display: grid;
+		gap: 0.4rem;
+		list-style: none;
+	}
+
+	.resource-index a {
+		display: block;
+		padding: 0.55rem 0;
+		color: var(--on-surface-variant);
+		font-size: 0.95rem;
+		font-weight: 600;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.25em;
+		transition: color 160ms ease, text-decoration-color 160ms ease;
+	}
+
+	.resource-index a:hover,
+	.resource-index a:focus-visible {
+		color: var(--resources-accent);
+		text-decoration: underline;
+		text-decoration-color: currentColor;
+	}
+
+	.resource-groups {
+		min-width: 0;
+	}
+
+	.resource-group {
+		scroll-margin-top: 7rem;
+		padding: 2rem 0 3.25rem;
+	}
+
+	.resource-group + .resource-group {
+		margin-top: 1.5rem;
+		padding-top: 2rem;
+	}
+
+	.schedule-scroll {
+		overflow-x: auto;
+	}
+
+	.event-schedule {
+		width: 100%;
+		border-collapse: separate;
+		border-spacing: 0 0.45rem;
+		text-align: left;
+	}
+
+	.event-schedule thead {
+		color: var(--on-surface-variant);
+		font-size: 0.75rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	.event-schedule thead th {
+		padding: 0.5rem 1rem 0.65rem;
+		font-weight: 700;
+	}
+
+	.event-schedule tbody tr {
+		background: var(--surface-container-lowest);
+	}
+
+	.event-schedule tbody th,
+	.event-schedule tbody td {
+		padding: 1rem;
+		vertical-align: middle;
+	}
+
+	.event-schedule tbody th {
+		width: 31%;
+		font-weight: 700;
+	}
+
+	.event-schedule tbody td {
+		color: var(--on-surface-variant);
+	}
+
+	.event-schedule tbody th:first-child {
+		border-radius: var(--radius-md) 0 0 var(--radius-md);
+	}
+
+	.event-schedule tbody td:last-child {
+		border-radius: 0 var(--radius-md) var(--radius-md) 0;
+	}
+
+	.event-schedule .event-action {
+		text-align: right;
+	}
+
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.group-heading {
+		margin-bottom: 1.35rem;
+	}
+
+	.group-heading h2 {
+		margin-bottom: 0.45rem;
+	}
+
+	.group-heading p,
+	.resource-copy p {
+		color: var(--on-surface-variant);
+		font-size: 1rem;
+		line-height: 1.6;
+	}
+
+	.resource-list {
+		list-style: none;
+	}
+
+	.resource-item {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 1.25rem 2rem;
+		padding: 1.25rem 0;
+	}
+
+	.resource-item + .resource-item {
+		margin-top: 0.35rem;
+	}
+
+	.resource-copy h3 {
+		margin-bottom: 0.35rem;
+		font-weight: 700;
+	}
+
+	.resource-copy h3 a {
+		color: var(--on-surface);
+		text-decoration-color: color-mix(in srgb, var(--primary) 55%, transparent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+	}
+
+	.resource-copy h3 a:hover,
+	.resource-copy h3 a:focus-visible {
+		color: var(--resources-accent);
+	}
+
+	.resource-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		flex-shrink: 0;
+		color: var(--resources-accent);
+		text-decoration: none;
+	}
+
+	.resource-link svg {
+		width: 1.1rem;
+		height: 1.1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition: transform 180ms ease;
+	}
+
+	.resource-link:hover svg,
+	.resource-link:focus-visible svg {
+		transform: translateX(0.2rem);
+	}
+
+	.resource-link:hover span,
+	.resource-link:focus-visible span {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.masterclass-topics {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem;
+		margin-top: 1.75rem;
+		list-style: none;
+	}
+
+	.masterclass-topics li {
+		padding: 1.25rem;
+		background: var(--surface-container-lowest);
+		border-radius: var(--radius-md);
+	}
+
+	.masterclass-topics h3 {
+		margin-bottom: 0.5rem;
+	}
+
+	.masterclass-topics p,
+	.schedule-note {
+		color: var(--on-surface-variant);
+	}
+
+	.schedule-note {
+		margin-top: 1.5rem;
+		font-weight: 700;
+	}
+
+	.contact-section {
+		padding: 4.5rem 0;
+		background: var(--surface-container-high);
+	}
+
+	.contact-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.7fr);
+		gap: 3rem;
+		align-items: center;
+	}
+
+	.contact-layout h2 {
+		margin-bottom: 0.75rem;
+	}
+
+	.contact-layout > div:first-child p {
+		max-width: 62ch;
+		color: var(--on-surface-variant);
+	}
+
+	.contact-action {
+		display: grid;
+		justify-items: start;
+		gap: 0.65rem;
+	}
+
+	.contact-name {
+		font-weight: 700;
+	}
+
+	.contact-email {
+		color: var(--resources-accent);
+		text-underline-offset: 0.2em;
+	}
+
+	:global(.resources-page a:focus-visible) {
+		outline: 3px solid var(--resources-accent);
+		outline-offset: 4px;
+		border-radius: 2px;
+	}
+
+	@media (max-width: 800px) {
+		.resources-intro {
+			padding: 1.5rem 0 3.5rem;
+		}
+
+		.breadcrumb {
+			margin-bottom: 2.5rem;
+		}
+
+		.resources-layout {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+
+		.resource-index {
+			position: static;
+			padding: 1.25rem 0 0;
+			background: transparent;
+		}
+
+		.resource-index ul {
+			grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+			gap: 0.25rem 1rem;
+		}
+
+		.resource-group {
+			padding: 1.75rem 0 2.5rem;
+		}
+
+		.masterclass-topics {
+			grid-template-columns: 1fr;
+			gap: 0.85rem;
+		}
+
+		.contact-layout {
+			grid-template-columns: 1fr;
+			gap: 1.75rem;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.resources-page {
+			padding-top: 88px;
+		}
+
+		.resource-item {
+			grid-template-columns: 1fr;
+			gap: 0.6rem;
+			padding: 1.1rem 0;
+		}
+
+		.resource-link {
+			width: fit-content;
+		}
+
+		.event-schedule,
+		.event-schedule tbody,
+		.event-schedule tr,
+		.event-schedule th,
+		.event-schedule td {
+			display: block;
+			width: 100%;
+		}
+
+		.event-schedule thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+		}
+
+		.event-schedule tbody tr {
+			margin-bottom: 0.75rem;
+			padding: 0.65rem 1rem;
+			border-radius: var(--radius-md);
+		}
+
+		.event-schedule tbody th,
+		.event-schedule tbody td {
+			padding: 0.45rem 0;
+		}
+
+		.event-schedule tbody th:first-child,
+		.event-schedule tbody td:last-child {
+			border-radius: 0;
+		}
+
+		.event-schedule tbody td[data-label] {
+			display: grid;
+			grid-template-columns: 5.5rem minmax(0, 1fr);
+			gap: 0.5rem;
+			align-items: start;
+		}
+
+		.event-schedule tbody td[data-label]::before {
+			content: attr(data-label);
+			color: var(--on-surface-variant);
+			font-size: 0.75rem;
+			font-weight: 700;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+		}
+
+		.event-schedule .event-action {
+			text-align: left;
+		}
+
+		.contact-section {
+			padding: 3rem 0;
+		}
+
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.resource-index a,
+		.resource-link svg {
+			transition: none;
+		}
+	}
+</style>

@@ -39,7 +39,7 @@ const content = site?.data.listings;
 							<span class="category label-sm">{prog.data.category}</span>
 							<h2 class="display-sm">{prog.data.title || prog.id}</h2>
 							<p class="body-md">{prog.data.description}</p>
-							<a href={prog.data.link} class="btn-tertiary">{content?.learnMoreLabel || 'Learn More'}</a>
+							<a href={prog.data.link} class="btn-tertiary">{prog.data.linkLabel || content?.learnMoreLabel || 'Learn More'}</a>
 						</div>
 					))}
 				</div>
