@@ -32,7 +32,7 @@ const content = site?.data.sponsors;
 						<img
 							src={logo.image}
 							alt={logo.name}
-							width={logo.width || 240}
+							width={logo.widthMode === 'auto' ? undefined : logo.width || 240}
 							height="auto"
 							loading="lazy"
 							decoding="async"
@@ -134,6 +134,13 @@ const content = site?.data.sponsors;
 
 	.sponsor-card:hover {
 		transform: scale(1.02);
+	}
+
+	.sponsor-card img {
+		max-width: 100%;
+		max-height: 100%;
+		height: auto;
+		object-fit: contain;
 	}
 
 	.logo-placeholder {

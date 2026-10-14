@@ -123,7 +123,7 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 				<div class="sponsors-grid">
 					{sponsorLogos.map((logo) => (
 						<div class="sponsor-card surface-container-lowest shadow-ambient">
-							<img src={logo.image} alt={logo.name} width={logo.width || 240} height="auto" loading="lazy" decoding="async" />
+							<img src={logo.image} alt={logo.name} width={logo.widthMode === 'auto' ? undefined : logo.width || 240} height="auto" loading="lazy" decoding="async" />
 						</div>
 					))}
 				</div>

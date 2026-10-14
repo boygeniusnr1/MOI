@@ -108,7 +108,12 @@ const site = defineCollection({
       ctaTitle: z.string(),
       ctaDescription: z.string(),
       ctaButton: z.string(),
-      logos: z.array(z.object({ name: z.string(), image: z.string(), width: z.number().optional() })),
+      logos: z.array(z.object({
+        name: z.string(),
+        image: z.string(),
+        widthMode: z.enum(['auto', 'custom']).optional(),
+        width: z.number().optional(),
+      })),
     }),
     signup: z.object({
       eyebrow: z.string(),
