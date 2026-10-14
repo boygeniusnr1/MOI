@@ -15,21 +15,51 @@
     "newsletterDescription": "Join our mailing list for updates on events and programmes.",
     "newsletterButton": "Join",
     "copyright": "© 2026 Ministry of Inspiration. All rights reserved.",
-    "programmeLinks": [
-      { "label": "NZAquaBots", "url": "/programmes/aquabots" },
-      { "label": "Robocup Jr", "url": "/programmes/robocup" },
-      { "label": "STEAMS School", "url": "/programmes/steams" }
-    ],
     "organizationLinks": [
-      { "label": "About Us", "url": "/about" },
-      { "label": "Sponsors", "url": "/sponsors" },
-      { "label": "Contact", "url": "/contact" },
-      { "label": "Policies", "url": "/policies" }
+      {
+        "label": "About Us",
+        "url": "/about"
+      },
+      {
+        "label": "Sponsors",
+        "url": "/sponsors"
+      },
+      {
+        "label": "Contact",
+        "url": "/contact"
+      },
+      {
+        "label": "Policies",
+        "url": "/policies"
+      }
+    ],
+    "programmeLinks": [
+      {
+        "label": "NZAquaBots",
+        "url": "/programmes/aquabots"
+      },
+      {
+        "label": "Robocup Jr",
+        "url": "/programmes/robocup"
+      },
+      {
+        "label": "STEAMS School",
+        "url": "/programmes/steams"
+      }
     ],
     "socialLinks": [
-      { "label": "Facebook", "url": "https://www.facebook.com/moinelson/" },
-      { "label": "X", "url": "https://x.com/INSPIREnelson/" },
-      { "label": "Instagram", "url": "https://www.instagram.com/ministryofinspirationorg/" }
+      {
+        "label": "Facebook",
+        "url": "https://www.facebook.com/moinelson/"
+      },
+      {
+        "label": "X",
+        "url": "https://x.com/INSPIREnelson/"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/ministryofinspirationorg/"
+      }
     ]
   },
   "home": {
@@ -65,10 +95,22 @@
     "emailButton": "Email Us",
     "email": "info@ministryofinspiration.org",
     "socials": [
-      { "label": "Facebook", "url": "https://www.facebook.com/moinelson/" },
-      { "label": "Instagram", "url": "https://www.instagram.com/ministryofinspirationorg/" },
-      { "label": "X", "url": "https://x.com/INSPIREnelson/" },
-      { "label": "LinkedIn", "url": "https://nz.linkedin.com/company/ministry-of-inspiration" }
+      {
+        "label": "Facebook",
+        "url": "https://www.facebook.com/moinelson/"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/ministryofinspirationorg/"
+      },
+      {
+        "label": "X",
+        "url": "https://x.com/INSPIREnelson/"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://nz.linkedin.com/company/ministry-of-inspiration"
+      }
     ]
   },
   "sponsors": {
@@ -85,20 +127,81 @@
     "ctaDescription": "Join us in shaping the future of New Zealand's young innovators.",
     "ctaButton": "Get in touch",
     "logos": [
-      { "name": "The Trusts", "image": "/sponsors/TheTrusts_Horizontal.png", "width": 240 },
-      { "name": "Spark", "image": "/sponsors/Spark-Logo.svg", "width": 240 },
-      { "name": "Scott", "image": "/sponsors/Scott-Logo.svg", "width": 240 },
-      { "name": "Bay Trust", "image": "/sponsors/Bay-Trust-Logo.png", "width": 240 },
-      { "name": "Tapuae Roa", "image": "/sponsors/Tapuae-Roa-Logo.png", "width": 240 },
-      { "name": "Lion Foundation", "image": "/sponsors/Lion-Foundation-Logo.png", "width": 240 },
-      { "name": "Lotto NZ", "image": "/sponsors/Lotto-NZ-Logo.png", "width": 240 },
-      { "name": "Rotorua Trust", "image": "/sponsors/Rotorua-Trust-Logo.png", "width": 240 },
-      { "name": "Trust Horizon", "image": "/sponsors/Trust-Horizon-Logo.png", "width": 240 },
-      { "name": "Pub Charity", "image": "/sponsors/Pub-Charity-Logo.jpg", "width": 240 },
-      { "name": "Garin College", "image": "/sponsors/Garin-College-Logo.png", "width": 140 },
-      { "name": "Blue Sky Community Trust", "image": "/sponsors/Blue-Sky-Community-Trust.png", "width": 240 },
-      { "name": "June Gray Charitable Trust", "image": "/sponsors/June-Gray-Logo.png", "width": 240 },
-      { "name": "Tasman District Council", "image": "/sponsors/TDC-Logo.png", "width": 240 }
+      {
+        "name": "The Trusts",
+        "image": "/sponsors/sponsors/logos/0/image.png",
+        "width": 240
+      },
+      {
+        "name": "Spark",
+        "image": "/sponsors/sponsors/logos/1/image.svg",
+        "width": 240
+      },
+      {
+        "name": "Scott",
+        "image": "/sponsors/sponsors/logos/2/image.svg",
+        "width": 240
+      },
+      {
+        "name": "Bay Trust",
+        "image": "/sponsors/sponsors/logos/3/image.png",
+        "width": 240
+      },
+      {
+        "name": "Tapuae Roa",
+        "image": "/sponsors/sponsors/logos/4/image.png",
+        "width": 240
+      },
+      {
+        "name": "Lion Foundation",
+        "image": "/sponsors/sponsors/logos/5/image.png",
+        "width": 240
+      },
+      {
+        "name": "Lotto NZ",
+        "image": "/sponsors/sponsors/logos/6/image.png",
+        "width": 240
+      },
+      {
+        "name": "Rotorua Trust",
+        "image": "/sponsors/sponsors/logos/7/image.png",
+        "width": 240
+      },
+      {
+        "name": "Trust Horizon",
+        "image": "/sponsors/sponsors/logos/8/image.png",
+        "width": 240
+      },
+      {
+        "name": "Pub Charity",
+        "image": "/sponsors/sponsors/logos/9/image.jpg",
+        "width": 240
+      },
+      {
+        "name": "Garin College",
+        "image": "/sponsors/sponsors/logos/10/image.png",
+        "width": 140
+      },
+      {
+        "name": "Blue Sky Community Trust",
+        "image": "/sponsors/sponsors/logos/11/image.png",
+        "width": 240
+      },
+      {
+        "name": "June Gray Charitable Trust",
+        "image": "/sponsors/sponsors/logos/12/image.png",
+        "width": 240
+      },
+      {
+        "name": "Tasman District Council",
+        "image": "/sponsors/sponsors/logos/13/image.png",
+        "width": 240
+      },
+      {
+        "name": "MEG",
+        "image": "/sponsors/sponsors/logos/14/image.png",
+        "width": 240
+      }
     ]
   },
   "signup": {
