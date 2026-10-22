@@ -221,8 +221,12 @@ const about = defineCollection({
       text: z.string(),
     }).optional(),
     teamTitle: z.string().optional(),
-    teamHeading: z.string().optional(),
     teamDescription: z.string().optional(),
+    teamMembers: z.array(z.object({
+      image: z.string().optional(),
+      name: z.string(),
+      title: z.string(),
+    })).optional(),
     visualKicker: z.string().optional(),
     visualWord: z.string().optional(),
     visualFooter: z.string().optional(),
