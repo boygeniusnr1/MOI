@@ -474,8 +474,19 @@ export default config({
           text: fields.text({ label: 'Mission Text', multiline: true }),
         }),
         teamTitle: fields.text({ label: 'Team Section Title' }),
-        teamHeading: fields.text({ label: 'Team Heading' }),
         teamDescription: fields.text({ label: 'Team Description', multiline: true }),
+        teamMembers: fields.array(
+          fields.object({
+            image: fields.image({
+              label: 'Portrait',
+              directory: 'public/team-images',
+              publicPath: '/team-images/',
+            }),
+            name: fields.text({ label: 'Name' }),
+            title: fields.text({ label: 'Title' }),
+          }),
+          { label: 'Team Members', itemLabel: props => props.fields.name.value }
+        ),
         visualKicker: fields.text({ label: 'Visual Kicker' }),
         visualWord: fields.text({ label: 'Visual Word' }),
         visualFooter: fields.text({ label: 'Visual Footer' }),

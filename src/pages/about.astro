@@ -5,10 +5,16 @@ import Footer from '../components/Footer.astro';
 import { getEntry, render } from 'astro:content';
 
 const about = await getEntry('about', 'about');
-const { title, subtitle, teamTitle, teamHeading, teamDescription, visualKicker, visualWord, visualFooter } = about?.data || {
-	title: "Building a culture of curiosity and innovation",
-	subtitle: "Who we are"
-};
+const {
+	title = "Building a culture of curiosity and innovation",
+	subtitle = "Who we are",
+	teamTitle,
+	teamDescription,
+	teamMembers = [],
+	visualKicker,
+	visualWord,
+	visualFooter,
+} = about?.data ?? {};
 
 const { Content } = about ? await render(about) : { Content: null };
 ---
@@ -42,14 +48,31 @@ const { Content } = about ? await render(about) : { Content: null };
 
 		<section class="team surface-container-low">
 			<div class="container">
-				<h2 class="display-md">{teamTitle || 'The Visionaries'}</h2>
-				<div class="team-grid">
-					<div class="team-card surface-container-lowest shadow-ambient">
-						<div class="avatar-placeholder"></div>
-						<h3 class="headline-md">{teamHeading || 'The Team'}</h3>
-						<p class="body-sm">{teamDescription || 'Dedicated educators, engineers, and artists working together to INSPIRE the next generation in Nelson.'}</p>
-					</div>
+				<div class="team-intro">
+					<h2 class="display-md">{teamTitle || 'The Visionaries'}</h2>
+					{teamDescription && <p class="body-md">{teamDescription}</p>}
 				</div>
+				{teamMembers.length > 0 && (
+					<div class="team-grid">
+						{teamMembers.map((member) => (
+							<article class="team-card">
+								<div class="team-photo surface-container-high">
+									{member.image ? (
+										<img src={member.image} alt={`Portrait of ${member.name}`} loading="lazy" />
+									) : (
+										<span class="team-monogram" aria-hidden="true">
+											{member.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('')}
+										</span>
+									)}
+								</div>
+								<div class="team-copy">
+									<h3 class="headline-md">{member.name}</h3>
+									<p class="body-sm">{member.title}</p>
+								</div>
+							</article>
+						))}
+					</div>
+				)}
 			</div>
 		</section>
 	</main>
@@ -167,32 +190,83 @@ const { Content } = about ? await render(about) : { Content: null };
 	}
 
 	.team {
-		padding: 8rem 0;
+		padding: 7rem 0 8rem;
 	}
 
-	.team h2 {
-		margin-bottom: 4rem;
-		text-align: center;
+	.team-intro {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.7fr);
+		gap: 2rem 4rem;
+		align-items: end;
+		margin-bottom: 3.5rem;
+	}
+
+	.team-intro h2 {
+		max-width: 15ch;
+		text-wrap: balance;
+	}
+
+	.team-intro p {
+		max-width: 42ch;
+		color: var(--on-surface-variant);
+		line-height: 1.7;
 	}
 
 	.team-grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 2rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2.5rem 1.75rem;
 	}
 
 	.team-card {
-		padding: 3rem;
-		border-radius: var(--radius-xl);
-		text-align: center;
+		width: min(100%, 24rem);
 	}
 
-	.avatar-placeholder {
-		width: 120px;
-		height: 120px;
-		background-color: var(--surface-container-high);
-		border-radius: 50%;
-		margin: 0 auto 2rem;
+	.team-photo {
+		aspect-ratio: 1;
+		overflow: hidden;
+		border-radius: var(--radius-xl);
+	}
+
+	.team-photo img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.team-monogram {
+		display: grid;
+		width: 100%;
+		height: 100%;
+		place-items: center;
+		background:
+			radial-gradient(circle at 72% 28%, color-mix(in srgb, var(--primary-container) 55%, transparent), transparent 36%),
+			var(--surface-container-high);
+		color: var(--primary);
+		font-family: 'Plus Jakarta Sans', sans-serif;
+		font-size: clamp(3rem, 8vw, 5rem);
+		font-weight: 700;
+		letter-spacing: -0.06em;
+	}
+
+	.team-copy {
+		padding: 1.2rem 0.15rem 0;
+	}
+
+	.team-copy h3 {
+		margin-bottom: 0.3rem;
+	}
+
+	.team-copy p {
+		color: var(--on-surface-variant);
+		line-height: 1.5;
+	}
+
+	@media (max-width: 900px) {
+		.team-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 
 	@media (max-width: 1024px) {
@@ -205,6 +279,13 @@ const { Content } = about ? await render(about) : { Content: null };
 			min-height: 360px;
 		}
 
+		.team-intro {
+			grid-template-columns: 1fr;
+			gap: 1.25rem;
+		}
+	}
+
+	@media (max-width: 600px) {
 		.team-grid {
 			grid-template-columns: 1fr;
 		}
