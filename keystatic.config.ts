@@ -479,8 +479,8 @@ export default config({
           fields.object({
             image: fields.image({
               label: 'Portrait',
-              directory: 'public/team-images',
-              publicPath: '/team-images/',
+              directory: 'src/assets/team-images',
+              publicPath: '../../assets/team-images/',
             }),
             name: fields.text({ label: 'Name' }),
             title: fields.text({ label: 'Title' }),

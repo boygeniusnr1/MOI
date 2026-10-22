@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 
 const about = await getEntry('about', 'about');
@@ -58,7 +59,18 @@ const { Content } = about ? await render(about) : { Content: null };
 							<article class="team-card">
 								<div class="team-photo surface-container-high">
 									{member.image ? (
-										<img src={member.image} alt={`Portrait of ${member.name}`} loading="lazy" />
+										<Image
+											src={member.image}
+											alt={`Portrait of ${member.name}`}
+											width={480}
+											height={480}
+											widths={[320, 480, 640]}
+											sizes="(max-width: 600px) calc(100vw - 2rem), (max-width: 900px) calc((100vw - 4.75rem) / 2), 24rem"
+											format="webp"
+											quality={80}
+											layout="constrained"
+											fit="cover"
+										/>
 									) : (
 										<span class="team-monogram" aria-hidden="true">
 											{member.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('')}

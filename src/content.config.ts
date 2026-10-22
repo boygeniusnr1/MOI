@@ -213,7 +213,7 @@ const aquabotsResources = defineCollection({
 
 const about = defineCollection({
   loader: glob({ pattern: "about.mdoc", base: "./src/content/pages" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     subtitle: z.string().optional(),
     mission: z.object({
@@ -223,7 +223,7 @@ const about = defineCollection({
     teamTitle: z.string().optional(),
     teamDescription: z.string().optional(),
     teamMembers: z.array(z.object({
-      image: z.string().optional(),
+      image: image().optional(),
       name: z.string(),
       title: z.string(),
     })).optional(),
