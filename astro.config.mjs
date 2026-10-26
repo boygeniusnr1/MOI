@@ -11,6 +11,7 @@ export default defineConfig({
   output: 'server',
   adapter: vercel({
     webAnalytics: { enabled: true },
+    imageService: true,
     imagesConfig: { sizes: [320, 640, 1280] },
   }),
   integrations: [keystatic(), react(), markdoc()],
