@@ -480,7 +480,7 @@ export default config({
             image: fields.image({
               label: 'Portrait',
               directory: 'src/assets/team-images',
-              publicPath: '../../assets/team-images/',
+              publicPath: '/team-images/',
             }),
             name: fields.text({ label: 'Name' }),
             title: fields.text({ label: 'Title' }),

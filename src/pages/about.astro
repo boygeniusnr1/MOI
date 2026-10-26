@@ -3,7 +3,25 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { getEntry, render } from 'astro:content';
+
+const teamImages = import.meta.glob<{ default: ImageMetadata }>(
+	'../assets/team-images/**/*',
+	{ eager: true },
+);
+
+function getTeamImage(path: string): ImageMetadata {
+	const filename = path.replace(/^\/team-images\//, '');
+	const assetPath = `../assets/team-images/${filename}`;
+	const asset = teamImages[assetPath]?.default;
+
+	if (!asset) {
+		throw new Error(`Team portrait "${path}" could not be found in src/assets/team-images.`);
+	}
+
+	return asset;
+}
 
 const about = await getEntry('about', 'about');
 const {
@@ -60,7 +78,7 @@ const { Content } = about ? await render(about) : { Content: null };
 								<div class="team-photo surface-container-high">
 									{member.image ? (
 										<Image
-											src={member.image}
+											src={getTeamImage(member.image)}
 											alt={`Portrait of ${member.name}`}
 											width={480}
 											height={480}
