@@ -2,7 +2,9 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
+import { getEventImage } from '../../utils/event-images';
 
 const entry = await getEntry('events', 'inspire-2026');
 if (!entry) {
@@ -10,7 +12,8 @@ if (!entry) {
 }
 
 const { data } = entry;
-const heroImage = data.image || data.images?.[0];
+const heroImagePaths = data.images?.length ? data.images : data.image ? [data.image] : [];
+const photoTilts = heroImagePaths.map(() => (Math.random() * 10 - 5).toFixed(2));
 const keyInfo = data.keyInfo || {
 	where: 'Nayland College, Nelson',
 	when: '4-5th September 2026',
@@ -50,16 +53,46 @@ const keyInfo = data.keyInfo || {
 							)}
 						</div>
 					</div>
-					{heroImage && (
-						<figure class="hero-art">
-							<img
-								src={heroImage}
-								alt="Students working together on an outdoor engineering challenge"
-								width="2560"
-								height="1757"
-								fetchpriority="high"
-							/>
-						</figure>
+					{heroImagePaths.length > 0 && (
+						<div
+							class="hero-carousel"
+							data-hero-carousel
+							role="region"
+							aria-label="INSPIRE Festival photos"
+							aria-roledescription="carousel"
+							tabindex="0"
+						>
+							<div class="hero-carousel-stage" data-carousel-stage>
+								{heroImagePaths.map((imagePath, index) => (
+									<figure
+										class="hero-art"
+										data-carousel-slide
+										role="group"
+										aria-roledescription="slide"
+										aria-label={`Photo ${index + 1} of ${heroImagePaths.length}`}
+										hidden={index !== 0}
+										style={`--photo-tilt: ${photoTilts[index]}deg`}
+									>
+										<Image
+											src={getEventImage(imagePath)}
+											alt="Students taking part in hands-on INSPIRE Festival activities"
+											width={1280}
+											widths={[480, 720, 960, 1280]}
+											sizes="(max-width: 768px) calc(100vw - 3rem), (max-width: 1200px) 48vw, 36rem"
+											loading={index === 0 ? 'eager' : 'lazy'}
+											fetchpriority={index === 0 ? 'high' : 'auto'}
+										/>
+									</figure>
+								))}
+							</div>
+							{heroImagePaths.length > 1 && (
+								<div class="hero-carousel-controls" role="group" aria-label="Photo controls">
+									<button type="button" data-carousel-previous aria-label="Previous photo">Previous</button>
+									<span data-carousel-status aria-live="polite" aria-atomic="true">1 / {heroImagePaths.length}</span>
+									<button type="button" data-carousel-next aria-label="Next photo">Next</button>
+								</div>
+							)}
+						</div>
 					)}
 				</div>
 			</div>
@@ -123,6 +156,59 @@ const keyInfo = data.keyInfo || {
 	<Footer />
 </Layout>
 
+<script>
+	const carousel = document.querySelector<HTMLElement>('[data-hero-carousel]');
+
+	if (carousel) {
+		const stage = carousel.querySelector<HTMLElement>('[data-carousel-stage]');
+		const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
+		const status = carousel.querySelector<HTMLElement>('[data-carousel-status]');
+		const previousButton = carousel.querySelector<HTMLButtonElement>('[data-carousel-previous]');
+		const nextButton = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]');
+
+		if (stage && status && previousButton && nextButton && slides.length > 1) {
+			let activeIndex = 0;
+			let pointerStart: { x: number; y: number } | undefined;
+
+			const showSlide = (index: number) => {
+				slides[activeIndex].hidden = true;
+				activeIndex = (index + slides.length) % slides.length;
+				slides[activeIndex].hidden = false;
+				status.textContent = `${activeIndex + 1} / ${slides.length}`;
+			};
+
+			previousButton.addEventListener('click', () => showSlide(activeIndex - 1));
+			nextButton.addEventListener('click', () => showSlide(activeIndex + 1));
+			carousel.addEventListener('keydown', event => {
+				if (event.key === 'ArrowLeft') {
+					event.preventDefault();
+					showSlide(activeIndex - 1);
+				} else if (event.key === 'ArrowRight') {
+					event.preventDefault();
+					showSlide(activeIndex + 1);
+				}
+			});
+			stage.addEventListener('pointerdown', event => {
+				pointerStart = { x: event.clientX, y: event.clientY };
+			});
+			stage.addEventListener('pointerup', event => {
+				if (!pointerStart) return;
+
+				const deltaX = event.clientX - pointerStart.x;
+				const deltaY = event.clientY - pointerStart.y;
+				pointerStart = undefined;
+
+				if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY)) {
+					showSlide(activeIndex + (deltaX < 0 ? 1 : -1));
+				}
+			});
+			stage.addEventListener('pointercancel', () => {
+				pointerStart = undefined;
+			});
+		}
+	}
+</script>
+
 <style>
 	.sr-only {
 		position: absolute;
@@ -178,6 +264,17 @@ const keyInfo = data.keyInfo || {
 		max-width: 34rem;
 	}
 
+	.hero-carousel {
+		width: 100%;
+		min-width: 0;
+	}
+
+	.hero-carousel-stage {
+		display: grid;
+		aspect-ratio: 1.35;
+		touch-action: pan-y;
+	}
+
 	.festival-kicker,
 	.aside-kicker {
 		color: var(--primary);
@@ -209,20 +306,60 @@ const keyInfo = data.keyInfo || {
 	}
 
 	.hero-art {
+		grid-area: 1 / 1;
+		width: 100%;
+		height: 100%;
 		margin: 0;
-		aspect-ratio: 1.35;
 		overflow: hidden;
 		border-radius: var(--radius-xl);
 		box-shadow: 0 22px 50px var(--shadow-ambient-color);
-		transform: rotate(1.25deg);
+		transform: rotate(var(--photo-tilt, 0deg));
 	}
 
-	.hero-art img {
+	.hero-art[hidden] {
+		display: none;
+	}
+
+	.hero-art :global(img) {
 		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
 		object-position: center;
+	}
+
+	.hero-carousel-controls {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 1.25rem;
+		color: var(--on-surface-variant);
+		font-size: var(--label-sm);
+		font-weight: 700;
+	}
+
+	.hero-carousel-controls button {
+		min-width: 5.5rem;
+		min-height: 2.75rem;
+		padding: 0.65rem 1rem;
+		border: 0;
+		border-radius: var(--radius-xl);
+		background: var(--surface-container-lowest);
+		color: var(--on-surface);
+		font: inherit;
+		cursor: pointer;
+		transition: background-color 160ms ease, color 160ms ease;
+	}
+
+	.hero-carousel-controls button:hover {
+		background: var(--inspire-accent-light);
+		color: var(--primary);
+	}
+
+	.hero-carousel-controls button:focus-visible,
+	.hero-carousel:focus-visible {
+		outline: 3px solid var(--primary);
+		outline-offset: 4px;
 	}
 
 	.grid-2 {
@@ -392,9 +529,8 @@ const keyInfo = data.keyInfo || {
 			max-width: none;
 		}
 
-		.hero-art {
+		.hero-carousel-stage {
 			aspect-ratio: 1.2;
-			transform: none;
 		}
 
 		.key-info-list {

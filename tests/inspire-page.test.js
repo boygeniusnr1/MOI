@@ -3,13 +3,26 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const page = await readFile(new URL('../src/pages/events/inspire-2026.astro', import.meta.url), 'utf8');
+const eventsPage = await readFile(new URL('../src/pages/events.astro', import.meta.url), 'utf8');
+const keystatic = await readFile(new URL('../keystatic.config.ts', import.meta.url), 'utf8');
+const eventImageResolver = await readFile(new URL('../src/utils/event-images.ts', import.meta.url), 'utf8');
 const event = JSON.parse(await readFile(new URL('../src/content/events/inspire-2026.json', import.meta.url), 'utf8'));
 
-test('INSPIRE page uses its event image as the festival hero visual', () => {
-	assert.match(page, /const heroImage = data\.image \|\| data\.images\?\.\[0\]/);
-	assert.match(page, /class="hero-art"/);
-	assert.match(page, /fetchpriority="high"/);
-	assert.equal(event.images[0], '/event-images/inspire-2026/images/0.jpg');
+test('INSPIRE hero renders Keystatic event photos as an optimized carousel', () => {
+	assert.match(page, /import \{ Image \} from 'astro:assets'/);
+	assert.match(page, /const heroImagePaths = data\.images\?\.length \? data\.images : data\.image \? \[data\.image\] : \[\]/);
+	assert.match(page, /<Image\s+src={getEventImage\(imagePath\)}/);
+	assert.match(page, /data-carousel-slide/);
+	assert.match(page, /data-carousel-previous/);
+	assert.match(page, /data-carousel-next/);
+	assert.match(page, /data-carousel-status aria-live="polite"/);
+	assert.match(page, /Math\.random\(\) \* 10 - 5/);
+	assert.match(page, /--photo-tilt: \$\{photoTilts\[index\]\}deg/);
+	assert.equal(event.images[0], '/event-photos/inspire-2026/images/0.jpg');
+	assert.match(keystatic, /label: 'Event Photo',\s+directory: 'src\/assets\/event-photos',\s+publicPath: '\/event-photos\/'/);
+	assert.match(eventImageResolver, /import\.meta\.glob/);
+	assert.match(eventImageResolver, /src\/assets\/event-photos/);
+	assert.match(eventsPage, /<Image src={getEventImage\(event\.data\.image\)}/);
 });
 
 test('INSPIRE page uses its own orange accent without changing the site palette', () => {
