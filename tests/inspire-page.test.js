@@ -24,6 +24,12 @@ test('INSPIRE page uses a light orange tint instead of the shared yellow for hig
 	assert.match(page, /\.event-aside\s*\{[^}]*background:\s*var\(--surface-container-lowest\)/s);
 });
 
+test('INSPIRE page gives workshop days and section headings a stronger hierarchy', () => {
+	assert.match(page, /\.content-section:nth-child\(2\)\s*\{[^}]*grid-template-columns:\s*repeat\(2,/s);
+	assert.match(page, /\.content-section:nth-child\(2\)\s+:global\(strong\)\s*\{[^}]*font-size:\s*clamp\(/s);
+	assert.match(page, /\.workshop-highlights h2\s*\{[^}]*font-size:\s*clamp\(/s);
+});
+
 test('INSPIRE page keeps the event date, venue, cost, and action links easy to find', () => {
 	assert.match(page, /<dt>When<\/dt>/);
 	assert.match(page, /<dt>Where<\/dt>/);
