@@ -29,6 +29,7 @@
     "stripe": "^22.0.2"
   },
   "overrides": {
+    "path-to-regexp": "^6.3.0",
     "zod": "^4.6.6"
   }
 }
