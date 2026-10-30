@@ -7,6 +7,7 @@ const products = defineCollection({
     id: z.string(),
     name: z.string(),
     price: z.number(),
+    displayOrder: z.number().int(),
     description: z.string(),
     image: z.string().optional(),
     images: z.array(z.string()).optional(),

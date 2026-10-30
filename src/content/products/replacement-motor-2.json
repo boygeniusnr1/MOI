@@ -1,0 +1,8 @@
+{
+  "id": "replacement-motor-2",
+  "name": "Replacement single motor",
+  "price": 15,
+  "displayOrder": 2,
+  "description": "A replacement motor for your NZAquabot. Propeller, nut, and film canister are sold separately.",
+  "images": ["/product-images/Replacement-single-motor.jpg"]
+}

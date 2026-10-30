@@ -1,0 +1,12 @@
+{
+  "id": "aquabots-kit-no-battery",
+  "name": "AQUABOTS Kit (No Battery)",
+  "price": 240,
+  "displayOrder": 6,
+  "description": "A parts kit for building a remotely operated underwater vehicle. Battery and charger are not included.",
+  "images": [
+    "/product-images/Aquabots-kit.jpg",
+    "/product-images/Aquabots-controller.jpg",
+    "/product-images/Tether-cable.jpg"
+  ]
+}
