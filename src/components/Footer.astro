@@ -1,6 +1,5 @@
 ---
 import footerLogo from '../assets/MOI-Logo-Blue.svg';
-import footerLogoMobile from '../assets/MOI-Blue.svg';
 import facebookIcon from '../../facebook.svg?url';
 import xIcon from '../../x.svg?url';
 import instagramIcon from '../../instagram.svg?url';
@@ -26,7 +25,6 @@ const footer = site?.data.footer ?? {
       <div class="footer-brand">
         <a href="/" class="logo-link">
           <img src={footerLogo.src} alt="Ministry of Inspiration Logo" class="logo-img" loading="lazy" decoding="async" width={483} height={75} />
-          <img src={footerLogoMobile.src} alt="Ministry of Inspiration Logo" class="logo-mobile-img" loading="lazy" decoding="async" width={475} height={185} />
         </a>
         <p class="body-sm">{footer.description}</p>
         <div class="social-links">
@@ -82,6 +80,8 @@ const footer = site?.data.footer ?? {
 
   .logo-link {
     display: block;
+    width: fit-content;
+    text-align: left;
     margin-bottom: 1.5rem;
   }
 
@@ -91,20 +91,9 @@ const footer = site?.data.footer ?? {
     display: block;
   }
 
-  .logo-mobile-img {
-    display: none;
-  }
-
   @media (max-width: 1024px) {
     .logo-img {
-      display: none;
-    }
-
-    .logo-mobile-img {
-      display: block;
-      margin: 0;
       height: 36px;
-      width: auto;
       max-width: 100%;
     }
   }
