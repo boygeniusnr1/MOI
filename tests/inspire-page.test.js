@@ -21,6 +21,7 @@ test('INSPIRE page uses a light orange tint instead of the shared yellow for hig
 	assert.match(page, /--inspire-accent-light:\s*#ffd4c5/);
 	assert.match(page, /var\(--inspire-accent-light\)/);
 	assert.doesNotMatch(page, /var\(--secondary\)/);
+	assert.match(page, /\.event-aside\s*\{[^}]*background:\s*var\(--surface-container-lowest\)/s);
 });
 
 test('INSPIRE page keeps the event date, venue, cost, and action links easy to find', () => {
