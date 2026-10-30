@@ -17,6 +17,12 @@ test('INSPIRE page uses its own orange accent without changing the site palette'
 	assert.match(page, /--on-primary:\s*#171c1f/);
 });
 
+test('INSPIRE page uses a light orange tint instead of the shared yellow for highlights', () => {
+	assert.match(page, /--inspire-accent-light:\s*#ffd4c5/);
+	assert.match(page, /var\(--inspire-accent-light\)/);
+	assert.doesNotMatch(page, /var\(--secondary\)/);
+});
+
 test('INSPIRE page keeps the event date, venue, cost, and action links easy to find', () => {
 	assert.match(page, /<dt>When<\/dt>/);
 	assert.match(page, /<dt>Where<\/dt>/);
