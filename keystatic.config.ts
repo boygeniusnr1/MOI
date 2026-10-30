@@ -185,14 +185,14 @@ export default config({
         link: fields.text({ label: 'Link' }),
         image: fields.image({
           label: 'Feature Image',
-          directory: 'public/event-images',
-          publicPath: '/event-images/',
+          directory: 'src/assets/event-photos',
+          publicPath: '/event-photos/',
         }),
         images: fields.array(
           fields.image({
             label: 'Event Photo',
-            directory: 'public/event-images',
-            publicPath: '/event-images/',
+            directory: 'src/assets/event-photos',
+            publicPath: '/event-photos/',
           }),
           { label: 'Event Photos', itemLabel: props => props.value?.filename || 'Event Photo' }
         ),

@@ -2,7 +2,9 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
+import { getEventImage } from '../../utils/event-images';
 
 const entry = await getEntry('events', 'inspire-2026');
 if (!entry) {
@@ -10,7 +12,12 @@ if (!entry) {
 }
 
 const { data } = entry;
-const heroImage = data.image || data.images?.[0];
+const heroImagePaths = data.images?.length ? data.images : data.image ? [data.image] : [];
+const photoTilts = heroImagePaths.map(() => (Math.random() * 10 - 5).toFixed(2));
+const photoDescriptions: Record<string, string> = {
+	'/event-photos/inspire-2026/images/meko-electronics-kit.jpg': 'A bug-shaped Meko electronics kit with glowing orange LEDs and circuit components',
+	'/event-photos/inspire-2026/images/students-at-microscopes.jpg': 'Students exploring a specimen under microscopes at an INSPIRE workshop',
+};
 const keyInfo = data.keyInfo || {
 	where: 'Nayland College, Nelson',
 	when: '4-5th September 2026',
@@ -50,16 +57,58 @@ const keyInfo = data.keyInfo || {
 							)}
 						</div>
 					</div>
-					{heroImage && (
-						<figure class="hero-art">
-							<img
-								src={heroImage}
-								alt="Students working together on an outdoor engineering challenge"
-								width="2560"
-								height="1757"
-								fetchpriority="high"
-							/>
-						</figure>
+					{heroImagePaths.length > 0 && (
+						<div
+							class="hero-carousel"
+							data-hero-carousel
+							role="region"
+							aria-label="INSPIRE Festival photos"
+							aria-roledescription="carousel"
+							tabindex="0"
+						>
+							<div class="hero-carousel-stage" data-carousel-stage>
+								{heroImagePaths.map((imagePath, index) => (
+									<figure
+										class="hero-art"
+										data-carousel-slide
+										role="group"
+										aria-roledescription="slide"
+										aria-label={`Photo ${index + 1} of ${heroImagePaths.length}`}
+										hidden={index !== 0}
+										style={`--photo-tilt: ${photoTilts[index]}deg`}
+									>
+										<Image
+											src={getEventImage(imagePath)}
+											alt={photoDescriptions[imagePath] || 'Students taking part in hands-on INSPIRE Festival activities'}
+											width={1280}
+											widths={[480, 720, 960, 1280]}
+											sizes="(max-width: 768px) calc(100vw - 3rem), (max-width: 1200px) 48vw, 36rem"
+											loading={index === 0 ? 'eager' : 'lazy'}
+											fetchpriority={index === 0 ? 'high' : 'auto'}
+										/>
+									</figure>
+								))}
+								{heroImagePaths.length > 1 && (
+									<div class="hero-carousel-controls" role="group" aria-label="Photo controls">
+										<button type="button" data-carousel-previous aria-label="Previous photo">
+											<svg viewBox="0 0 24 24" aria-hidden="true">
+												<path d="m15 18-6-6 6-6" />
+											</svg>
+										</button>
+										<button type="button" data-carousel-next aria-label="Next photo">
+											<svg viewBox="0 0 24 24" aria-hidden="true">
+												<path d="m9 18 6-6-6-6" />
+											</svg>
+										</button>
+									</div>
+								)}
+							</div>
+							{heroImagePaths.length > 1 && (
+								<p class="hero-carousel-status" data-carousel-status aria-live="polite" aria-atomic="true">
+									Photo 1 of {heroImagePaths.length}
+								</p>
+							)}
+						</div>
 					)}
 				</div>
 			</div>
@@ -123,6 +172,141 @@ const keyInfo = data.keyInfo || {
 	<Footer />
 </Layout>
 
+<script>
+	const carousel = document.querySelector<HTMLElement>('[data-hero-carousel]');
+
+	if (carousel) {
+		const stage = carousel.querySelector<HTMLElement>('[data-carousel-stage]');
+		const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
+		const status = carousel.querySelector<HTMLElement>('[data-carousel-status]');
+		const previousButton = carousel.querySelector<HTMLButtonElement>('[data-carousel-previous]');
+		const nextButton = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]');
+
+		if (stage && status && previousButton && nextButton && slides.length > 1) {
+			let activeIndex = 0;
+			let pointerStart: { x: number; y: number } | undefined;
+			let isHovered = false;
+			let hasFocus = false;
+			let autoAdvanceTimer: number | undefined;
+
+			const stopAutoAdvance = () => {
+				if (autoAdvanceTimer !== undefined) {
+					window.clearTimeout(autoAdvanceTimer);
+					autoAdvanceTimer = undefined;
+				}
+			};
+
+			const scheduleAutoAdvance = () => {
+				stopAutoAdvance();
+				if (isHovered || hasFocus || document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					return;
+				}
+
+				autoAdvanceTimer = window.setTimeout(() => showSlide(activeIndex + 1), 10_000);
+			};
+
+			const showSlide = (index: number) => {
+				const previousIndex = activeIndex;
+				const nextIndex = (index + slides.length) % slides.length;
+				const direction = Math.sign(index - previousIndex) || 1;
+				const previousSlide = slides[previousIndex];
+				const nextSlide = slides[nextIndex];
+				const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+				slides.forEach((slide, slideIndex) => {
+					slide.getAnimations().forEach(animation => animation.cancel());
+					slide.hidden = slideIndex !== previousIndex;
+				});
+
+				if (reducedMotion) {
+					previousSlide.hidden = true;
+					nextSlide.hidden = false;
+				} else {
+					nextSlide.hidden = false;
+					const previousTilt = previousSlide.style.getPropertyValue('--photo-tilt') || '0deg';
+					const nextTilt = nextSlide.style.getPropertyValue('--photo-tilt') || '0deg';
+					const animationOptions: KeyframeAnimationOptions = {
+						duration: 420,
+						easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+					};
+
+					previousSlide.animate(
+						[
+							{ opacity: 1, transform: `translateX(0) rotate(${previousTilt})` },
+							{ opacity: 0, transform: `translateX(${-direction * 24}px) rotate(${previousTilt})` },
+						],
+						animationOptions,
+					).onfinish = () => {
+						previousSlide.hidden = true;
+					};
+					nextSlide.animate(
+						[
+							{ opacity: 0, transform: `translateX(${direction * 24}px) rotate(${nextTilt})` },
+							{ opacity: 1, transform: `translateX(0) rotate(${nextTilt})` },
+						],
+						animationOptions,
+					);
+				}
+
+				activeIndex = nextIndex;
+				status.textContent = `Photo ${activeIndex + 1} of ${slides.length}`;
+				scheduleAutoAdvance();
+			};
+
+			carousel.addEventListener('mouseenter', () => {
+				isHovered = true;
+				stopAutoAdvance();
+			});
+			carousel.addEventListener('mouseleave', () => {
+				isHovered = false;
+				scheduleAutoAdvance();
+			});
+			carousel.addEventListener('focusin', () => {
+				hasFocus = true;
+				stopAutoAdvance();
+			});
+			carousel.addEventListener('focusout', event => {
+				const nextTarget = event.relatedTarget instanceof Node ? event.relatedTarget : null;
+				if (!nextTarget || !carousel.contains(nextTarget)) {
+					hasFocus = false;
+					scheduleAutoAdvance();
+				}
+			});
+			document.addEventListener('visibilitychange', scheduleAutoAdvance);
+			previousButton.addEventListener('click', () => showSlide(activeIndex - 1));
+			nextButton.addEventListener('click', () => showSlide(activeIndex + 1));
+			carousel.addEventListener('keydown', event => {
+				if (event.key === 'ArrowLeft') {
+					event.preventDefault();
+					showSlide(activeIndex - 1);
+				} else if (event.key === 'ArrowRight') {
+					event.preventDefault();
+					showSlide(activeIndex + 1);
+				}
+			});
+			stage.addEventListener('pointerdown', event => {
+				pointerStart = { x: event.clientX, y: event.clientY };
+			});
+			stage.addEventListener('pointerup', event => {
+				if (!pointerStart) return;
+
+				const deltaX = event.clientX - pointerStart.x;
+				const deltaY = event.clientY - pointerStart.y;
+				pointerStart = undefined;
+
+				if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY)) {
+					showSlide(activeIndex + (deltaX < 0 ? 1 : -1));
+				}
+			});
+			stage.addEventListener('pointercancel', () => {
+				pointerStart = undefined;
+			});
+
+			scheduleAutoAdvance();
+		}
+	}
+</script>
+
 <style>
 	.sr-only {
 		position: absolute;
@@ -178,6 +362,18 @@ const keyInfo = data.keyInfo || {
 		max-width: 34rem;
 	}
 
+	.hero-carousel {
+		width: 100%;
+		min-width: 0;
+	}
+
+	.hero-carousel-stage {
+		position: relative;
+		display: grid;
+		aspect-ratio: 1.35;
+		touch-action: pan-y;
+	}
+
 	.festival-kicker,
 	.aside-kicker {
 		color: var(--primary);
@@ -209,20 +405,84 @@ const keyInfo = data.keyInfo || {
 	}
 
 	.hero-art {
+		grid-area: 1 / 1;
+		width: 100%;
+		height: 100%;
 		margin: 0;
-		aspect-ratio: 1.35;
 		overflow: hidden;
 		border-radius: var(--radius-xl);
 		box-shadow: 0 22px 50px var(--shadow-ambient-color);
-		transform: rotate(1.25deg);
+		transform: rotate(var(--photo-tilt, 0deg));
 	}
 
-	.hero-art img {
+	.hero-art[hidden] {
+		display: none;
+	}
+
+	.hero-art :global(img) {
 		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
 		object-position: center;
+	}
+
+	.hero-carousel-controls {
+		position: absolute;
+		z-index: 1;
+		inset-inline: 0.75rem;
+		top: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		transform: translateY(-50%);
+		pointer-events: none;
+	}
+
+	.hero-carousel-controls button {
+		display: grid;
+		width: 3rem;
+		height: 3rem;
+		place-items: center;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--surface-container-lowest) 94%, transparent);
+		color: var(--on-surface);
+		box-shadow: 0 8px 20px var(--shadow-ambient-color);
+		font: inherit;
+		cursor: pointer;
+		transition: background-color 160ms ease, color 160ms ease;
+		pointer-events: auto;
+	}
+
+	.hero-carousel-controls svg {
+		width: 1.5rem;
+		height: 1.5rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 2;
+	}
+
+	.hero-carousel-controls button:hover {
+		background: var(--inspire-accent-light);
+		color: var(--primary);
+	}
+
+	.hero-carousel-controls button:focus-visible,
+	.hero-carousel:focus-visible {
+		outline: 3px solid var(--primary);
+		outline-offset: 4px;
+	}
+
+	.hero-carousel-status {
+		margin: 0.75rem 0 0;
+		color: var(--on-surface-variant);
+		font-size: var(--label-sm);
+		font-weight: 700;
+		text-align: center;
 	}
 
 	.grid-2 {
@@ -392,9 +652,8 @@ const keyInfo = data.keyInfo || {
 			max-width: none;
 		}
 
-		.hero-art {
+		.hero-carousel-stage {
 			aspect-ratio: 1.2;
-			transform: none;
 		}
 
 		.key-info-list {
