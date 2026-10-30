@@ -138,6 +138,10 @@ const keyInfo = data.keyInfo || {
 
 	main {
 		padding-top: 100px;
+		--primary: #FD5317;
+		--primary-container: #ff8c63;
+		--on-primary: #171c1f;
+		--btn-primary-hover-shadow: rgba(253, 83, 23, 0.22);
 	}
 
 	.event-hero {
@@ -246,7 +250,7 @@ const keyInfo = data.keyInfo || {
 		font-weight: 700;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
-		color: color-mix(in srgb, var(--on-primary) 76%, transparent);
+		color: var(--on-primary);
 	}
 
 	.key-info-list dd {

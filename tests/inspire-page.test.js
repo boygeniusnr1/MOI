@@ -12,6 +12,11 @@ test('INSPIRE page uses its event image as the festival hero visual', () => {
 	assert.equal(event.images[0], '/event-images/inspire-2026/images/0.jpg');
 });
 
+test('INSPIRE page uses its own orange accent without changing the site palette', () => {
+	assert.match(page, /main\s*\{[^}]*--primary:\s*#FD5317/s);
+	assert.match(page, /--on-primary:\s*#171c1f/);
+});
+
 test('INSPIRE page keeps the event date, venue, cost, and action links easy to find', () => {
 	assert.match(page, /<dt>When<\/dt>/);
 	assert.match(page, /<dt>Where<\/dt>/);
