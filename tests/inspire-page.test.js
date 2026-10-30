@@ -12,6 +12,24 @@ test('INSPIRE page uses its event image as the festival hero visual', () => {
 	assert.equal(event.images[0], '/event-images/inspire-2026/images/0.jpg');
 });
 
+test('INSPIRE page uses its own orange accent without changing the site palette', () => {
+	assert.match(page, /main\s*\{[^}]*--primary:\s*#FD5317/s);
+	assert.match(page, /--on-primary:\s*#171c1f/);
+});
+
+test('INSPIRE page uses a light orange tint instead of the shared yellow for highlights', () => {
+	assert.match(page, /--inspire-accent-light:\s*#ffd4c5/);
+	assert.match(page, /var\(--inspire-accent-light\)/);
+	assert.doesNotMatch(page, /var\(--secondary\)/);
+	assert.match(page, /\.event-aside\s*\{[^}]*background:\s*var\(--surface-container-lowest\)/s);
+});
+
+test('INSPIRE page gives workshop days and section headings a stronger hierarchy', () => {
+	assert.match(page, /\.content-section:nth-child\(2\)\s*\{[^}]*grid-template-columns:\s*repeat\(2,/s);
+	assert.match(page, /\.content-section:nth-child\(2\)\s+:global\(strong\)\s*\{[^}]*font-size:\s*clamp\(/s);
+	assert.match(page, /\.workshop-highlights h2\s*\{[^}]*font-size:\s*clamp\(/s);
+});
+
 test('INSPIRE page keeps the event date, venue, cost, and action links easy to find', () => {
 	assert.match(page, /<dt>When<\/dt>/);
 	assert.match(page, /<dt>Where<\/dt>/);
