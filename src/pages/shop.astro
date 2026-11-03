@@ -50,7 +50,19 @@ const canceled = Astro.url.searchParams.get('canceled');
 									<div class="product-purchase-row">
 										<div class="quantity-stepper" role="group" aria-label={`Quantity for ${data.name}`}>
 											<button type="button" class="quantity-stepper-button" data-quantity-action="decrease" data-id={data.id} aria-label={`Decrease ${data.name} quantity`}>−</button>
-											<output class="quantity-stepper-value" data-quantity-value data-id={data.id} aria-live="polite" aria-atomic="true" aria-label="1">01</output>
+											<input
+												class="quantity-stepper-value"
+												data-quantity-value
+												data-id={data.id}
+												type="text"
+												inputmode="numeric"
+												pattern="[0-9]*"
+												min="1"
+												value="01"
+												aria-live="polite"
+												aria-atomic="true"
+												aria-label="1"
+											/>
 											<button type="button" class="quantity-stepper-button" data-quantity-action="increase" data-id={data.id} aria-label={`Increase ${data.name} quantity`}>+</button>
 										</div>
 										<button 
@@ -137,7 +149,18 @@ const canceled = Astro.url.searchParams.get('canceled');
 							<div class="product-purchase-row">
 								<div class="quantity-stepper" id="modal-quantity-stepper" role="group" aria-label="Product quantity">
 									<button type="button" class="quantity-stepper-button" data-quantity-action="decrease" aria-label="Decrease product quantity">−</button>
-									<output class="quantity-stepper-value" id="modal-quantity-value" aria-live="polite" aria-atomic="true" aria-label="1">01</output>
+									<input
+										class="quantity-stepper-value"
+										id="modal-quantity-value"
+										type="text"
+										inputmode="numeric"
+										pattern="[0-9]*"
+										min="1"
+										value="01"
+										aria-live="polite"
+										aria-atomic="true"
+										aria-label="1"
+									/>
 									<button type="button" class="quantity-stepper-button" data-quantity-action="increase" aria-label="Increase product quantity">+</button>
 								</div>
 								<button id="modal-add-to-cart-btn" class="btn-primary">Add to Cart</button>
@@ -196,7 +219,7 @@ const canceled = Astro.url.searchParams.get('canceled');
 	const modalName = document.getElementById('modal-product-name');
 	const modalPrice = document.getElementById('modal-product-price');
 	const modalDesc = document.getElementById('modal-product-description');
-	const modalQtyValue = document.getElementById('modal-quantity-value') as HTMLOutputElement;
+	const modalQtyValue = document.getElementById('modal-quantity-value') as HTMLInputElement;
 	const modalQuantityStepper = document.getElementById('modal-quantity-stepper');
 	const modalAddBtn = document.getElementById('modal-add-to-cart-btn') as HTMLButtonElement;
 
@@ -286,9 +309,8 @@ const canceled = Astro.url.searchParams.get('canceled');
 		modalName.textContent = product.name;
 		modalPrice.textContent = `$${product.price.toFixed(2)}`;
 		modalDesc.textContent = product.description;
-		modalQtyValue.textContent = '01';
+		setQuantityValue(modalQtyValue, 1);
 		modalQtyValue.dataset.id = productId;
-		modalQtyValue.setAttribute('aria-label', '1');
 		modalQuantityStepper.setAttribute('aria-label', `Quantity for ${product.name}`);
 		modalQuantityStepper.querySelectorAll<HTMLButtonElement>('.quantity-stepper-button').forEach(button => {
 			button.dataset.id = productId;
@@ -408,6 +430,26 @@ const canceled = Astro.url.searchParams.get('canceled');
 	const checkoutCloseButtons = checkoutModal?.querySelectorAll<HTMLElement>('[data-checkout-close]');
 	const pageScrollLock = () => { document.body.style.overflow = checkoutModal?.classList.contains('active') ? 'hidden' : ''; };
 
+	const formatQuantityValue = (quantity: number) => Math.max(1, quantity || 1);
+	const getQuantityFromElement = (element: HTMLInputElement | HTMLOutputElement) => {
+		const rawValue = element instanceof HTMLInputElement ? element.value : element.textContent || '1';
+		const parsedValue = Number.parseInt(rawValue, 10);
+		if (!Number.isFinite(parsedValue) || parsedValue < 1) {
+			return 1;
+		}
+		return parsedValue;
+	};
+	const setQuantityValue = (element: HTMLInputElement | HTMLOutputElement, value: number) => {
+		const safeValue = formatQuantityValue(value);
+		const formattedValue = String(safeValue).padStart(2, '0');
+		if (element instanceof HTMLInputElement) {
+			element.value = formattedValue;
+		} else {
+			element.textContent = formattedValue;
+		}
+		element.setAttribute('aria-label', String(safeValue));
+	};
+
 	const closeCheckoutModal = () => {
 		if (!checkoutModal) return;
 		checkoutModal.classList.remove('active');
@@ -441,7 +483,17 @@ const canceled = Astro.url.searchParams.get('canceled');
 					</div>
 					<div class="cart-quantity-stepper" role="group" aria-label="Quantity for ${item.name}">
 						<button class="cart-quantity-button" type="button" data-cart-action="decrease" data-id="${item.id}" aria-label="${item.quantity === 1 ? `Remove ${item.name} from cart` : `Decrease ${item.name} quantity`}">−</button>
-						<output class="cart-quantity-value" aria-live="polite" aria-atomic="true" aria-label="${item.quantity}">${String(item.quantity).padStart(2, '0')}</output>
+						<input
+							class="cart-quantity-value"
+							type="text"
+							inputmode="numeric"
+							pattern="[0-9]*"
+							min="1"
+							value="${String(item.quantity).padStart(2, '0')}"
+							aria-live="polite"
+							aria-atomic="true"
+							aria-label="${item.quantity}"
+						/>
 						<button class="cart-quantity-button" type="button" data-cart-action="increase" data-id="${item.id}" aria-label="Increase ${item.name} quantity">+</button>
 					</div>
 				</div>
@@ -449,6 +501,18 @@ const canceled = Astro.url.searchParams.get('canceled');
 		}).join('');
 
 		cartTotalPrice.textContent = `$${total.toFixed(2)}`;
+
+		cartItemsContainer.querySelectorAll<HTMLInputElement>('.cart-quantity-value').forEach((valueInput) => {
+			valueInput.addEventListener('change', () => {
+				const id = valueInput.closest('.cart-item')?.querySelector<HTMLButtonElement>('.cart-quantity-button')?.dataset.id;
+				if (!id) return;
+				const nextQuantity = getQuantityFromElement(valueInput);
+				cartItems.set({
+					...cartItems.get(),
+					[id]: { ...cartItems.get()[id], quantity: nextQuantity },
+				});
+			});
+		});
 
 		cartItemsContainer.querySelectorAll<HTMLButtonElement>('.cart-quantity-button').forEach(button => {
 			button.addEventListener('click', () => {
@@ -491,16 +555,22 @@ const canceled = Astro.url.searchParams.get('canceled');
 			const productId = button.dataset.id;
 			if (!productId) return;
 
-			const quantityValue = button.closest('.quantity-stepper')?.querySelector<HTMLOutputElement>('.quantity-stepper-value');
+			const quantityValue = button.closest('.quantity-stepper')?.querySelector<HTMLInputElement>('.quantity-stepper-value');
 			if (!quantityValue) return;
 
-			const currentQuantity = Number.parseInt(quantityValue.textContent || '1', 10) || 1;
+			const currentQuantity = getQuantityFromElement(quantityValue);
 			const nextQuantity = button.dataset.quantityAction === 'increase'
 				? Math.min(currentQuantity + 1, Number.MAX_SAFE_INTEGER)
 				: Math.max(1, currentQuantity - 1);
 
-			quantityValue.textContent = String(nextQuantity).padStart(2, '0');
-			quantityValue.setAttribute('aria-label', String(nextQuantity));
+			setQuantityValue(quantityValue, nextQuantity);
+		});
+	});
+
+	document.querySelectorAll<HTMLInputElement>('.quantity-stepper-value').forEach((quantityInput) => {
+		quantityInput.addEventListener('change', () => {
+			const nextQuantity = getQuantityFromElement(quantityInput);
+			setQuantityValue(quantityInput, nextQuantity);
 		});
 	});
 
@@ -510,13 +580,12 @@ const canceled = Astro.url.searchParams.get('canceled');
 			const id = target.dataset.id!;
 			const name = target.dataset.name!;
 			const price = parseFloat(target.dataset.price!);
-			const quantityValue = target.closest('.product-card')?.querySelector<HTMLOutputElement>('.quantity-stepper-value');
-			const quantity = Number.parseInt(quantityValue?.textContent || '1', 10) || 1;
+			const quantityValue = target.closest('.product-card')?.querySelector<HTMLInputElement>('.quantity-stepper-value');
+			const quantity = quantityValue ? getQuantityFromElement(quantityValue) : 1;
 
 			addToCart({ id, name, price }, quantity);
 			if (quantityValue) {
-				quantityValue.textContent = '01';
-				quantityValue.setAttribute('aria-label', '1');
+				setQuantityValue(quantityValue, 1);
 			}
 		});
 	});
@@ -750,13 +819,25 @@ const canceled = Astro.url.searchParams.get('canceled');
 	}
 
 	.quantity-stepper-value {
-		min-width: 1.5rem;
+		min-width: 2.5rem;
+		max-width: 4rem;
+		padding: 0;
+		border: 0;
+		background: transparent;
 		color: var(--on-surface);
 		font-family: 'Plus Jakarta Sans', sans-serif;
 		font-size: var(--label-md);
 		font-variant-numeric: tabular-nums;
 		font-weight: 700;
 		text-align: center;
+		appearance: textfield;
+		-moz-appearance: textfield;
+	}
+
+	.quantity-stepper-value::-webkit-outer-spin-button,
+	.quantity-stepper-value::-webkit-inner-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
 	}
 
 	.product-purchase-row .add-to-cart-btn {
@@ -872,13 +953,25 @@ const canceled = Astro.url.searchParams.get('canceled');
 	}
 
 	:global(.cart-quantity-value) {
-		min-width: 1.5rem;
+		min-width: 2.5rem;
+		max-width: 4rem;
+		padding: 0;
+		border: 0;
+		background: transparent;
 		color: var(--on-surface);
 		font-family: 'Plus Jakarta Sans', sans-serif;
 		font-size: var(--label-md);
 		font-variant-numeric: tabular-nums;
 		font-weight: 700;
 		text-align: center;
+		appearance: textfield;
+		-moz-appearance: textfield;
+	}
+
+	:global(.cart-quantity-value::-webkit-outer-spin-button),
+	:global(.cart-quantity-value::-webkit-inner-spin-button) {
+		-webkit-appearance: none;
+		margin: 0;
 	}
 
 	:global(.cart-item-info .label-md) {
