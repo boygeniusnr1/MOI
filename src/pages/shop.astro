@@ -107,7 +107,11 @@ const canceled = Astro.url.searchParams.get('canceled');
 		<div id="product-modal" class="modal" aria-hidden="true">
 			<div class="modal-overlay"></div>
 			<div class="modal-container surface-container-lowest shadow-ambient">
-				<button class="modal-close" aria-label="Close modal">&times;</button>
+				<button class="modal-close" aria-label="Close modal" type="button">
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M6 6L18 18M18 6L6 18" />
+					</svg>
+				</button>
 				<div class="modal-content">
 					<div class="modal-gallery">
 						<div class="main-image-container" id="modal-image-container">
@@ -154,7 +158,11 @@ const canceled = Astro.url.searchParams.get('canceled');
 						<span class="label-md">Secure checkout</span>
 						<h2 id="checkout-modal-title" class="headline-lg">Complete your order</h2>
 					</div>
-					<button class="checkout-modal-close" type="button" aria-label="Close checkout" data-checkout-close>&times;</button>
+					<button class="checkout-modal-close" type="button" aria-label="Close checkout" data-checkout-close>
+						<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+							<path d="M6 6L18 18M18 6L6 18" />
+						</svg>
+					</button>
 				</div>
 				<div id="stripe-checkout-container" class="stripe-checkout-container">
 					<div id="stripe-checkout"></div>
@@ -1133,6 +1141,17 @@ const canceled = Astro.url.searchParams.get('canceled');
 		line-height: 1;
 		cursor: pointer;
 		transition: transform 0.2s ease, background-color 0.2s ease;
+	}
+
+	.checkout-modal-close svg,
+	.modal-close svg {
+		display: block;
+		width: 1.25rem;
+		height: 1.25rem;
+		stroke: currentColor;
+		stroke-width: 2.2;
+		stroke-linecap: round;
+		fill: none;
 	}
 
 	.checkout-modal-close:hover {
