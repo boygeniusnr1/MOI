@@ -40,6 +40,7 @@ export default config({
         id: fields.text({ label: 'Product ID (must match Stripe)' }),
         name: fields.text({ label: 'Display Name' }),
         price: fields.number({ label: 'Price (NZD)' }),
+        displayOrder: fields.number({ label: 'Display order' }),
         description: fields.text({ label: 'Description', multiline: true }),
         shippingExempt: fields.checkbox({
           label: 'Shipping exempt',

@@ -1,0 +1,9 @@
+{
+  "id": "aquabots-regional-team-entry",
+  "name": "Aquabots Regional Team Entry",
+  "price": 20,
+  "displayOrder": 1,
+  "description": "Regional entry fee for teams reusing NZAquabots kits. Teams with a new kit enter for free.",
+  "shippingExempt": true,
+  "images": ["/product-images/Team-1-thumbs-UP.jpg"]
+}

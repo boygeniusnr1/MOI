@@ -1,0 +1,8 @@
+{
+  "id": "tether-15m-cate-cable",
+  "name": "Tether (15m catE cable)",
+  "price": 39,
+  "displayOrder": 4,
+  "description": "A 15-metre replacement CatE tether cable for NZAquabots.",
+  "images": ["/product-images/Tether-cable.jpg"]
+}

@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
 import { getEntry } from 'astro:content';
 
-const products = await getCollection('products');
+const products = (await getCollection('products')).sort((a, b) => a.data.displayOrder - b.data.displayOrder);
 const site = await getEntry('site', 'site');
 const content = site?.data.shop;
 

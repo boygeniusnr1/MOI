@@ -1,0 +1,8 @@
+{
+  "id": "replacement-motor",
+  "name": "Replacement Single Motor Set",
+  "price": 33,
+  "displayOrder": 3,
+  "description": "One replacement motor with propeller shaft, propeller, film case, lock nuts, and wax.",
+  "images": ["/product-images/Replacement-single-motor-set.jpg"]
+}
