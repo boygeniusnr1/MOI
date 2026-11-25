@@ -208,6 +208,12 @@ const aquabotsResources = defineCollection({
       name: z.string(),
       email: z.string(),
       linkLabel: z.string(),
+      buildDay: z.object({
+        title: z.string(),
+        name: z.string(),
+        email: z.string(),
+        linkLabel: z.string(),
+      }).optional(),
     }),
   }),
 });

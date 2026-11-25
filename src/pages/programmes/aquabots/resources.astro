@@ -181,6 +181,14 @@ if (!data.contact.email.includes('@')) {
 					<p class="contact-name">{data.contact.name}</p>
 					<a class="btn-primary" href={`mailto:${data.contact.email}`}>{data.contact.linkLabel}</a>
 					<a class="contact-email" href={`mailto:${data.contact.email}`}>{data.contact.email}</a>
+					{data.contact.buildDay && (
+						<div class="build-day-contact">
+							<p class="contact-name">{data.contact.buildDay.title}</p>
+							<p>{data.contact.buildDay.name}</p>
+							<a class="btn-secondary" href={`mailto:${data.contact.buildDay.email}`}>{data.contact.buildDay.linkLabel}</a>
+							<a class="contact-email" href={`mailto:${data.contact.buildDay.email}`}>{data.contact.buildDay.email}</a>
+						</div>
+					)}
 				</div>
 			</div>
 		</section>
@@ -506,6 +514,15 @@ if (!data.contact.email.includes('@')) {
 	.contact-email {
 		color: var(--resources-accent);
 		text-underline-offset: 0.2em;
+	}
+
+	.build-day-contact {
+		display: grid;
+		justify-items: start;
+		gap: 0.65rem;
+		margin-top: 1.25rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--divider-subtle);
 	}
 
 	:global(.resources-page a:focus-visible) {
