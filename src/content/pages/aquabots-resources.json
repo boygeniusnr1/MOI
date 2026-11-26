@@ -5,7 +5,7 @@
   "indexTitle": "In this guide",
   "eventSection": {
     "title": "Event dates and locations",
-    "description": "Find your regional competition and the 2026 National event. Regional dates and venues will be added as they are confirmed.",
+    "description": "Find your regional competition and the National events. Dates marked “to be confirmed” are still being locked in with venues and will be updated.",
     "eventLabel": "Event",
     "dateLabel": "Date",
     "locationLabel": "Location",
@@ -13,23 +13,23 @@
     "events": [
       {
         "title": "Northland regional competition",
-        "date": "To be confirmed",
-        "location": "Northland (venue to be confirmed)"
+        "date": "15 October 2027 (to be confirmed)",
+        "location": "Whangarei Aquatic Centre"
       },
       {
         "title": "Auckland regional competition",
-        "date": "To be confirmed",
-        "location": "Auckland (venue to be confirmed)"
+        "date": "17 October 2027 (to be confirmed)",
+        "location": "Westwave Aquatic Centre"
       },
       {
         "title": "Rotorua regional competition",
-        "date": "To be confirmed",
-        "location": "Rotorua (venue to be confirmed)"
+        "date": "11 September 2027 (to be confirmed)",
+        "location": "Rotorua Aquatic Centre"
       },
       {
         "title": "Whakatane regional competition",
-        "date": "To be confirmed",
-        "location": "Whakatane (venue to be confirmed)"
+        "date": "12 September 2027",
+        "location": "Whakatane Aquatic Centre"
       },
       {
         "title": "Gisborne regional competition",
@@ -38,28 +38,28 @@
       },
       {
         "title": "Masterton regional competition",
-        "date": "To be confirmed",
-        "location": "Masterton (venue to be confirmed)"
+        "date": "29 August 2027",
+        "location": "Trust House Pool"
       },
       {
         "title": "Wellington regional competition",
-        "date": "To be confirmed",
-        "location": "Wellington (venue to be confirmed)"
+        "date": "31 August 2027",
+        "location": "Wellington Regional Aquatic Centre"
       },
       {
         "title": "Nelson regional competition",
-        "date": "To be confirmed",
-        "location": "Nelson (venue to be confirmed)"
+        "date": "30–31 October 2027",
+        "location": "Richmond Aquatics, Richmond"
       },
       {
         "title": "Marlborough regional competition",
-        "date": "To be confirmed",
-        "location": "Marlborough (venue to be confirmed)"
+        "date": "15 October 2027",
+        "location": "Stadium 2000, Blenheim"
       },
       {
         "title": "Christchurch regional competition",
-        "date": "To be confirmed",
-        "location": "Christchurch (venue to be confirmed)"
+        "date": "19 September 2027 (to be confirmed)",
+        "location": "Jellie Park Recreation Centre"
       },
       {
         "title": "2026 NZAquaBots Nationals",
@@ -67,6 +67,11 @@
         "location": "Stadium 2000, Marlborough",
         "linkLabel": "Register for Nationals",
         "url": "https://www.eventbrite.co.nz/e/nzaquabots-2026-nationals-tickets-1996778491219"
+      },
+      {
+        "title": "2027 NZAquaBots Nationals",
+        "date": "28 November 2027",
+        "location": "Auckland: Westwave Aquatic Centre or AUT (venue to be confirmed)"
       }
     ]
   },

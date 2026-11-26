@@ -2,6 +2,18 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+
+const tbc = ' (to be confirmed)';
+const competitionDates = [
+	{ region: 'Rotorua', date: '29 May 2027', location: 'BC Chapman' },
+	{ region: 'Nelson/Tasman', date: '13 June 2027' + tbc, location: 'Nelson Intermediate' },
+	{ region: 'Auckland', date: '19 June 2027' + tbc, location: 'Sunnyhills Primary' },
+	{ region: 'Wellington', date: '20 June 2027', location: 'Victoria University of Wellington' },
+	{ region: 'Christchurch', date: '20 June 2027', location: 'Redcliffs School' },
+	{ region: 'Northland', date: '30 June 2027', location: 'Hurupaki Primary' },
+	{ region: 'Online', date: '24 September 2027', location: 'Online' },
+	{ region: 'Nationals', date: 'Date to be confirmed', location: 'Victoria University of Wellington' },
+];
 ---
 
 <Layout title="Robocup Jr | Ministry of Inspiration">
@@ -53,6 +65,33 @@ import Footer from '../../components/Footer.astro';
 							<a href="/contact" class="btn-secondary">Technical Support</a>
 						</div>
 					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="competition-dates" id="competition-dates" aria-labelledby="competition-dates-title">
+			<div class="container">
+				<h2 class="display-md" id="competition-dates-title">Competition dates 2027</h2>
+				<p class="body-md dates-intro">Find your regional Robocup Jr competition. Dates marked “to be confirmed” are still being locked in and will be updated.</p>
+				<div class="dates-table-wrap">
+					<table class="dates-table">
+						<thead>
+							<tr>
+								<th scope="col">Region</th>
+								<th scope="col">Date</th>
+								<th scope="col">Location</th>
+							</tr>
+						</thead>
+						<tbody>
+							{competitionDates.map(item => (
+								<tr>
+									<th scope="row">{item.region}</th>
+									<td data-label="Date">{item.date}</td>
+									<td data-label="Location">{item.location}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
 				</div>
 			</div>
 		</section>
@@ -174,6 +213,51 @@ import Footer from '../../components/Footer.astro';
 		gap: 1rem;
 	}
 
+	.competition-dates {
+		padding: 8rem 0 0;
+	}
+
+	.competition-dates h2 {
+		text-align: center;
+		margin-bottom: 1.5rem;
+	}
+
+	.dates-intro {
+		text-align: center;
+		color: var(--on-surface-variant);
+		margin: 0 auto 3rem;
+		max-width: 40rem;
+	}
+
+	.dates-table-wrap {
+		overflow-x: auto;
+	}
+
+	.dates-table {
+		width: 100%;
+		border-collapse: collapse;
+		text-align: left;
+	}
+
+	.dates-table thead th {
+		color: var(--primary);
+		padding: 0 1.5rem 1rem;
+		border-bottom: 0.5px solid rgba(64, 72, 76, 0.2);
+	}
+
+	.dates-table tbody th,
+	.dates-table tbody td {
+		padding: 1.25rem 1.5rem;
+		border-bottom: 0.5px solid rgba(64, 72, 76, 0.1);
+		color: var(--on-surface-variant);
+		font-weight: 400;
+	}
+
+	.dates-table tbody th {
+		color: var(--on-surface);
+		font-weight: 600;
+	}
+
 	.disciplines {
 		padding: 8rem 0;
 	}
@@ -210,6 +294,41 @@ import Footer from '../../components/Footer.astro';
 		.programme-meta {
 			grid-template-columns: 1fr;
 			gap: 1.5rem;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.dates-table thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+		}
+
+		.dates-table,
+		.dates-table tbody,
+		.dates-table tr,
+		.dates-table th,
+		.dates-table td {
+			display: block;
+		}
+
+		.dates-table tbody tr {
+			padding: 1rem 0;
+			border-bottom: 0.5px solid rgba(64, 72, 76, 0.1);
+		}
+
+		.dates-table tbody th,
+		.dates-table tbody td {
+			padding: 0.25rem 0;
+			border-bottom: none;
+		}
+
+		.dates-table tbody td[data-label]::before {
+			content: attr(data-label) ': ';
+			font-weight: 600;
+			color: var(--on-surface);
 		}
 	}
 </style>
