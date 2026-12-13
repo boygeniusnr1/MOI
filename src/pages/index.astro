@@ -105,9 +105,16 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 						</div>
 					</div>
 					<div class="hubs-visual surface-container-low">
-						<!-- Placeholder for a map or illustrative graphic -->
 						<div class="map-placeholder">
-							<div class="dot" style="top: 60%; left: 45%;"></div>
+							<div class="location-copy">
+								<span class="label-md">Nelson, Aotearoa</span>
+								<strong>41°16'S</strong>
+								<span>173°17'E</span>
+							</div>
+							<div class="location-marker" aria-hidden="true">
+								<span></span>
+							</div>
+							<p class="location-caption body-sm">Regional reach across New Zealand</p>
 						</div>
 					</div>
 				</div>
@@ -461,18 +468,100 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 	.map-placeholder {
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(135deg, rgba(15, 106, 137, 0.08), rgba(255, 217, 61, 0.08));
+		overflow: hidden;
+		background:
+			radial-gradient(circle at 72% 34%, rgba(255, 217, 61, 0.32) 0 8%, transparent 8.5%),
+			linear-gradient(145deg, rgba(15, 106, 137, 0.12), rgba(255, 255, 255, 0.1)),
+			var(--surface-container-low);
 		border-radius: var(--radius-xl);
 		opacity: 1;
 	}
 
-	.dot {
+	.location-copy {
 		position: absolute;
-		width: 12px;
-		height: 12px;
-		background-color: var(--primary);
+		top: 3rem;
+		left: 3rem;
+		display: grid;
+		gap: 0.15rem;
+		color: var(--on-surface);
+	}
+
+	.location-copy .label-md {
+		margin-bottom: 0.35rem;
+		color: var(--primary);
+	}
+
+	.location-copy strong {
+		font-family: 'Plus Jakarta Sans', sans-serif;
+		font-size: clamp(2.5rem, 5vw, 4.5rem);
+		line-height: 0.95;
+		letter-spacing: -0.04em;
+	}
+
+	.location-copy span:last-child {
+		font-family: 'Plus Jakarta Sans', sans-serif;
+		font-size: 1.1rem;
+		font-weight: 700;
+		color: var(--on-surface-variant);
+	}
+
+	.location-marker {
+		position: absolute;
+		right: 24%;
+		bottom: 24%;
+		width: 6.5rem;
+		height: 6.5rem;
+		display: grid;
+		place-items: center;
+		border: 1px solid rgba(15, 106, 137, 0.24);
 		border-radius: 50%;
-		box-shadow: 0 0 0 8px rgba(0, 103, 130, 0.1);
+	}
+
+	.location-marker::before,
+	.location-marker::after {
+		content: '';
+		position: absolute;
+		inset: 1rem;
+		border: 1px solid rgba(15, 106, 137, 0.18);
+		border-radius: 50%;
+	}
+
+	.location-marker::after {
+		inset: 2.15rem;
+	}
+
+	.location-marker span {
+		width: 0.7rem;
+		height: 0.7rem;
+		border-radius: 50%;
+		background: var(--primary);
+		box-shadow: 0 0 0 8px rgba(15, 106, 137, 0.12);
+	}
+
+	.location-caption {
+		position: absolute;
+		right: 2rem;
+		bottom: 1.5rem;
+		max-width: 11rem;
+		text-align: right;
+		color: var(--on-surface-variant);
+	}
+
+	@media (max-width: 768px) {
+		.location-copy {
+			top: 2rem;
+			left: 2rem;
+		}
+
+		.location-marker {
+			right: 15%;
+			bottom: 21%;
+		}
+
+		.location-caption {
+			right: 1.25rem;
+			bottom: 1rem;
+		}
 	}
 
 	.sponsors {

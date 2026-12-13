@@ -459,6 +459,12 @@ export default config({
           name: fields.text({ label: 'Contact Name' }),
           email: fields.text({ label: 'Contact Email' }),
           linkLabel: fields.text({ label: 'Contact Link Label' }),
+          buildDay: fields.object({
+            title: fields.text({ label: 'Build Day Title' }),
+            name: fields.text({ label: 'Build Day Contact Name' }),
+            email: fields.text({ label: 'Build Day Contact Email' }),
+            linkLabel: fields.text({ label: 'Build Day Link Label' }),
+          }, { label: 'Build Day Contact' }),
         }, { label: 'Contact Details' }),
       },
     }),

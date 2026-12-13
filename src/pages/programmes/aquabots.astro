@@ -34,7 +34,7 @@ const { data } = entry;
 							<h2 class={index === 0 ? 'display-sm' : 'headline-lg'}>{section.title}</h2>
 						</div>
 						<div class="content-copy">
-							{section.content.split('\n\n').filter(Boolean).map(paragraph => {
+							{(section.content || '').split('\n\n').filter(Boolean).map(paragraph => {
 								const linkIndex = section.linkText && section.linkUrl
 									? paragraph.indexOf(section.linkText)
 									: -1;
