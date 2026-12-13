@@ -3,7 +3,8 @@
   "description": "Weekly hands-on learning sessions covering all aspects of STEAMS.",
   "category": "Education",
   "link": "/programmes/steams",
-  "heroTitle": "The STEAMS School Day",
+  "images": [],
+  "heroTitle": "STEAMS School Day",
   "heroSubtitle": "MOI doesn’t just teach STEAMS—we ignite it. STEAMS School’s one-day-a-week programme is immersive, hands-on, and future-focused, empowering tamariki and rangatahi to think like engineers, experiment like scientists, and create like innovators.",
   "philosophy": {
     "title": "The MOI Effect",
@@ -79,19 +80,21 @@
   "schedule": "Classes run from 9-2:45, with Little STEAMerS from 9-11:45.",
   "registrationLinks": [
     {
-      "label": "Register for Term 1 NELSON/RICHMOND 2026",
-      "url": "https://events.humanitix.com/steams-school-nelson-term-2-2026"
+      "label": "Register for Term 1 2027 Nelson/Richmond",
+      "url": "https://events.humanitix.com/steams-school-nelson-term-1-2027"
     },
     {
-      "label": "Register for Term 1 BLENHEIM 2026",
-      "url": "https://events.humanitix.com/steams-school-blenheim-term-2-2026"
+      "label": "Register for Term 1 2027 Blenheim",
+      "url": "https://events.humanitix.com/steams-school-blenheim-term-1-2027"
     }
   ],
-  "cost": "Fees are charged per term. The cost is $73 per day (incl. GST), or $30 per day (incl. GST) for Little STEAMerS. A limited number of partial scholarships are available and reviewed each term. Students begin with a three-week paid trial (attended consecutively). If it’s a good fit for both whānau and teacher, enrolment continues for the remainder of the term.",
+  "cost": "Fees are charged per term. The cost is $73 per day (incl. GST), or $30 per day (incl. GST) for Little STEAMerS. A limited number of partial scholarships are available and reviewed each term (scholarships not given for Little STEAMerS). Students begin with a three-week paid trial (attended consecutively). If it’s a good fit for both whānau and teacher, enrolment continues for the remainder of the term.",
   "faqs": [
     {
       "question": "Will my child’s school mind if they miss a day each week?",
       "answer": "You’ll need to let your child’s school know they’ll be attending STEAMS School one day per week. So far, this hasn’t been an issue—many schools across the region actively support student participation in the programme."
     }
-  ]
+  ],
+  "sections": [],
+  "highlights": []
 }
