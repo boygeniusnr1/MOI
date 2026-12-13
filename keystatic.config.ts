@@ -95,6 +95,44 @@ export default config({
         ),
         heroTitle: fields.text({ label: 'Hero Title (optional)' }),
         heroSubtitle: fields.text({ label: 'Hero Subtitle (optional)', multiline: true }),
+        pageContent: fields.object({
+          overview: fields.object({
+            title: fields.text({ label: 'Overview Title' }),
+            paragraphs: fields.array(fields.text({ label: 'Paragraph', multiline: true }), {
+              label: 'Overview Paragraphs',
+              itemLabel: props => props.value || 'Paragraph',
+            }),
+            facts: fields.array(
+              fields.object({
+                label: fields.text({ label: 'Fact Label' }),
+                value: fields.text({ label: 'Fact Value' }),
+              }),
+              { label: 'Key Facts', itemLabel: props => props.fields.label.value }
+            ),
+          }, { label: 'Overview Section' }),
+          registrationCard: fields.object({
+            title: fields.text({ label: 'Card Title' }),
+            description: fields.text({ label: 'Card Description', multiline: true }),
+            imageAlt: fields.text({ label: 'Image Description' }),
+            links: fields.array(
+              fields.object({
+                label: fields.text({ label: 'Button Label' }),
+                url: fields.text({ label: 'Button URL' }),
+              }),
+              { label: 'Card Buttons', itemLabel: props => props.fields.label.value }
+            ),
+          }, { label: 'Registration Card' }),
+          competitionCategories: fields.object({
+            title: fields.text({ label: 'Categories Heading' }),
+            items: fields.array(
+              fields.object({
+                title: fields.text({ label: 'Category Title' }),
+                description: fields.text({ label: 'Category Description', multiline: true }),
+              }),
+              { label: 'Categories', itemLabel: props => props.fields.title.value }
+            ),
+          }, { label: 'Competition Categories' }),
+        }, { label: 'RoboCup Jr Page Content' }),
         philosophy: fields.object({
           title: fields.text({ label: 'Title' }),
           text: fields.text({ label: 'Text', multiline: true }),

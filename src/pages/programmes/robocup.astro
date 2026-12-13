@@ -2,61 +2,73 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('programmes', 'robocup');
+if (!entry) {
+	return Astro.redirect('/404');
+}
+
+const { data } = entry;
+const pageContent = data.pageContent;
+const heroTitleWords = (data.heroTitle || data.title || 'Robocup Jr').split(' ');
+const heroTitleAccent = heroTitleWords.pop() || 'Jr';
+const heroTitlePrefix = heroTitleWords.join(' ');
 ---
 
-<Layout title="Robocup Jr | Ministry of Inspiration">
+<Layout title={`${data.title || 'Robocup Jr'} | Ministry of Inspiration`}>
 	<Header />
 	<main>
 		<section class="programme-hero">
 			<div class="container">
 				<nav class="breadcrumb label-sm">
-					<a href="/programmes">Programmes</a> / Robocup Jr
+					<a href="/programmes">Programmes</a> / {data.title || 'Robocup Jr'}
 				</nav>
-				<h1 class="display-lg">Robocup <span class="highlight">Jr</span></h1>
-				<p class="body-lg">Empowering the next generation of roboticists in Nelson and beyond.</p>
+				<h1 class="display-lg">{heroTitlePrefix && `${heroTitlePrefix} `}<span class="highlight">{heroTitleAccent}</span></h1>
+				<p class="body-lg">{data.heroSubtitle || data.description}</p>
 			</div>
 		</section>
 
 		<section class="programme-details surface-container-low">
 			<div class="container grid-2">
 				<div class="content">
-					<h2 class="display-sm">Robotics & Coding</h2>
-					<p class="body-md">
-						Robocup Jr is a project-oriented educational initiative that sponsors local, regional, and international robotic events for young students.
-					</p>
-					<p class="body-md">
-						Students can compete in three main categories: Search and Rescue, Soccer, and Theatre (OnStage). Each category challenges students to design, build, and program autonomous robots to complete specific tasks or performances.
-					</p>
+					<h2 class="display-sm">{pageContent?.overview.title || 'Robotics & Coding'}</h2>
+					{(pageContent?.overview.paragraphs || [
+						'Robocup Jr is a project-oriented educational initiative that sponsors local, regional, and international robotic events for young students.',
+						'Students can compete in three main categories: Search and Rescue, Soccer, and Theatre (OnStage). Each category challenges students to design, build, and program autonomous robots to complete specific tasks or performances.',
+					]).map(paragraph => <p class="body-md">{paragraph}</p>)}
 					
 					<div class="programme-meta">
-						<div class="meta-item">
-							<span class="label-md">Ages</span>
-							<span class="body-md">Ages 8 - 19</span>
-						</div>
-						<div class="meta-item">
-							<span class="label-md">Categories</span>
-							<span class="body-md">Rescue, Soccer, Theatre</span>
-						</div>
-						<div class="meta-item">
-							<span class="label-md">Focus</span>
-							<span class="body-md">Autonomous Robotics</span>
-						</div>
+						{(pageContent?.overview.facts || [
+							{ label: 'Ages', value: 'Ages 8 - 19' },
+							{ label: 'Categories', value: 'Rescue, Soccer, Theatre' },
+							{ label: 'Focus', value: 'Autonomous Robotics' },
+						]).map(fact => (
+							<div class="meta-item">
+								<span class="label-md">{fact.label}</span>
+								<span class="body-md">{fact.value}</span>
+							</div>
+						))}
 					</div>
 				</div>
 				<div class="visual-card surface-container-lowest shadow-ambient">
 					<img
 						class="programme-image"
 						src="/product-images/Team-1-thumbs-UP.jpg"
-						alt="Students at a Ministry of Inspiration learning programme"
+						alt={pageContent?.registrationCard.imageAlt || 'Students at a Ministry of Inspiration learning programme'}
 						loading="lazy"
 						decoding="async"
 					/>
 					<div class="card-content">
-						<h3 class="headline-md">Register a Team</h3>
-						<p class="body-sm">Regional competitions held across NZ. Find your local event and register your team.</p>
+						<h3 class="headline-md">{pageContent?.registrationCard.title || 'Register a Team'}</h3>
+						<p class="body-sm">{pageContent?.registrationCard.description || 'Regional competitions held across NZ. Find your local event and register your team.'}</p>
 						<div class="card-actions">
-							<a href="/programmes/robocup/competitions" class="btn-primary">Find Competitions</a>
-							<a href="/contact" class="btn-secondary">Technical Support</a>
+							{(pageContent?.registrationCard.links || [
+								{ label: 'Find Competitions', url: '/programmes/robocup/competitions' },
+								{ label: 'Technical Support', url: '/contact' },
+							]).map((link, index) => (
+								<a href={link.url} class={index === 0 ? 'btn-primary' : 'btn-secondary'}>{link.label}</a>
+							))}
 						</div>
 					</div>
 				</div>
@@ -65,20 +77,18 @@ import Footer from '../../components/Footer.astro';
 
 		<section class="disciplines">
 			<div class="container">
-				<h2 class="display-md">Competition Categories</h2>
+				<h2 class="display-md">{pageContent?.competitionCategories.title || 'Competition Categories'}</h2>
 				<div class="discipline-grid">
-					<div class="discipline-card surface-container-lowest shadow-ambient">
-						<h3 class="display-sm">Rescue</h3>
-						<p class="body-sm">Design a robot that can navigate a complex terrain to find and "save" victims in a disaster scenario.</p>
-					</div>
-					<div class="discipline-card surface-container-lowest shadow-ambient">
-						<h3 class="display-sm">Soccer</h3>
-						<p class="body-sm">Two-on-two teams of autonomous robots play soccer against each other on a special field.</p>
-					</div>
-					<div class="discipline-card surface-container-lowest shadow-ambient">
-						<h3 class="display-sm">OnStage</h3>
-						<p class="body-sm">Combine robotics with the arts. Create a choreographed performance with one or more robots.</p>
-					</div>
+					{(pageContent?.competitionCategories.items || [
+						{ title: 'Rescue', description: 'Design a robot that can navigate a complex terrain to find and "save" victims in a disaster scenario.' },
+						{ title: 'Soccer', description: 'Two-on-two teams of autonomous robots play soccer against each other on a special field.' },
+						{ title: 'OnStage', description: 'Combine robotics with the arts. Create a choreographed performance with one or more robots.' },
+					]).map(category => (
+						<div class="discipline-card surface-container-lowest shadow-ambient">
+							<h3 class="display-sm">{category.title}</h3>
+							<p class="body-sm">{category.description}</p>
+						</div>
+					))}
 				</div>
 			</div>
 		</section>

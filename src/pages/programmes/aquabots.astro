@@ -59,6 +59,22 @@ const { data } = entry;
 					</section>
 				))}
 
+				{data.images?.length > 0 && (
+					<section class="programme-gallery" aria-labelledby="programme-gallery-title">
+						<h2 id="programme-gallery-title" class="display-sm">AquaBots in action</h2>
+						<div class="programme-gallery-grid">
+							{data.images.map((image, index) => (
+								<img
+									src={image}
+									alt={`NZAquaBots students taking part in programme activities, photo ${index + 1}`}
+									loading="lazy"
+									decoding="async"
+								/>
+							))}
+						</div>
+					</section>
+				)}
+
 				<div class="action-panel surface-container-low">
 					<div>
 						<span class="label-md">Ready to dive in?</span>
@@ -130,6 +146,28 @@ const { data } = entry;
 
 	.content-block:first-child {
 		border-top: 0;
+	}
+
+	.programme-gallery {
+		padding: 2rem 0 4rem;
+	}
+
+	.programme-gallery h2 {
+		margin-bottom: 1.5rem;
+	}
+
+	.programme-gallery-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		gap: 1rem;
+	}
+
+	.programme-gallery-grid img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--radius-xl);
 	}
 
 	.content-heading {

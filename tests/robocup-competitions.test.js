@@ -7,9 +7,12 @@ const competitionsPage = await readFile(new URL('../src/pages/programmes/robocup
 const keystaticConfig = await readFile(new URL('../keystatic.config.ts', import.meta.url), 'utf8');
 const contentConfig = await readFile(new URL('../src/content.config.ts', import.meta.url), 'utf8');
 const competitionsContent = await readFile(new URL('../src/content/pages/robocup-competitions.json', import.meta.url), 'utf8');
+const robocupProgramme = JSON.parse(await readFile(new URL('../src/content/programmes/robocup.json', import.meta.url), 'utf8'));
 
 test('RoboCup Jr competitions button links to the dedicated dates page', () => {
-	assert.match(robocupPage, /href="\/programmes\/robocup\/competitions" class="btn-primary">Find Competitions/);
+	assert.ok(robocupProgramme.pageContent.registrationCard.links.some(
+		({ label, url }) => label === 'Find Competitions' && url === '/programmes/robocup/competitions'
+	));
 	assert.match(competitionsPage, /getEntry\('robocupCompetitions', 'robocup-competitions'\)/);
 	assert.match(competitionsPage, /<h1 class="display-lg">\{pageContent\?\.data\.title/);
 	assert.match(competitionsPage, /<p class="body-lg">\{pageContent\?\.data\.description/);

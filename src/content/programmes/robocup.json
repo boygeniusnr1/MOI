@@ -2,5 +2,62 @@
   "title": "Robocup Jr",
   "description": "A global initiative for students to develop their robotics and coding skills.",
   "category": "Robotics",
-  "link": "/programmes/robocup"
+  "link": "/programmes/robocup",
+  "heroTitle": "Robocup Jr",
+  "heroSubtitle": "Empowering the next generation of roboticists in Nelson and beyond.",
+  "pageContent": {
+    "overview": {
+      "title": "Robotics & Coding",
+      "paragraphs": [
+        "Robocup Jr is a project-oriented educational initiative that sponsors local, regional, and international robotic events for young students.",
+        "Students can compete in three main categories: Search and Rescue, Soccer, and Theatre (OnStage). Each category challenges students to design, build, and program autonomous robots to complete specific tasks or performances."
+      ],
+      "facts": [
+        {
+          "label": "Ages",
+          "value": "Ages 8 - 19"
+        },
+        {
+          "label": "Categories",
+          "value": "Rescue, Soccer, Theatre"
+        },
+        {
+          "label": "Focus",
+          "value": "Autonomous Robotics"
+        }
+      ]
+    },
+    "registrationCard": {
+      "title": "Register a Team",
+      "description": "Regional competitions held across NZ. Find your local event and register your team.",
+      "imageAlt": "Students at a Ministry of Inspiration learning programme",
+      "links": [
+        {
+          "label": "Find Competitions",
+          "url": "/programmes/robocup/competitions"
+        },
+        {
+          "label": "Technical Support",
+          "url": "/contact"
+        }
+      ]
+    },
+    "competitionCategories": {
+      "title": "Competition Categories",
+      "items": [
+        {
+          "title": "Rescue",
+          "description": "Design a robot that can navigate a complex terrain to find and \"save\" victims in a disaster scenario."
+        },
+        {
+          "title": "Soccer",
+          "description": "Two-on-two teams of autonomous robots play soccer against each other on a special field."
+        },
+        {
+          "title": "OnStage",
+          "description": "Combine robotics with the arts. Create a choreographed performance with one or more robots."
+        }
+      ]
+    }
+  }
 }
