@@ -4,7 +4,12 @@
   "category": "Robotics",
   "link": "/programmes/aquabots",
   "image": "/programme-images/aquabots/image.jpg",
-  "images": [],
+  "images": [
+    "/programme-images/aquabots/images/0.jpg",
+    "/programme-images/aquabots/images/1.jpg",
+    "/programme-images/aquabots/images/2.jpg",
+    "/programme-images/aquabots/images/3.jpg"
+  ],
   "heroTitle": "NZAquaBots",
   "heroSubtitle": "Aotearoa's only national underwater robotics programme for school-aged children.",
   "philosophy": {},
