@@ -12,24 +12,14 @@
     "linkLabel": "Registration",
     "events": [
       {
-        "title": "Northland regional competition",
-        "date": "15 October 2027 (to be confirmed)",
-        "location": "Whangarei Aquatic Centre"
-      },
-      {
         "title": "Auckland regional competition",
         "date": "17 October 2027 (to be confirmed)",
         "location": "Westwave Aquatic Centre"
       },
       {
-        "title": "Rotorua regional competition",
-        "date": "11 September 2027 (to be confirmed)",
-        "location": "Rotorua Aquatic Centre"
-      },
-      {
-        "title": "Whakatane regional competition",
-        "date": "12 September 2027",
-        "location": "Whakatane Aquatic Centre"
+        "title": "Christchurch regional competition",
+        "date": "19 September 2027 (to be confirmed)",
+        "location": "Jellie Park Recreation Centre"
       },
       {
         "title": "Gisborne regional competition",
@@ -37,14 +27,14 @@
         "location": "Gisborne (venue to be confirmed)"
       },
       {
+        "title": "Marlborough regional competition",
+        "date": "15 October 2027",
+        "location": "Stadium 2000, Blenheim"
+      },
+      {
         "title": "Masterton regional competition",
         "date": "29 August 2027",
         "location": "Trust House Pool"
-      },
-      {
-        "title": "Wellington regional competition",
-        "date": "31 August 2027",
-        "location": "Wellington Regional Aquatic Centre"
       },
       {
         "title": "Nelson regional competition",
@@ -52,14 +42,24 @@
         "location": "Richmond Aquatics, Richmond"
       },
       {
-        "title": "Marlborough regional competition",
-        "date": "15 October 2027",
-        "location": "Stadium 2000, Blenheim"
+        "title": "Northland regional competition",
+        "date": "15 October 2027 (to be confirmed)",
+        "location": "Whangarei Aquatic Centre"
       },
       {
-        "title": "Christchurch regional competition",
-        "date": "19 September 2027 (to be confirmed)",
-        "location": "Jellie Park Recreation Centre"
+        "title": "Rotorua regional competition",
+        "date": "11 September 2027 (to be confirmed)",
+        "location": "Rotorua Aquatic Centre"
+      },
+      {
+        "title": "Wellington regional competition",
+        "date": "31 August 2027",
+        "location": "Wellington Regional Aquatic Centre"
+      },
+      {
+        "title": "Whakatane regional competition",
+        "date": "12 September 2027",
+        "location": "Whakatane Aquatic Centre"
       },
       {
         "title": "2026 NZAquaBots Nationals",
