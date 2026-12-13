@@ -1,16 +1,23 @@
 {
-  "title": "AquaBots Resources",
+  "title": "NZAquaBots Resources",
   "description": "Build your AquaBot, prepare for competition, and learn from teams who have taken part. Find build guides, competition information, teaching materials, and example submissions.",
   "programmeLinkLabel": "NZAquaBots",
   "indexTitle": "In this guide",
   "eventSection": {
     "title": "Event dates and locations",
-    "description": "Find your regional competition and the 2026 National event. Regional dates and venues will be added as they are confirmed.",
+    "description": "Find regional competition dates and venues, plus the national event and 2027 regional registration.",
     "eventLabel": "Event",
     "dateLabel": "Date",
     "locationLabel": "Location",
     "linkLabel": "Registration",
     "events": [
+      {
+        "title": "2027 Regional Competition Registration",
+        "date": "2027",
+        "location": "Regional competitions across Aotearoa",
+        "linkLabel": "Register regionally",
+        "url": "https://forms.gle/3wKcfUck8xc4Nkru9"
+      },
       {
         "title": "Northland regional competition",
         "date": "To be confirmed",
@@ -88,10 +95,10 @@
           "url": "https://nzaquabots.github.io/"
         },
         {
-          "title": "Seaperch Build Instructions - including controller",
-          "description": "A printable build guide for a SeaPerch-style ROV, including its controller.",
-          "linkLabel": "Download build guide",
-          "file": "/resources/aquabots/seaperch-build-instructions.pdf"
+          "title": "Build videos by Tapuwae Roa",
+          "description": "Step-by-step AquaBot build videos in Te Reo Māori with English subtitles, plus other Te Reo Māori STEM resources.",
+          "linkLabel": "Watch build videos",
+          "url": "https://www.tapuwaeroa.org/about/impact-outcomes/tangaroa-reciprocal-relationship-with-tangaroa/stem/"
         },
         {
           "title": "Cutting Guide for Pipes",
@@ -108,13 +115,13 @@
       ]
     },
     {
-      "title": "Rules and Nationals",
-      "description": "Check the regional rules and find information about the national competition.",
+      "title": "NZAB Rules and Nationals",
+      "description": "Check the NZAB rules, which are the same for regional and national competitions, and find Nationals information.",
       "resources": [
         {
-          "title": "2026 NZ Aquabots Rules - Regionals (updated 7 April)",
-          "description": "The 2026 regional competition rules.",
-          "linkLabel": "Download regional rules",
+          "title": "2026 NZAB Rules",
+          "description": "The 2026 NZAB rules apply to both regional competitions and Nationals.",
+          "linkLabel": "Download NZAB rules",
           "file": "/resources/aquabots/2026-regional-rules.pdf"
         },
         {
@@ -194,8 +201,8 @@
   ],
   "masterclasses": {
     "title": "Online masterclasses",
-    "description": "Free, practical two-hour online sessions to help competing teams prepare the written and spoken parts of their entry.",
-    "schedule": "Dates to be confirmed. Contact Amy for upcoming session details.",
+    "description": "Free online sessions are available for students and teachers covering the Factsheet, Presentation, and Technical Report. Sessions are announced to teams as needed.",
+    "schedule": "Factsheet and Presentation are required for regional competitions. National competitors add the Technical Report and submit all three.",
     "topics": [
       {
         "title": "Factsheet",
@@ -212,10 +219,16 @@
     ]
   },
   "contact": {
-    "title": "Questions about AquaBots?",
-    "description": "For event information, resource questions, or support with your team, get in touch with our AquaBots coordinator.",
-    "name": "Amy",
-    "email": "amy@ministryofinspiration.org",
-    "linkLabel": "Email Amy"
+    "title": "Questions about NZAquaBots?",
+    "description": "For event information, resource questions, or support with your team, contact the MOI administration team.",
+    "name": "Administration",
+    "email": "admin@ministryofinspiration.org",
+    "linkLabel": "Email administration",
+    "buildDay": {
+      "title": "Book a build day at your school",
+      "name": "Samantha",
+      "email": "samantha@ministryofinspiration.org",
+      "linkLabel": "Email Samantha"
+    }
   }
 }
