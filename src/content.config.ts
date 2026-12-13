@@ -268,6 +268,32 @@ const programmes = defineCollection({
     images: z.array(z.string()).optional(),
     heroTitle: z.string().optional(),
     heroSubtitle: z.string().optional(),
+    pageContent: z.object({
+      overview: z.object({
+        title: z.string(),
+        paragraphs: z.array(z.string()),
+        facts: z.array(z.object({
+          label: z.string(),
+          value: z.string(),
+        })),
+      }),
+      registrationCard: z.object({
+        title: z.string(),
+        description: z.string(),
+        imageAlt: z.string(),
+        links: z.array(z.object({
+          label: z.string(),
+          url: z.string(),
+        })),
+      }),
+      competitionCategories: z.object({
+        title: z.string(),
+        items: z.array(z.object({
+          title: z.string(),
+          description: z.string(),
+        })),
+      }),
+    }).optional(),
     philosophy: z.object({
       title: z.string().optional(),
       text: z.string().optional(),
