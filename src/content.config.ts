@@ -218,6 +218,14 @@ const aquabotsResources = defineCollection({
   }),
 });
 
+const robocupCompetitions = defineCollection({
+  loader: glob({ pattern: "robocup-competitions.json", base: "./src/content/pages" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+  }),
+});
+
 const about = defineCollection({
   loader: glob({ pattern: "about.mdoc", base: "./src/content/pages" }),
   schema: z.object({
@@ -356,6 +364,7 @@ export const collections = {
   'home': home,
   'site': site,
   'aquabotsResources': aquabotsResources,
+  'robocupCompetitions': robocupCompetitions,
   'about': about,
   'policies': policies,
   'programmes': programmes,
