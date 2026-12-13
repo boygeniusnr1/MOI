@@ -468,6 +468,15 @@ export default config({
         }, { label: 'Contact Details' }),
       },
     }),
+    robocupCompetitions: singleton({
+      label: 'RoboCup Competitions Page',
+      path: 'src/content/pages/robocup-competitions',
+      format: { data: 'json' },
+      schema: {
+        title: fields.text({ label: 'Page Title' }),
+        description: fields.text({ label: 'Page Description', multiline: true }),
+      },
+    }),
     about: singleton({
       label: 'About Page',
       path: 'src/content/pages/about',
