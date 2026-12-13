@@ -93,7 +93,7 @@
     "emailCtaTitle": "Send us an email",
     "emailCtaDescription": "The quickest way to reach us is via email. We aim to respond to all inquiries within 24-48 hours.",
     "emailButton": "Email Us",
-    "email": "info@ministryofinspiration.org",
+    "email": "admin@ministryofinspiration.org",
     "socials": [
       {
         "label": "Facebook",
@@ -130,76 +130,91 @@
       {
         "name": "The Trusts",
         "image": "/sponsors/sponsors/logos/0/image.png",
+        "widthMode": "custom",
         "width": 240
       },
       {
         "name": "Spark",
         "image": "/sponsors/sponsors/logos/1/image.svg",
+        "widthMode": "custom",
         "width": 240
       },
       {
         "name": "Scott",
         "image": "/sponsors/sponsors/logos/2/image.svg",
+        "widthMode": "custom",
         "width": 240
       },
       {
         "name": "Bay Trust",
         "image": "/sponsors/sponsors/logos/3/image.png",
+        "widthMode": "custom",
         "width": 240
       },
       {
         "name": "Tapuae Roa",
         "image": "/sponsors/sponsors/logos/4/image.png",
+        "widthMode": "custom",
         "width": 240
       },
       {
         "name": "Lion Foundation",
         "image": "/sponsors/sponsors/logos/5/image.png",
+        "widthMode": "custom",
         "width": 240
       },
       {
         "name": "Lotto NZ",
         "image": "/sponsors/sponsors/logos/6/image.png",
+        "widthMode": "custom",
         "width": 240
       },
       {
         "name": "Rotorua Trust",
         "image": "/sponsors/sponsors/logos/7/image.png",
+        "widthMode": "custom",
         "width": 240
       },
       {
         "name": "Trust Horizon",
         "image": "/sponsors/sponsors/logos/8/image.png",
+        "widthMode": "custom",
         "width": 240
       },
       {
         "name": "Pub Charity",
         "image": "/sponsors/sponsors/logos/9/image.jpg",
+        "widthMode": "custom",
         "width": 240
       },
       {
         "name": "Garin College",
         "image": "/sponsors/sponsors/logos/10/image.png",
+        "widthMode": "custom",
         "width": 140
       },
       {
         "name": "Blue Sky Community Trust",
         "image": "/sponsors/sponsors/logos/11/image.png",
+        "widthMode": "custom",
         "width": 240
       },
       {
         "name": "June Gray Charitable Trust",
         "image": "/sponsors/sponsors/logos/12/image.png",
+        "widthMode": "custom",
         "width": 240
       },
       {
         "name": "Tasman District Council",
         "image": "/sponsors/sponsors/logos/13/image.png",
+        "widthMode": "custom",
         "width": 240
       },
       {
         "name": "MEG",
         "image": "/sponsors/sponsors/logos/14/image.png",
+        "widthMode": "custom",
         "width": 240
       }
     ]
