@@ -4,6 +4,7 @@ date: 2026-04-10
 description: "Over 500 students gathered to explore the wonders of underwater robotics and creative coding."
 author: "MOI Team"
 tags: ["Events", "NZAquaBots", "Education"]
+image: "/product-images/Team-1-thumbs-UP.jpg"
 ---
 
 # A Journey of Discovery
