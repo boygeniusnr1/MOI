@@ -255,13 +255,13 @@ const programmes = defineCollection({
     heroTitle: z.string().optional(),
     heroSubtitle: z.string().optional(),
     philosophy: z.object({
-      title: z.string(),
-      text: z.string(),
+      title: z.string().optional(),
+      text: z.string().optional(),
     }).optional(),
     meta: z.object({
-      philosophy: z.string(),
-      goal: z.string(),
-      impact: z.string(),
+      philosophy: z.string().optional(),
+      goal: z.string().optional(),
+      impact: z.string().optional(),
     }).optional(),
     sessions: z.array(z.object({
       title: z.string(),
@@ -271,9 +271,9 @@ const programmes = defineCollection({
       exampleContent: z.string(),
     })).optional(),
     threadLearning: z.object({
-      title: z.string(),
-      content: z.string(),
-      items: z.array(z.string()),
+      title: z.string().optional(),
+      content: z.string().optional(),
+      items: z.array(z.string()).optional(),
     }).optional(),
     recommendedFor: z.array(z.object({
       title: z.string(),
@@ -295,7 +295,7 @@ const programmes = defineCollection({
     })).optional(),
     sections: z.array(z.object({
       title: z.string(),
-      content: z.string(),
+      content: z.string().optional(),
       image: z.string().optional(),
       items: z.array(z.string()).optional(),
       linkText: z.string().optional(),
