@@ -1,6 +1,6 @@
 {
   "title": "NZAquaBots",
-  "description": "Aotearoa's only national underwater robotics programme for school-aged children.",
+  "description": "Aotearoa New Zealand's only national underwater robotics programme for school-aged children.",
   "category": "Robotics",
   "link": "/programmes/aquabots",
   "image": "/programme-images/aquabots/image.jpg",
@@ -11,7 +11,19 @@
     "/programme-images/aquabots/images/3.jpg"
   ],
   "heroTitle": "NZAquaBots",
-  "heroSubtitle": "Aotearoa's only national underwater robotics programme for school-aged children.",
+  "heroSubtitle": "Aotearoa New Zealand's only national underwater robotics programme for school-aged children.",
+  "pageContent": {
+    "overview": {
+      "paragraphs": [],
+      "facts": []
+    },
+    "registrationCard": {
+      "links": []
+    },
+    "competitionCategories": {
+      "items": []
+    }
+  },
   "philosophy": {},
   "meta": {},
   "sessions": [],
