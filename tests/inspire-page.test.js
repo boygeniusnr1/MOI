@@ -65,3 +65,18 @@ test('INSPIRE page keeps the event date, venue, cost, and action links easy to f
 	assert.equal(event.keyInfo.bookingsLabel, 'Book tickets');
 	assert.equal(event.keyInfo.scheduleLabel, 'View schedule from 2026');
 });
+
+test('INSPIRE page provides an editable 2027 volunteer call to action', () => {
+	assert.match(page, /keyInfo\.volunteerDescription/);
+	assert.match(page, /Volunteer for 2027/);
+	assert.match(page, /mailto:annabel@ministryofinspiration\.org/);
+	assert.equal(event.keyInfo.volunteerLabel, 'Volunteer for 2027');
+	assert.equal(event.keyInfo.volunteerUrl, 'mailto:annabel@ministryofinspiration.org');
+	assert.match(event.keyInfo.volunteerDescription, /deliver and\/or supervise workshops/);
+	assert.match(event.keyInfo.volunteerDescription, /help with catering/);
+	assert.match(event.keyInfo.volunteerDescription, /navigating site/);
+	assert.match(event.keyInfo.volunteerDescription, /general problem solving/);
+	assert.match(keystatic, /volunteerLabel: fields\.text/);
+	assert.match(keystatic, /volunteerUrl: fields\.text/);
+	assert.match(keystatic, /volunteerDescription: fields\.text/);
+});

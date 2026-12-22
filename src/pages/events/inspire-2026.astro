@@ -27,7 +27,10 @@ const keyInfo = data.keyInfo || {
 	scheduleLabel: 'Click here',
 	scheduleUrl: 'https://heyzine.com/flip-book/79774ff44c.html',
 	contactLabel: 'Questions',
-	contactEmail: 'amy@ministryofinspiration.org'
+	contactEmail: 'amy@ministryofinspiration.org',
+	volunteerLabel: 'Volunteer for 2027',
+	volunteerUrl: 'mailto:annabel@ministryofinspiration.org',
+	volunteerDescription: 'Volunteers are needed to deliver and/or supervise workshops, help with catering, help with navigating site, and general problem solving.'
 };
 ---
 
@@ -150,10 +153,10 @@ const keyInfo = data.keyInfo || {
 					<div class="card-content">
 						<p class="aside-kicker">Bring your curiosity</p>
 						<h3 class="headline-md">Get involved</h3>
-						<p class="body-md">Get workshop announcements and future event updates, or volunteer at the festival.</p>
+						<p class="body-md">{keyInfo.volunteerDescription || 'Volunteers are needed to deliver and/or supervise workshops, help with catering, help with navigating site, and general problem solving.'}</p>
 						<div class="card-actions">
 							<a href="/signup" class="btn-primary">Join Mailing List</a>
-							<a href="/contact" class="btn-secondary">Volunteer for 2026</a>
+							<a href={keyInfo.volunteerUrl || 'mailto:annabel@ministryofinspiration.org'} class="btn-secondary">{keyInfo.volunteerLabel || 'Volunteer for 2027'}</a>
 						</div>
 					</div>
 				</aside>
