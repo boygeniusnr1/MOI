@@ -28,8 +28,8 @@ test('INSPIRE hero renders Keystatic event photos as an optimized carousel', () 
 	assert.match(page, /if \(isHovered \|\| hasFocus \|\| document\.hidden/);
 	assert.equal(event.images[0], '/event-photos/inspire-2026/images/0.jpg');
 	assert.equal(event.images.length, 3);
-	assert.equal(event.images[1], '/event-photos/inspire-2026/images/meko-electronics-kit.jpg');
-	assert.equal(event.images[2], '/event-photos/inspire-2026/images/students-at-microscopes.jpg');
+	assert.equal(event.images[1], '/event-photos/inspire-2026/images/1.jpg');
+	assert.equal(event.images[2], '/event-photos/inspire-2026/images/2.jpg');
 	assert.match(keystatic, /label: 'Event Photo',\s+directory: 'src\/assets\/event-photos',\s+publicPath: '\/event-photos\/'/);
 	assert.match(eventImageResolver, /import\.meta\.glob/);
 	assert.match(eventImageResolver, /src\/assets\/event-photos/);
@@ -63,5 +63,5 @@ test('INSPIRE page keeps the event date, venue, cost, and action links easy to f
 	assert.equal(event.heroSubtitle, 'Two days of hands-on discovery for curious minds aged 8-13.');
 	assert.equal(event.keyInfo.when, '4-5 September 2026');
 	assert.equal(event.keyInfo.bookingsLabel, 'Book tickets');
-	assert.equal(event.keyInfo.scheduleLabel, 'View schedule');
+	assert.equal(event.keyInfo.scheduleLabel, 'View schedule from 2026');
 });
