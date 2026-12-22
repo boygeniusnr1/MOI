@@ -19,7 +19,10 @@
     "scheduleLabel": "View schedule from 2026",
     "scheduleUrl": "https://heyzine.com/flip-book/79774ff44c.html",
     "contactLabel": "Questions",
-    "contactEmail": "annabel@ministryofinspiration.org"
+    "contactEmail": "annabel@ministryofinspiration.org",
+    "volunteerLabel": "Volunteer for 2027",
+    "volunteerUrl": "mailto:annabel@ministryofinspiration.org",
+    "volunteerDescription": "Volunteers are needed to deliver and/or supervise workshops, help with catering, help with navigating site, and general problem solving."
   },
   "sections": [
     {
