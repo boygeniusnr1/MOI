@@ -91,7 +91,7 @@
           "title": "NZ Aquabot Build Instructions",
           "description": "Step-by-step student instructions for building an NZ AquaBot.",
           "linkLabel": "Download build guide",
-          "file": "/resources/aquabots/nz-aquabot-build-instructions.docx"
+          "file": "/resources/aquabots/groups/0/resources/0/file.docx"
         },
         {
           "title": "Controller Only Build Instructions",
@@ -109,13 +109,13 @@
           "title": "Cutting Guide for Pipes",
           "description": "Reference measurements for preparing the pipes used in the build.",
           "linkLabel": "Download cutting guide",
-          "file": "/resources/aquabots/pipe-cutting-guide.pdf"
+          "file": "/resources/aquabots/groups/0/resources/3/file.pdf"
         },
         {
           "title": "Propellor Help Guide",
           "description": "A short guide to the AquaBot propellers.",
           "linkLabel": "Download propeller guide",
-          "file": "/resources/aquabots/propeller-help-guide.pdf"
+          "file": "/resources/aquabots/groups/0/resources/4/file.pdf"
         }
       ]
     },
@@ -127,7 +127,7 @@
           "title": "2026 NZAB Rules",
           "description": "The 2026 NZAB rules apply to both regional competitions and Nationals.",
           "linkLabel": "Download NZAB rules",
-          "file": "/resources/aquabots/2026-regional-rules.pdf"
+          "file": "/resources/aquabots/groups/1/resources/0/file.pdf"
         },
         {
           "title": "2026 Nationals Information",
@@ -142,10 +142,10 @@
       "description": "Classroom ideas and background for teachers, mentors, and teams.",
       "resources": [
         {
-          "title": "Teaching and Learning Guide (2024)",
-          "description": "Activities and supporting material for teaching and learning through AquaBots.",
-          "linkLabel": "Download teaching guide",
-          "file": "/resources/aquabots/teaching-and-learning-guide-2024.pdf"
+          "title": "Teaching and Learning Guide",
+          "description": "This guide contains not only build instructions but curriculum links, science concepts, and the Engineering Design Process.",
+          "linkLabel": "Teaching and Learning Guide",
+          "file": "/resources/aquabots/groups/2/resources/0/file.pdf"
         }
       ]
     },
@@ -157,49 +157,49 @@
           "title": "Example Technical Report from SeaPerch",
           "description": "A sample SeaPerch technical design report.",
           "linkLabel": "View example report",
-          "file": "/resources/aquabots/seaperch-example-technical-report.pdf"
+          "file": "/resources/aquabots/groups/3/resources/0/file.pdf"
         },
         {
           "title": "Sample Technical Report - High School",
           "description": "A high-school example technical report.",
           "linkLabel": "View example report",
-          "file": "/resources/aquabots/high-school-sample-technical-report.pdf"
+          "file": "/resources/aquabots/groups/3/resources/1/file.pdf"
         },
         {
           "title": "Sample Technical Report - Primary School (2025)",
           "description": "A primary-school example technical report published in 2025.",
           "linkLabel": "View example report",
-          "file": "/resources/aquabots/primary-sample-technical-report-1.pdf"
+          "file": "/resources/aquabots/groups/3/resources/2/file.pdf"
         },
         {
           "title": "Sample Technical Report - Lynmore Primary",
           "description": "A second primary-school example technical report from Lynmore Primary.",
           "linkLabel": "View example report",
-          "file": "/resources/aquabots/primary-sample-technical-report-2.pdf"
+          "file": "/resources/aquabots/groups/3/resources/3/file.pdf"
         },
         {
           "title": "Sample Factsheet - Primary School",
           "description": "An example AquaBots factsheet from a primary-school team.",
           "linkLabel": "View example factsheet",
-          "file": "/resources/aquabots/primary-sample-factsheet.pdf"
+          "file": "/resources/aquabots/groups/3/resources/4/file.pdf"
         },
         {
           "title": "Sample Factsheet - Intermediate",
           "description": "An example AquaBots factsheet from an intermediate team.",
           "linkLabel": "View example factsheet",
-          "file": "/resources/aquabots/intermediate-sample-factsheet.png"
+          "file": "/resources/aquabots/groups/3/resources/5/file.png"
         },
         {
           "title": "Sample Factsheet - High School 1",
           "description": "A high-school example AquaBots factsheet.",
           "linkLabel": "View example factsheet",
-          "file": "/resources/aquabots/high-school-sample-factsheet-1.pdf"
+          "file": "/resources/aquabots/groups/3/resources/6/file.pdf"
         },
         {
           "title": "Sample Factsheet - High School 2",
           "description": "A second high-school example AquaBots factsheet.",
           "linkLabel": "View example factsheet",
-          "file": "/resources/aquabots/high-school-sample-factsheet-2.png"
+          "file": "/resources/aquabots/groups/3/resources/7/file.png"
         }
       ]
     }
