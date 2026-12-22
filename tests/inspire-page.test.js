@@ -65,3 +65,27 @@ test('INSPIRE page keeps the event date, venue, cost, and action links easy to f
 	assert.equal(event.keyInfo.bookingsLabel, 'Book tickets');
 	assert.equal(event.keyInfo.scheduleLabel, 'View schedule from 2026');
 });
+
+test('INSPIRE page includes 2027 preparation steps and workshop count', () => {
+	assert.equal(event.keyInfo.contactEmail, 'annabel@ministryofinspiration.org');
+	assert.match(page, /annabel@ministryofinspiration\.org/);
+	assert.match(page, /section\.items\?\./);
+	assert.match(page, /data\.note\}/);
+	assert.match(page, /steps-list/);
+
+	const stepsSection = event.sections.find(section => section.title === 'Steps to INSPIRE');
+	assert.ok(stepsSection);
+	assert.deepEqual(stepsSection.items, [
+		'Save the date - 3-4 September 2027',
+		'Join our mailing list and follow us on Facebook and Instagram for notifications',
+		'Read the programme descriptions - launched in July',
+		'Check the day and session times',
+		'Have backup sessions chosen',
+		'Set a reminder to register - usually in early August',
+		'Create an Eventbrite account',
+	]);
+
+	assert.match(event.sections.find(section => section.title === 'Why students love it').content, /35 different workshops across 4 time slots/);
+	assert.match(page, /\.supervision-note\s*\{[^}]*font-size:/s);
+	assert.match(page, /\.workshop-highlights h2\s*\{[^}]*font-size:\s*clamp\(1\.25rem/s);
+});

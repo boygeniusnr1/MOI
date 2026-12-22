@@ -371,8 +371,9 @@ const events = defineCollection({
     }).optional(),
     sections: z.array(z.object({
       title: z.string(),
-      content: z.string(),
+      content: z.string().optional(),
       image: z.string().optional(),
+      items: z.array(z.string()).optional(),
     })).optional(),
     highlights: z.array(z.object({
       title: z.string(),
