@@ -368,6 +368,9 @@ const events = defineCollection({
       scheduleUrl: z.string().optional(),
       contactLabel: z.string().optional(),
       contactEmail: z.string().optional(),
+      volunteerLabel: z.string().optional(),
+      volunteerUrl: z.string().optional(),
+      volunteerDescription: z.string().optional(),
     }).optional(),
     sections: z.array(z.object({
       title: z.string(),

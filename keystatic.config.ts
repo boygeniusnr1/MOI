@@ -246,6 +246,9 @@ export default config({
           scheduleUrl: fields.text({ label: 'Schedule URL' }),
           contactLabel: fields.text({ label: 'Contact Label', defaultValue: 'Questions' }),
           contactEmail: fields.text({ label: 'Contact Email' }),
+          volunteerLabel: fields.text({ label: 'Volunteer Label', defaultValue: 'Volunteer for 2027' }),
+          volunteerUrl: fields.text({ label: 'Volunteer URL' }),
+          volunteerDescription: fields.text({ label: 'Volunteer Description', multiline: true }),
         }, { label: 'Key Information' }),
         sections: fields.array(
           fields.object({
