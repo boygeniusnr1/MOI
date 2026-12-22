@@ -42,5 +42,24 @@
       "description": "Access STEAMS kits, digital guides, and professional development materials in our shop.",
       "link": "/shop"
     }
-  ]
+  ],
+  "upcomingLabel": "Upcoming Event",
+  "upcomingTitle": "Intro to Robocup Jr workshop",
+  "upcomingDescription": "Join us for workshops about the basics of Robocup Jr",
+  "upcomingHighlights": [
+    "School sessions",
+    "Creative labs",
+    "Regional showcase"
+  ],
+  "upcomingLinkLabel": "Register Now",
+  "upcomingLinkUrl": "/events/inspire-2026",
+  "baseLabel": "Our Base",
+  "baseTitle": "Based in Nelson",
+  "baseDescription": "The Ministry of Inspiration is proudly based in Nelson, serving as a central catalyst for STEAMS innovation across the region and beyond.",
+  "headquartersTitle": "Nelson Headquarters",
+  "headquartersDescription": "Our main operational base where we design and deliver our flagship programmes.",
+  "reachTitle": "National Reach",
+  "reachDescription": "While based in Nelson, our competitions and festivals attract students from all over New Zealand.",
+  "sponsorsTitle": "Supported by Visionaries",
+  "sponsorsDescription": "Our work is made possible through the generous support of our partners."
 }

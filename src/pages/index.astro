@@ -7,7 +7,7 @@ import { getEntry } from 'astro:content';
 
 const home = await getEntry('home', 'home');
 const site = await getEntry('site', 'site');
-const siteContent = site?.data.home;
+const homeContent = home?.data;
 const sponsorLogos = site?.data.sponsors.logos || [];
 const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 	heroTitle: "Inspiring young minds through STEAMS learning",
@@ -45,13 +45,13 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 				<div class="blob blob-1"></div>
 				<div class="blob blob-2"></div>
 				<div class="card glass shadow-ambient">
-					<span class="label-md">{siteContent?.upcomingLabel || 'Upcoming Event'}</span>
-					<h3 class="display-sm">{siteContent?.upcomingTitle || 'INSPIRE Festival 2026'}</h3>
-					<p class="body-sm">{siteContent?.upcomingDescription || 'Join us for a celebration of curiosity and innovation.'}</p>
+					<span class="label-md">{homeContent?.upcomingLabel || 'Upcoming Event'}</span>
+					<h3 class="display-sm">{homeContent?.upcomingTitle || 'INSPIRE Festival 2026'}</h3>
+					<p class="body-sm">{homeContent?.upcomingDescription || 'Join us for a celebration of curiosity and innovation.'}</p>
 					<ul class="event-list">
-						{(siteContent?.upcomingHighlights || ['School sessions', 'Creative labs', 'Regional showcase']).map(highlight => <li>{highlight}</li>)}
+						{(homeContent?.upcomingHighlights || ['School sessions', 'Creative labs', 'Regional showcase']).map(highlight => <li>{highlight}</li>)}
 					</ul>
-					<a href="/events/inspire-2026" class="btn-tertiary">{siteContent?.upcomingLinkLabel || 'Register Now'}</a>
+					<a href={homeContent?.upcomingLinkUrl || '/events/inspire-2026'} class="btn-tertiary">{homeContent?.upcomingLinkLabel || 'Register Now'}</a>
 				</div>
 			</div>
 		</section>
@@ -90,17 +90,17 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 			<div class="container">
 				<div class="hubs-layout">
 					<div class="hubs-content">
-						<span class="label-md">{siteContent?.baseLabel || 'Our Base'}</span>
-						<h2 class="display-md">{siteContent?.baseTitle || 'Based in Nelson'}</h2>
-						<p class="body-lg">{siteContent?.baseDescription || 'The Ministry of Inspiration is proudly based in Nelson, serving as a central catalyst for STEAMS innovation across the region and beyond.'}</p>
+						<span class="label-md">{homeContent?.baseLabel || 'Our Base'}</span>
+						<h2 class="display-md">{homeContent?.baseTitle || 'Based in Nelson'}</h2>
+						<p class="body-lg">{homeContent?.baseDescription || 'The Ministry of Inspiration is proudly based in Nelson, serving as a central catalyst for STEAMS innovation across the region and beyond.'}</p>
 						<div class="hub-list">
 							<div class="hub-item">
-								<h3 class="headline-md">{siteContent?.headquartersTitle || 'Nelson Headquarters'}</h3>
-								<p class="body-sm">{siteContent?.headquartersDescription || 'Our main operational base where we design and deliver our flagship programmes.'}</p>
+								<h3 class="headline-md">{homeContent?.headquartersTitle || 'Nelson Headquarters'}</h3>
+								<p class="body-sm">{homeContent?.headquartersDescription || 'Our main operational base where we design and deliver our flagship programmes.'}</p>
 							</div>
 							<div class="hub-item">
-								<h3 class="headline-md">{siteContent?.reachTitle || 'National Reach'}</h3>
-								<p class="body-sm">{siteContent?.reachDescription || 'While based in Nelson, our competitions and festivals attract students from all over New Zealand.'}</p>
+								<h3 class="headline-md">{homeContent?.reachTitle || 'National Reach'}</h3>
+								<p class="body-sm">{homeContent?.reachDescription || 'While based in Nelson, our competitions and festivals attract students from all over New Zealand.'}</p>
 							</div>
 						</div>
 					</div>
@@ -124,8 +124,8 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 		{ sponsorLogos.length > 0 && <section class="sponsors surface-container-lowest">
 			<div class="container">
 				<div class="sponsors-header">
-					<h2 class="display-sm">{siteContent?.sponsorsTitle || 'Supported by Visionaries'}</h2>
-					<p class="body-md">{siteContent?.sponsorsDescription || 'Our work is made possible through the generous support of our partners.'}</p>
+					<h2 class="display-sm">{homeContent?.sponsorsTitle || 'Supported by Visionaries'}</h2>
+					<p class="body-md">{homeContent?.sponsorsDescription || 'Our work is made possible through the generous support of our partners.'}</p>
 				</div>
 				<div class="sponsors-grid">
 					{sponsorLogos.map((logo) => (
