@@ -254,6 +254,10 @@ export default config({
           fields.object({
             title: fields.text({ label: 'Section Title' }),
             content: fields.text({ label: 'Section Content', multiline: true }),
+            items: fields.array(
+              fields.text({ label: 'List Item', multiline: true }),
+              { label: 'List Items', itemLabel: props => props.value || 'List item' }
+            ),
             image: fields.image({
               label: 'Section Image',
               directory: 'public/event-images',
