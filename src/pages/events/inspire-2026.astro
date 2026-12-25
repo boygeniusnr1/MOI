@@ -13,6 +13,8 @@ if (!entry) {
 
 const { data } = entry;
 const heroImagePaths = data.images?.length ? data.images : data.image ? [data.image] : [];
+const pastEvent = data.pastEvent;
+const pastPhotos = (pastEvent?.photos ?? []).flatMap(({ image, alt }) => image ? [{ image, alt }] : []);
 const photoTilts = heroImagePaths.map(() => (Math.random() * 10 - 5).toFixed(2));
 const photoDescriptions: Record<string, string> = {
 	'/event-photos/inspire-2026/images/meko-electronics-kit.jpg': 'A bug-shaped Meko electronics kit with glowing orange LEDs and circuit components',
@@ -42,6 +44,12 @@ const keyInfo = data.keyInfo || {
 				<nav class="breadcrumb label-sm" aria-label="Breadcrumb">
 					<a href="/events">Events</a><span aria-hidden="true"> / </span>{data.title}
 				</nav>
+				{pastEvent?.endedTitle && (
+					<div class="ended-notice">
+						<p class="ended-notice-title">{pastEvent.endedTitle}</p>
+						{pastEvent.endedMessage && <p class="body-md">{pastEvent.endedMessage}</p>}
+					</div>
+				)}
 				<div class="hero-grid">
 					<div class="hero-copy">
 						<p class="festival-kicker">A hands-on STEAMS festival</p>
@@ -127,6 +135,28 @@ const keyInfo = data.keyInfo || {
 				</dl>
 			</div>
 		</section>
+
+		{pastPhotos.length > 0 && (
+			<section class="past-photos" aria-labelledby="past-photos-title">
+				<div class="container">
+					<h2 id="past-photos-title">{pastEvent?.photosTitle || 'Photos from the last festival'}</h2>
+					<ul class="past-photos-grid">
+						{pastPhotos.map(({ image, alt }) => (
+							<li>
+								<Image
+									src={getEventImage(image)}
+									alt={alt || 'Students taking part in INSPIRE Festival activities'}
+									width={960}
+									widths={[480, 720, 960]}
+									sizes="(max-width: 768px) calc(100vw - 3rem), 24rem"
+									loading="lazy"
+								/>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+		)}
 
 		<section class="event-details surface-container-low">
 			<div class="container grid-2">
@@ -360,6 +390,48 @@ const keyInfo = data.keyInfo || {
 
 	.breadcrumb a:hover {
 		color: var(--primary);
+	}
+
+	.ended-notice {
+		margin-bottom: 2rem;
+		padding: 1rem 1.25rem;
+		border-radius: var(--radius-md);
+		background: var(--inspire-accent-light);
+		color: var(--on-primary);
+	}
+
+	.ended-notice-title {
+		font-size: clamp(1.125rem, 2vw, 1.375rem);
+		font-weight: 700;
+	}
+
+	.past-photos {
+		padding: 5rem 0;
+	}
+
+	.past-photos h2 {
+		margin-bottom: 2rem;
+		color: var(--primary);
+		font-size: clamp(2rem, 3.5vw, 2.75rem);
+		line-height: 1.04;
+	}
+
+	.past-photos-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.past-photos-grid :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--radius-md);
 	}
 
 	.hero-grid {
