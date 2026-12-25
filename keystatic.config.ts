@@ -250,6 +250,23 @@ export default config({
           volunteerUrl: fields.text({ label: 'Volunteer URL' }),
           volunteerDescription: fields.text({ label: 'Volunteer Description', multiline: true }),
         }, { label: 'Key Information' }),
+        pastEvent: fields.object({
+          endedTitle: fields.text({ label: 'Ended Notice Title', description: 'Leave blank to hide the notice.' }),
+          endedMessage: fields.text({ label: 'Ended Notice Message', multiline: true }),
+          photosTitle: fields.text({ label: 'Photo Gallery Title' }),
+          photos: fields.array(
+            fields.object({
+              image: fields.image({
+                label: 'Photo',
+                description: 'JPG, PNG or WebP.',
+                directory: 'src/assets/event-photos',
+                publicPath: '/event-photos/',
+              }),
+              alt: fields.text({ label: 'Photo Description', description: 'Describes the photo for people using screen readers.' }),
+            }),
+            { label: 'Past Event Photos', description: 'The gallery appears on the page once a photo is added.', itemLabel: props => props.fields.alt.value || 'Photo' }
+          ),
+        }, { label: 'Past Event (ended notice and photos)' }),
         sections: fields.array(
           fields.object({
             title: fields.text({ label: 'Section Title' }),

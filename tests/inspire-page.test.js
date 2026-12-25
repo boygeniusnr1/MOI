@@ -104,3 +104,11 @@ test('INSPIRE page provides an editable 2027 volunteer call to action', () => {
 	assert.match(keystatic, /volunteerUrl: fields\.text/);
 	assert.match(keystatic, /volunteerDescription: fields\.text/);
 });
+
+test('INSPIRE page announces that 2026 has ended and supports CMS-managed past photos', () => {
+	assert.equal(event.pastEvent.endedTitle, 'INSPIRE Festival 2026 has ended');
+	assert.match(page, /\{pastEvent\.endedTitle\}/);
+	assert.match(page, /pastPhotos\.length > 0/);
+	assert.match(keystatic, /pastEvent: fields\.object/);
+	assert.match(keystatic, /label: 'Past Event Photos'/);
+});

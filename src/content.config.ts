@@ -372,6 +372,15 @@ const events = defineCollection({
       volunteerUrl: z.string().optional(),
       volunteerDescription: z.string().optional(),
     }).optional(),
+    pastEvent: z.object({
+      endedTitle: z.string().optional(),
+      endedMessage: z.string().optional(),
+      photosTitle: z.string().optional(),
+      photos: z.array(z.object({
+        image: z.string().nullish(),
+        alt: z.string().optional(),
+      })).optional(),
+    }).optional(),
     sections: z.array(z.object({
       title: z.string(),
       content: z.string().optional(),
