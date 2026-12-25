@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import { getEventImage } from '../../utils/event-images';
+import { parseHighlightContent } from '../../utils/highlight-content';
 
 const entry = await getEntry('events', 'inspire-2026');
 if (!entry) {
@@ -14,6 +15,7 @@ if (!entry) {
 const { data } = entry;
 const heroImagePaths = data.images?.length ? data.images : data.image ? [data.image] : [];
 const pastEvent = data.pastEvent;
+const highlights = (data.highlights ?? []).map(({ title, content }) => ({ title, ...parseHighlightContent(content) }));
 const pastPhotos = (pastEvent?.photos ?? []).flatMap(({ image, alt }) => image ? [{ image, alt }] : []);
 const photoTilts = heroImagePaths.map(() => (Math.random() * 10 - 5).toFixed(2));
 const photoDescriptions: Record<string, string> = {
@@ -174,6 +176,17 @@ const keyInfo = data.keyInfo || {
 								section.content?.split('\n\n').map(paragraph => (
 									<p class="body-md" set:html={paragraph.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>').replace(' — ', ' &mdash; ')} />
 								))
+							)}
+						</div>
+					))}
+					{highlights.map(({ title, paragraphs, items }) => (
+						<div class="content-section">
+							<h2 class="headline-md">{title}</h2>
+							{paragraphs.map(paragraph => <p class="body-md">{paragraph}</p>)}
+							{items.length > 0 && (
+								<ul class="steps-list highlight-list" role="list">
+									{items.map(item => <li class="body-md">{item}</li>)}
+								</ul>
 							)}
 						</div>
 					))}
@@ -692,6 +705,19 @@ const keyInfo = data.keyInfo || {
 		color: var(--primary);
 		font-size: var(--label-sm);
 		font-weight: 800;
+	}
+
+	.highlight-list li {
+		padding-left: 2.5rem;
+	}
+
+	.highlight-list li::before {
+		content: '';
+		left: 1.1rem;
+		top: 1.4rem;
+		width: 0.5rem;
+		height: 0.5rem;
+		background: var(--primary);
 	}
 
 	.event-info-grid {

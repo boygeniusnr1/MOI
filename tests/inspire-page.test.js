@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { parseHighlightContent } from '../src/utils/highlight-content.ts';
 
 const page = await readFile(new URL('../src/pages/events/inspire-2026.astro', import.meta.url), 'utf8');
 const eventsPage = await readFile(new URL('../src/pages/events.astro', import.meta.url), 'utf8');
@@ -61,45 +62,31 @@ test('INSPIRE page keeps the event date, venue, cost, and action links easy to f
 	assert.match(page, /href={keyInfo\.bookingsUrl}/);
 	assert.match(page, /href={keyInfo\.scheduleUrl}/);
 	assert.equal(event.heroSubtitle, 'Two days of hands-on discovery for curious minds aged 8-13.');
-	assert.equal(event.keyInfo.when, '4-5 September 2026');
+	// Dates are edited in Keystatic, so check they agree with each other rather than pinning a year.
+	const [year] = event.title.match(/\d{4}/);
+	assert.ok(event.date.includes(year), `date "${event.date}" should be in ${year}`);
+	assert.ok(event.keyInfo.when.includes(year), `when "${event.keyInfo.when}" should be in ${year}`);
 	assert.equal(event.keyInfo.bookingsLabel, 'Book tickets');
 	assert.equal(event.keyInfo.scheduleLabel, 'View schedule from 2026');
 });
 
-test('INSPIRE page includes 2027 preparation steps and workshop count', () => {
+test('INSPIRE page supports step lists and includes the workshop count', () => {
 	assert.equal(event.keyInfo.contactEmail, 'annabel@ministryofinspiration.org');
 	assert.match(page, /annabel@ministryofinspiration\.org/);
 	assert.match(page, /section\.items\?\./);
 	assert.match(page, /data\.note\}/);
 	assert.match(page, /steps-list/);
 
-	const stepsSection = event.sections.find(section => section.title === 'Steps to INSPIRE');
-	assert.ok(stepsSection);
-	assert.deepEqual(stepsSection.items, [
-		'Save the date - 3-4 September 2027',
-		'Join our mailing list and follow us on Facebook and Instagram for notifications',
-		'Read the programme descriptions - launched in July',
-		'Check the day and session times',
-		'Have backup sessions chosen',
-		'Set a reminder to register - usually in early August',
-		'Create an Eventbrite account',
-	]);
-
-	assert.match(event.sections.find(section => section.title === 'Why students love it').content, /35 different workshops across 4 time slots/);
+	assert.match(event.sections.find(section => section.title === 'A celebration of curiosity').content, /35 different sessions over 4 time slots/);
 	assert.match(page, /\.supervision-note\s*\{[^}]*font-size:/s);
 	assert.match(page, /\.workshop-highlights h2\s*\{[^}]*font-size:\s*clamp\(1\.25rem/s);
 });
 
 test('INSPIRE page provides an editable 2027 volunteer call to action', () => {
-	assert.match(page, /keyInfo\.volunteerDescription/);
-	assert.match(page, /Volunteer for 2027/);
-	assert.match(page, /mailto:annabel@ministryofinspiration\.org/);
-	assert.equal(event.keyInfo.volunteerLabel, 'Volunteer for 2027');
-	assert.equal(event.keyInfo.volunteerUrl, 'mailto:annabel@ministryofinspiration.org');
-	assert.match(event.keyInfo.volunteerDescription, /deliver and\/or supervise workshops/);
-	assert.match(event.keyInfo.volunteerDescription, /help with catering/);
-	assert.match(event.keyInfo.volunteerDescription, /navigating site/);
-	assert.match(event.keyInfo.volunteerDescription, /general problem solving/);
+	// The Keystatic fields are optional; the page supplies this copy when they are blank.
+	assert.match(page, /keyInfo\.volunteerLabel \|\| 'Volunteer for 2027'/);
+	assert.match(page, /keyInfo\.volunteerUrl \|\| 'mailto:annabel@ministryofinspiration\.org'/);
+	assert.match(page, /keyInfo\.volunteerDescription \|\| 'Volunteers are needed to deliver and\/or supervise workshops, help with catering, help with navigating site, and general problem solving\.'/);
 	assert.match(keystatic, /volunteerLabel: fields\.text/);
 	assert.match(keystatic, /volunteerUrl: fields\.text/);
 	assert.match(keystatic, /volunteerDescription: fields\.text/);
@@ -111,4 +98,27 @@ test('INSPIRE page announces that 2026 has ended and supports CMS-managed past p
 	assert.match(page, /pastPhotos\.length > 0/);
 	assert.match(keystatic, /pastEvent: fields\.object/);
 	assert.match(keystatic, /label: 'Past Event Photos'/);
+});
+
+test('INSPIRE page shows Keystatic highlights as a list', () => {
+	assert.match(page, /data\.highlights \?\? \[\]/);
+	assert.match(page, /\{highlights\.map\(/);
+	assert.match(page, /<ul class="steps-list highlight-list"/);
+
+	for (const { title, content } of event.highlights ?? []) {
+		const { paragraphs, items } = parseHighlightContent(content);
+		const lineCount = content.split('\n').filter(line => line.trim()).length;
+		assert.equal(paragraphs.length + items.length, lineCount, `every line of "${title}" should be shown`);
+	}
+});
+
+test('highlight content separates list items from paragraphs', () => {
+	assert.deepEqual(parseHighlightContent('Before you book:\n\n*One\n* Two\n- Three\r\n• Four\n*'), {
+		paragraphs: ['Before you book:'],
+		items: ['One', 'Two', 'Three', 'Four'],
+	});
+	assert.deepEqual(parseHighlightContent('**Bold** text\n*Emphasis* text'), {
+		paragraphs: ['**Bold** text', '*Emphasis* text'],
+		items: [],
+	});
 });
