@@ -196,6 +196,11 @@
         "image": "/sponsors/sponsors/logos/14/image.png",
         "widthMode": "custom",
         "width": 240
+      },
+      {
+        "name": "Engineering New Zealand Foundation",
+        "image": "/sponsors/sponsors/logos/15/image.png",
+        "width": 240
       }
     ]
   },
