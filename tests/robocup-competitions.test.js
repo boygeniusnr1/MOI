@@ -16,12 +16,16 @@ test('RoboCup Jr competitions button links to the dedicated dates page', () => {
 	assert.match(competitionsPage, /getEntry\('robocupCompetitions', 'robocup-competitions'\)/);
 	assert.match(competitionsPage, /<h1 class="display-lg">\{pageContent\?\.data\.title/);
 	assert.match(competitionsPage, /<p class="body-lg">\{pageContent\?\.data\.description/);
-	assert.match(keystaticConfig, /robocupCompetitions: singleton\([\s\S]*?label: 'RoboCup Competitions Page'[\s\S]*?title: fields\.text\(\{ label: 'Page Title' \}\)[\s\S]*?description: fields\.text\(\{ label: 'Page Description', multiline: true \}\)/);
+	assert.match(keystaticConfig, /robocupCompetitions: singleton\([\s\S]*?label: 'RoboCup Competitions Page'[\s\S]*?title: requiredText\(\{ label: 'Page Title' \}\)[\s\S]*?description: requiredText\(\{ label: 'Page Description', multiline: true \}\)/);
 	assert.match(contentConfig, /const robocupCompetitions = defineCollection\([\s\S]*?title: z\.string\(\),[\s\S]*?description: z\.string\(\)/);
 	assert.deepEqual(JSON.parse(competitionsContent), {
 		title: 'RoboCup Jr competitions',
-		description: '2027 regional and national dates, venues, and other details.',
+		description: '2027 regional and national dates and venues.',
 	});
+});
+
+test('RoboCup Jr dates table omits the internal details column', () => {
+	assert.doesNotMatch(competitionsPage, /Additional details|details:/);
 });
 
 test('RoboCup Jr dates page includes each supplied region and its known date', () => {

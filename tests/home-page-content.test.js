@@ -11,11 +11,18 @@ const site = JSON.parse(await readFile(new URL('../src/content/pages/site.json',
 test('homepage-specific content belongs to the Homepage singleton', () => {
 	assert.equal(site.home, undefined);
 	assert.equal(home.upcomingTitle, 'Intro to Robocup Jr workshop');
-	assert.equal(home.upcomingLinkUrl, '/events/inspire-2026');
-	assert.match(keystaticConfig, /home: singleton\([\s\S]*?upcomingLinkUrl: fields\.text\(\{ label: 'Register Now Link URL' \}\)/);
+	assert.equal(home.upcomingDescription, 'Join us for FREE in-school sessions');
+	assert.deepEqual(home.upcomingHighlights, []);
+	assert.equal(home.upcomingLinkUrl, 'mailto:samantha@ministryofinspiration.org');
+	assert.match(keystaticConfig, /home: singleton\([\s\S]*?upcomingLinkUrl: requiredText\(\{ label: 'Register Now Link URL' \}\)/);
 	assert.doesNotMatch(keystaticConfig, /Home Supporting Content/);
 	assert.match(contentConfig, /const home = defineCollection\([\s\S]*?upcomingLinkUrl: z\.string\(\)/);
 	assert.doesNotMatch(contentConfig, /home: z\.object\(/);
+});
+
+test('blank Keystatic text fields on the homepage do not break the build', () => {
+	assert.match(contentConfig, /upcomingLabel: z\.string\(\)\.optional\(\)/);
+	assert.match(contentConfig, /sponsorsDescription: z\.string\(\)\.optional\(\)/);
 });
 
 test('homepage content and the register button use the Homepage singleton', () => {

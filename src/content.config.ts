@@ -43,21 +43,22 @@ const home = defineCollection({
       description: z.string(),
       link: z.string(),
     })).optional(),
-    upcomingLabel: z.string(),
-    upcomingTitle: z.string(),
-    upcomingDescription: z.string(),
-    upcomingHighlights: z.array(z.string()),
-    upcomingLinkLabel: z.string(),
-    upcomingLinkUrl: z.string(),
-    baseLabel: z.string(),
-    baseTitle: z.string(),
-    baseDescription: z.string(),
-    headquartersTitle: z.string(),
-    headquartersDescription: z.string(),
-    reachTitle: z.string(),
-    reachDescription: z.string(),
-    sponsorsTitle: z.string(),
-    sponsorsDescription: z.string(),
+    // Keystatic omits blank text fields when saving, so older saves may lack these.
+    upcomingLabel: z.string().optional(),
+    upcomingTitle: z.string().optional(),
+    upcomingDescription: z.string().optional(),
+    upcomingHighlights: z.array(z.string()).optional(),
+    upcomingLinkLabel: z.string().optional(),
+    upcomingLinkUrl: z.string().optional(),
+    baseLabel: z.string().optional(),
+    baseTitle: z.string().optional(),
+    baseDescription: z.string().optional(),
+    headquartersTitle: z.string().optional(),
+    headquartersDescription: z.string().optional(),
+    reachTitle: z.string().optional(),
+    reachDescription: z.string().optional(),
+    sponsorsTitle: z.string().optional(),
+    sponsorsDescription: z.string().optional(),
   }),
 });
 
@@ -187,7 +188,7 @@ const aquabotsResources = defineCollection({
       resources: z.array(z.object({
         title: z.string(),
         description: z.string(),
-        linkLabel: z.string(),
+        linkLabel: z.string().optional(),
         file: z.string().nullable().optional(),
         url: z.string().optional(),
       })),
@@ -267,9 +268,10 @@ const programmes = defineCollection({
     images: z.array(z.string()).optional(),
     heroTitle: z.string().optional(),
     heroSubtitle: z.string().optional(),
+    // Keystatic saves this object for every programme, even where it is unused.
     pageContent: z.object({
       overview: z.object({
-        title: z.string(),
+        title: z.string().optional(),
         paragraphs: z.array(z.string()),
         facts: z.array(z.object({
           label: z.string(),
@@ -277,16 +279,16 @@ const programmes = defineCollection({
         })),
       }),
       registrationCard: z.object({
-        title: z.string(),
-        description: z.string(),
-        imageAlt: z.string(),
+        title: z.string().optional(),
+        description: z.string().optional(),
+        imageAlt: z.string().optional(),
         links: z.array(z.object({
           label: z.string(),
           url: z.string(),
         })),
       }),
       competitionCategories: z.object({
-        title: z.string(),
+        title: z.string().optional(),
         items: z.array(z.object({
           title: z.string(),
           description: z.string(),

@@ -6,16 +6,16 @@ import { getEntry } from 'astro:content';
 
 const pageContent = await getEntry('robocupCompetitions', 'robocup-competitions');
 const competitions = [
-	{ region: 'Wellington', venue: 'Victoria University of Wellington', date: '20 June 2027', details: ['Yes', 'Yes', 'pay us'] },
-	{ region: 'Christchurch', venue: 'Redcliffs School', date: '20 June 2027', details: ['Yes', 'Yes', 'free'] },
-	{ region: 'Marlborough', venue: 'To be confirmed', date: 'To be confirmed', details: [] },
-	{ region: 'Whakatane', venue: 'To be confirmed', date: 'To be confirmed', details: ['N/A? no interest'] },
-	{ region: 'Rotorua', venue: 'BC Chapman', date: '29 May 2027', details: ['Yes', 'Yes'] },
-	{ region: 'Auckland', venue: 'Sunnyhills Primary', date: '19 June 2027', details: ['Yes'] },
-	{ region: 'Northland', venue: 'Hurupaki Primary', date: '30 June 2027', details: ['Yes', 'Yes'] },
-	{ region: 'Nelson/Tasman', venue: 'Nelson Intermediate', date: '13 June 2027', details: ['Yes', 'free'] },
-	{ region: 'Online RoboCup', venue: 'Online', date: '24 September 2027', details: ['Yes'] },
-	{ region: 'Nationals', venue: 'Wellington - Victoria University of Wellington', date: 'To be confirmed', details: [] },
+	{ region: 'Wellington', venue: 'Victoria University of Wellington', date: '20 June 2027' },
+	{ region: 'Christchurch', venue: 'Redcliffs School', date: '20 June 2027' },
+	{ region: 'Marlborough', venue: 'To be confirmed', date: 'To be confirmed' },
+	{ region: 'Whakatane', venue: 'To be confirmed', date: 'To be confirmed' },
+	{ region: 'Rotorua', venue: 'BC Chapman', date: '29 May 2027' },
+	{ region: 'Auckland', venue: 'Sunnyhills Primary', date: '19 June 2027' },
+	{ region: 'Northland', venue: 'Hurupaki Primary', date: '30 June 2027' },
+	{ region: 'Nelson/Tasman', venue: 'Nelson Intermediate', date: '13 June 2027' },
+	{ region: 'Online RoboCup', venue: 'Online', date: '24 September 2027' },
+	{ region: 'Nationals', venue: 'Wellington - Victoria University of Wellington', date: 'To be confirmed' },
 ];
 ---
 
@@ -32,14 +32,14 @@ const competitions = [
 					<span>Competitions</span>
 				</nav>
 				<h1 class="display-lg">{pageContent?.data.title || 'RoboCup Jr competitions'}</h1>
-				<p class="body-lg">{pageContent?.data.description || '2027 regional and national dates, venues, and other details.'}</p>
+				<p class="body-lg">{pageContent?.data.description || '2027 regional and national dates and venues.'}</p>
 			</div>
 		</section>
 
 		<section class="competition-section surface-container-low" aria-labelledby="competition-title">
 			<div class="container">
 				<h2 class="display-md" id="competition-title">Competition dates 2027</h2>
-				<p class="body-md dates-intro">Details not yet confirmed are marked “To be confirmed”. Additional details are shown as supplied.</p>
+				<p class="body-md dates-intro">Details not yet confirmed are marked “To be confirmed”.</p>
 				<div class="dates-table-wrap">
 					<table class="dates-table">
 						<thead>
@@ -47,7 +47,6 @@ const competitions = [
 								<th scope="col">Region</th>
 								<th scope="col">Venue</th>
 								<th scope="col">Date</th>
-								<th scope="col">Additional details</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -56,7 +55,6 @@ const competitions = [
 									<th scope="row">{competition.region}</th>
 									<td data-label="Venue">{competition.venue}</td>
 									<td data-label="Date">{competition.date}</td>
-									<td data-label="Additional details">{competition.details.length ? competition.details.join(' / ') : 'Not provided'}</td>
 								</tr>
 							))}
 						</tbody>
