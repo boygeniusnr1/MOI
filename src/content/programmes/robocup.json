@@ -3,23 +3,26 @@
   "description": "A global initiative for students to develop their robotics and coding skills.",
   "category": "Robotics",
   "link": "/programmes/robocup",
+  "images": [
+    "/programme-images/robocup/images/0.jpg"
+  ],
   "heroTitle": "Robocup Jr",
   "heroSubtitle": "Empowering the next generation of roboticists in Nelson and beyond.",
   "pageContent": {
     "overview": {
       "title": "Robotics & Coding",
       "paragraphs": [
-        "Robocup Jr is a project-oriented educational initiative that sponsors local, regional, and international robotic events for young students.",
-        "Students can compete in three main categories: Search and Rescue, Soccer, and Theatre (OnStage). Each category challenges students to design, build, and program autonomous robots to complete specific tasks or performances."
+        "Robocup Jr is a project-oriented educational initiative that sponsors regional, national, and international robotic events for young students. MOI follows the rules set by Robocup Jr Australia.",
+        "Students can compete in three main categories: Search and Rescue, Soccer (nationals only), and Theatre (OnStage). Each category challenges students to design, build, and program autonomous robots to complete specific tasks or performances.\n\nThere is also an on-line competition in Art and/or Helper Bot."
       ],
       "facts": [
         {
           "label": "Ages",
-          "value": "Ages 8 - 19"
+          "value": "Ages 8 - 18"
         },
         {
           "label": "Categories",
-          "value": "Rescue, Soccer, Theatre"
+          "value": "Rescue and Theatre"
         },
         {
           "label": "Focus",
@@ -47,17 +50,33 @@
       "items": [
         {
           "title": "Rescue",
-          "description": "Design a robot that can navigate a complex terrain to find and \"save\" victims in a disaster scenario."
-        },
-        {
-          "title": "Soccer",
-          "description": "Two-on-two teams of autonomous robots play soccer against each other on a special field."
+          "description": "Design a robot that can navigate a complex terrain to find and \"save\" victims in a disaster scenario. \n\nFrom beginning to most advanced skills (not ages), join: Riley Rescue, Primary, Secondary, Open."
         },
         {
           "title": "OnStage",
-          "description": "Combine robotics with the arts. Create a choreographed performance with one or more robots."
+          "description": "Combine robotics with the arts. Create a choreographed performance or any type with one or more robots."
+        },
+        {
+          "title": "On-line",
+          "description": "Compete in Art or Helper Bot via video and presentation by submitting your work on-line before the National event."
+        },
+        {
+          "title": "Soccer (nationals only)",
+          "description": "Two-on-two teams of autonomous robots play soccer against each other on a special field. \nSoccer is only played at the national level, for more details, email samantha@ministiryofinspiration.org"
         }
       ]
     }
-  }
+  },
+  "philosophy": {},
+  "meta": {},
+  "sessions": [],
+  "threadLearning": {
+    "items": []
+  },
+  "recommendedFor": [],
+  "locations": [],
+  "registrationLinks": [],
+  "faqs": [],
+  "sections": [],
+  "highlights": []
 }
