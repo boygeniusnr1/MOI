@@ -24,14 +24,14 @@
         "location": "Westwave Aquatic Centre"
       },
       {
-        "title": "Christchurch regional competition",
-        "date": "19 September 2027 (to be confirmed)",
+        "title": " Ōtautahi Christchurch regional competition",
+        "date": "19 September 2027",
         "location": "Jellie Park Recreation Centre"
       },
       {
-        "title": "Gisborne regional competition",
+        "title": "Tairāwhiti Gisborne regional competition",
         "date": "To be confirmed",
-        "location": "Gisborne (venue to be confirmed)"
+        "location": "Kiwa Pool"
       },
       {
         "title": "Marlborough regional competition",
@@ -44,7 +44,7 @@
         "location": "Trust House Pool"
       },
       {
-        "title": "Nelson regional competition",
+        "title": "Nelson/Tasman regional competition",
         "date": "30–31 October 2027",
         "location": "Richmond Aquatics, Richmond"
       },
@@ -59,7 +59,7 @@
         "location": "Rotorua Aquatic Centre"
       },
       {
-        "title": "Wellington regional competition",
+        "title": "Te Whanganui-a-Tara Wellington regional competition",
         "date": "31 August 2027",
         "location": "Wellington Regional Aquatic Centre"
       },
@@ -88,12 +88,6 @@
       "description": "Plan your build, learn how the controller works, and prepare your robot for the water.",
       "resources": [
         {
-          "title": "NZ Aquabot Build Instructions",
-          "description": "Step-by-step student instructions for building an NZ AquaBot.",
-          "linkLabel": "Download build guide",
-          "file": "/resources/aquabots/groups/0/resources/0/file.docx"
-        },
-        {
           "title": "Controller Only Build Instructions",
           "description": "Online instructions for building the controller.",
           "linkLabel": "Open instructions",
@@ -109,12 +103,17 @@
           "title": "Cutting Guide for Pipes",
           "description": "Reference measurements for preparing the pipes used in the build.",
           "linkLabel": "Download cutting guide",
-          "file": "/resources/aquabots/groups/0/resources/3/file.pdf"
+          "file": "/resources/aquabots/groups/0/resources/2/file.pdf"
         },
         {
           "title": "Propellor Help Guide",
           "description": "A short guide to the AquaBot propellers.",
           "linkLabel": "Download propeller guide",
+          "file": "/resources/aquabots/groups/0/resources/3/file.pdf"
+        },
+        {
+          "title": "Student Build Guide",
+          "description": "Basic build instructions for student's to follow.",
           "file": "/resources/aquabots/groups/0/resources/4/file.pdf"
         }
       ]
@@ -132,7 +131,7 @@
         {
           "title": "2026 Nationals Information",
           "description": "Registration, dates, technical-report and factsheet deadlines, and practical details for the 2026 National competition.",
-          "linkLabel": "View Nationals information",
+          "linkLabel": "Register for 2026 Nationals",
           "url": "https://www.eventbrite.co.nz/e/nzaquabots-2026-nationals-tickets-1996778491219"
         }
       ]
