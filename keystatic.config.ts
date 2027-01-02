@@ -1,5 +1,10 @@
 import { config, fields, collection, singleton } from '@keystatic/core';
 
+// Keystatic drops blank text from the saved file. Use this for every field that
+// src/content.config.ts requires, so a blank is caught on save and not by the build.
+const requiredText = (options: { label: string; description?: string; multiline?: boolean }) =>
+  fields.text({ ...options, validation: { isRequired: true } });
+
 export default config({
   storage: import.meta.env.PROD || import.meta.env.VERCEL
     ? {
@@ -21,11 +26,11 @@ export default config({
       format: { contentField: 'content' },
       schema: {
         title: fields.slug({ name: { label: 'Title' } }),
-        date: fields.date({ label: 'Published Date' }),
-        description: fields.text({ label: 'Summary', multiline: true }),
+        date: fields.date({ label: 'Published Date', validation: { isRequired: true } }),
+        description: requiredText({ label: 'Summary', multiline: true }),
         content: fields.markdoc({ label: 'Content' }),
         author: fields.text({ label: 'Author' }),
-        tags: fields.array(fields.text({ label: 'Tag' }), {
+        tags: fields.array(requiredText({ label: 'Tag' }), {
           label: 'Tags',
           itemLabel: props => props.value,
         }),
@@ -37,11 +42,11 @@ export default config({
       path: 'src/content/products/*',
       format: { data: 'json' },
       schema: {
-        id: fields.text({ label: 'Product ID (must match Stripe)' }),
-        name: fields.text({ label: 'Display Name' }),
-        price: fields.number({ label: 'Price (NZD)' }),
-        displayOrder: fields.number({ label: 'Display order' }),
-        description: fields.text({ label: 'Description', multiline: true }),
+        id: requiredText({ label: 'Product ID (must match Stripe)' }),
+        name: requiredText({ label: 'Display Name' }),
+        price: fields.number({ label: 'Price (NZD)', validation: { isRequired: true } }),
+        displayOrder: fields.number({ label: 'Display order', validation: { isRequired: true } }),
+        description: requiredText({ label: 'Description', multiline: true }),
         shippingExempt: fields.checkbox({
           label: 'Shipping exempt',
           description: 'Enable for event registrations and other digital products that do not require shipping.',
@@ -53,6 +58,7 @@ export default config({
             label: 'Product Image',
             directory: 'public/product-images',
             publicPath: '/product-images/',
+            validation: { isRequired: true },
           }),
           {
             label: 'Product Images',
@@ -68,7 +74,7 @@ export default config({
       format: { data: 'json' },
       schema: {
         title: fields.slug({ name: { label: 'Title' } }),
-        description: fields.text({ label: 'Description', multiline: true }),
+        description: requiredText({ label: 'Description', multiline: true }),
         category: fields.select({
           label: 'Category',
           options: [
@@ -78,7 +84,7 @@ export default config({
           ],
           defaultValue: 'Education',
         }),
-        link: fields.text({ label: 'Link (e.g. /programmes/aquabots)' }),
+        link: requiredText({ label: 'Link (e.g. /programmes/aquabots)' }),
         linkLabel: fields.text({ label: 'Link Button Label (optional)' }),
         image: fields.image({
           label: 'Feature Image',
@@ -90,6 +96,7 @@ export default config({
             label: 'Programme Photo',
             directory: 'public/programme-images',
             publicPath: '/programme-images/',
+            validation: { isRequired: true },
           }),
           { label: 'Programme Photos', itemLabel: props => props.value?.filename || 'Programme Photo' }
         ),
@@ -98,14 +105,14 @@ export default config({
         pageContent: fields.object({
           overview: fields.object({
             title: fields.text({ label: 'Overview Title' }),
-            paragraphs: fields.array(fields.text({ label: 'Paragraph', multiline: true }), {
+            paragraphs: fields.array(requiredText({ label: 'Paragraph', multiline: true }), {
               label: 'Overview Paragraphs',
               itemLabel: props => props.value || 'Paragraph',
             }),
             facts: fields.array(
               fields.object({
-                label: fields.text({ label: 'Fact Label' }),
-                value: fields.text({ label: 'Fact Value' }),
+                label: requiredText({ label: 'Fact Label' }),
+                value: requiredText({ label: 'Fact Value' }),
               }),
               { label: 'Key Facts', itemLabel: props => props.fields.label.value }
             ),
@@ -116,8 +123,8 @@ export default config({
             imageAlt: fields.text({ label: 'Image Description' }),
             links: fields.array(
               fields.object({
-                label: fields.text({ label: 'Button Label' }),
-                url: fields.text({ label: 'Button URL' }),
+                label: requiredText({ label: 'Button Label' }),
+                url: requiredText({ label: 'Button URL' }),
               }),
               { label: 'Card Buttons', itemLabel: props => props.fields.label.value }
             ),
@@ -126,8 +133,8 @@ export default config({
             title: fields.text({ label: 'Categories Heading' }),
             items: fields.array(
               fields.object({
-                title: fields.text({ label: 'Category Title' }),
-                description: fields.text({ label: 'Category Description', multiline: true }),
+                title: requiredText({ label: 'Category Title' }),
+                description: requiredText({ label: 'Category Description', multiline: true }),
               }),
               { label: 'Categories', itemLabel: props => props.fields.title.value }
             ),
@@ -144,54 +151,54 @@ export default config({
         }),
         sessions: fields.array(
           fields.object({
-            title: fields.text({ label: 'Session Title' }),
-            subtitle: fields.text({ label: 'Subtitle' }),
-            content: fields.text({ label: 'Content', multiline: true }),
-            exampleTitle: fields.text({ label: 'Example Title' }),
-            exampleContent: fields.text({ label: 'Example Content', multiline: true }),
+            title: requiredText({ label: 'Session Title' }),
+            subtitle: requiredText({ label: 'Subtitle' }),
+            content: requiredText({ label: 'Content', multiline: true }),
+            exampleTitle: requiredText({ label: 'Example Title' }),
+            exampleContent: requiredText({ label: 'Example Content', multiline: true }),
           }),
           { label: 'Sessions (e.g. Ignite, Explore, Create)', itemLabel: props => props.fields.title.value }
         ),
         threadLearning: fields.object({
           title: fields.text({ label: 'Title' }),
           content: fields.text({ label: 'Content', multiline: true }),
-          items: fields.array(fields.text({ label: 'Item' }), { label: 'Learning Items' }),
+          items: fields.array(requiredText({ label: 'Item' }), { label: 'Learning Items' }),
         }),
         recommendedFor: fields.array(
           fields.object({
-            title: fields.text({ label: 'Title' }),
-            description: fields.text({ label: 'Description' }),
+            title: requiredText({ label: 'Title' }),
+            description: requiredText({ label: 'Description' }),
           }),
           { label: 'Recommended For', itemLabel: props => props.fields.title.value }
         ),
         locations: fields.array(
           fields.object({
-            name: fields.text({ label: 'Location Name' }),
-            address: fields.text({ label: 'Address' }),
+            name: requiredText({ label: 'Location Name' }),
+            address: requiredText({ label: 'Address' }),
           }),
           { label: 'Locations', itemLabel: props => props.fields.name.value }
         ),
         schedule: fields.text({ label: 'Schedule (e.g. Classes run from 9-245)' }),
         registrationLinks: fields.array(
           fields.object({
-            label: fields.text({ label: 'Label' }),
-            url: fields.text({ label: 'URL' }),
+            label: requiredText({ label: 'Label' }),
+            url: requiredText({ label: 'URL' }),
           }),
           { label: 'Registration Links', itemLabel: props => props.fields.label.value }
         ),
         cost: fields.text({ label: 'Cost Details', multiline: true }),
         faqs: fields.array(
           fields.object({
-            question: fields.text({ label: 'Question' }),
-            answer: fields.text({ label: 'Answer', multiline: true }),
+            question: requiredText({ label: 'Question' }),
+            answer: requiredText({ label: 'Answer', multiline: true }),
           }),
           { label: 'FAQs', itemLabel: props => props.fields.question.value }
         ),
         sections: fields.array(
           fields.object({
-            title: fields.text({ label: 'Section Title' }),
+            title: requiredText({ label: 'Section Title' }),
             content: fields.text({ label: 'Section Content', multiline: true }),
-            items: fields.array(fields.text({ label: 'Item' }), { label: 'Section Items' }),
+            items: fields.array(requiredText({ label: 'Item' }), { label: 'Section Items' }),
             linkText: fields.text({ label: 'Inline Link Text' }),
             linkUrl: fields.text({ label: 'Inline Link URL' }),
             image: fields.image({
@@ -204,8 +211,8 @@ export default config({
         ),
         highlights: fields.array(
           fields.object({
-            title: fields.text({ label: 'Highlight Title' }),
-            content: fields.text({ label: 'Highlight Content', multiline: true }),
+            title: requiredText({ label: 'Highlight Title' }),
+            content: requiredText({ label: 'Highlight Content', multiline: true }),
           }),
           { label: 'Highlights', itemLabel: props => props.fields.title.value }
         ),
@@ -218,10 +225,10 @@ export default config({
       format: { data: 'json' },
       schema: {
         title: fields.slug({ name: { label: 'Title' } }),
-        date: fields.text({ label: 'Date (e.g. April 14-16, 2026)' }),
-        description: fields.text({ label: 'Description', multiline: true }),
-        location: fields.text({ label: 'Location' }),
-        link: fields.text({ label: 'Link' }),
+        date: requiredText({ label: 'Date (e.g. April 14-16, 2026)' }),
+        description: requiredText({ label: 'Description', multiline: true }),
+        location: requiredText({ label: 'Location' }),
+        link: requiredText({ label: 'Link' }),
         image: fields.image({
           label: 'Feature Image',
           directory: 'src/assets/event-photos',
@@ -232,6 +239,7 @@ export default config({
             label: 'Event Photo',
             directory: 'src/assets/event-photos',
             publicPath: '/event-photos/',
+            validation: { isRequired: true },
           }),
           { label: 'Event Photos', itemLabel: props => props.value?.filename || 'Event Photo' }
         ),
@@ -269,10 +277,10 @@ export default config({
         }, { label: 'Past Event (ended notice and photos)' }),
         sections: fields.array(
           fields.object({
-            title: fields.text({ label: 'Section Title' }),
+            title: requiredText({ label: 'Section Title' }),
             content: fields.text({ label: 'Section Content', multiline: true }),
             items: fields.array(
-              fields.text({ label: 'List Item', multiline: true }),
+              requiredText({ label: 'List Item', multiline: true }),
               { label: 'List Items', itemLabel: props => props.value || 'List item' }
             ),
             image: fields.image({
@@ -285,8 +293,8 @@ export default config({
         ),
         highlights: fields.array(
           fields.object({
-            title: fields.text({ label: 'Highlight Title' }),
-            content: fields.text({ label: 'Highlight Content', multiline: true }),
+            title: requiredText({ label: 'Highlight Title' }),
+            content: requiredText({ label: 'Highlight Content', multiline: true }),
           }),
           { label: 'Highlights', itemLabel: props => props.fields.title.value }
         ),
@@ -301,39 +309,39 @@ export default config({
       path: 'src/content/pages/home',
       format: { data: 'json' },
       schema: {
-        heroTitle: fields.text({ label: 'Hero Title' }),
-        heroSubtitle: fields.text({ label: 'Hero Subtitle', multiline: true }),
+        heroTitle: requiredText({ label: 'Hero Title' }),
+        heroSubtitle: requiredText({ label: 'Hero Subtitle', multiline: true }),
         metrics: fields.array(
           fields.object({
-            value: fields.text({ label: 'Value (e.g. 5000+)' }),
-            label: fields.text({ label: 'Label' }),
+            value: requiredText({ label: 'Value (e.g. 5000+)' }),
+            label: requiredText({ label: 'Label' }),
           }),
           { label: 'Metrics', itemLabel: props => props.fields.label.value }
         ),
         pillars: fields.array(
           fields.object({
-            number: fields.text({ label: 'Number (e.g. 01)' }),
-            title: fields.text({ label: 'Title' }),
-            description: fields.text({ label: 'Description', multiline: true }),
-            link: fields.text({ label: 'Link' }),
+            number: requiredText({ label: 'Number (e.g. 01)' }),
+            title: requiredText({ label: 'Title' }),
+            description: requiredText({ label: 'Description', multiline: true }),
+            link: requiredText({ label: 'Link' }),
           }),
           { label: 'Pillars', itemLabel: props => props.fields.title.value }
         ),
-        upcomingLabel: fields.text({ label: 'Upcoming Label' }),
-        upcomingTitle: fields.text({ label: 'Upcoming Title' }),
-        upcomingDescription: fields.text({ label: 'Upcoming Description', multiline: true }),
-        upcomingHighlights: fields.array(fields.text({ label: 'Highlight' }), { label: 'Upcoming Highlights' }),
-        upcomingLinkLabel: fields.text({ label: 'Upcoming Link Label' }),
-        upcomingLinkUrl: fields.text({ label: 'Register Now Link URL' }),
-        baseLabel: fields.text({ label: 'Base Label' }),
-        baseTitle: fields.text({ label: 'Base Title' }),
-        baseDescription: fields.text({ label: 'Base Description', multiline: true }),
-        headquartersTitle: fields.text({ label: 'Headquarters Title' }),
-        headquartersDescription: fields.text({ label: 'Headquarters Description', multiline: true }),
-        reachTitle: fields.text({ label: 'Reach Title' }),
-        reachDescription: fields.text({ label: 'Reach Description', multiline: true }),
-        sponsorsTitle: fields.text({ label: 'Sponsors Title' }),
-        sponsorsDescription: fields.text({ label: 'Sponsors Description', multiline: true }),
+        upcomingLabel: requiredText({ label: 'Upcoming Label' }),
+        upcomingTitle: requiredText({ label: 'Upcoming Title' }),
+        upcomingDescription: requiredText({ label: 'Upcoming Description', multiline: true }),
+        upcomingHighlights: fields.array(requiredText({ label: 'Highlight' }), { label: 'Upcoming Highlights' }),
+        upcomingLinkLabel: requiredText({ label: 'Upcoming Link Label' }),
+        upcomingLinkUrl: requiredText({ label: 'Register Now Link URL' }),
+        baseLabel: requiredText({ label: 'Base Label' }),
+        baseTitle: requiredText({ label: 'Base Title' }),
+        baseDescription: requiredText({ label: 'Base Description', multiline: true }),
+        headquartersTitle: requiredText({ label: 'Headquarters Title' }),
+        headquartersDescription: requiredText({ label: 'Headquarters Description', multiline: true }),
+        reachTitle: requiredText({ label: 'Reach Title' }),
+        reachDescription: requiredText({ label: 'Reach Description', multiline: true }),
+        sponsorsTitle: requiredText({ label: 'Sponsors Title' }),
+        sponsorsDescription: requiredText({ label: 'Sponsors Description', multiline: true }),
       },
     }),
     site: singleton({
@@ -342,64 +350,64 @@ export default config({
       format: { data: 'json' },
       schema: {
         navigation: fields.object({
-          programmes: fields.text({ label: 'Programmes' }),
-          events: fields.text({ label: 'Events' }),
-          media: fields.text({ label: 'Media' }),
-          shop: fields.text({ label: 'Shop' }),
-          about: fields.text({ label: 'About' }),
-          signUp: fields.text({ label: 'Sign Up' }),
+          programmes: requiredText({ label: 'Programmes' }),
+          events: requiredText({ label: 'Events' }),
+          media: requiredText({ label: 'Media' }),
+          shop: requiredText({ label: 'Shop' }),
+          about: requiredText({ label: 'About' }),
+          signUp: requiredText({ label: 'Sign Up' }),
         }, { label: 'Navigation' }),
         footer: fields.object({
-          description: fields.text({ label: 'Description', multiline: true }),
-          programmesHeading: fields.text({ label: 'Programmes Heading' }),
-          organizationHeading: fields.text({ label: 'Organisation Heading' }),
-          newsletterHeading: fields.text({ label: 'Newsletter Heading' }),
-          newsletterDescription: fields.text({ label: 'Newsletter Description', multiline: true }),
-          newsletterButton: fields.text({ label: 'Newsletter Button' }),
-          copyright: fields.text({ label: 'Copyright' }),
+          description: requiredText({ label: 'Description', multiline: true }),
+          programmesHeading: requiredText({ label: 'Programmes Heading' }),
+          organizationHeading: requiredText({ label: 'Organisation Heading' }),
+          newsletterHeading: requiredText({ label: 'Newsletter Heading' }),
+          newsletterDescription: requiredText({ label: 'Newsletter Description', multiline: true }),
+          newsletterButton: requiredText({ label: 'Newsletter Button' }),
+          copyright: requiredText({ label: 'Copyright' }),
           organizationLinks: fields.array(fields.object({
-            label: fields.text({ label: 'Label' }),
-            url: fields.text({ label: 'URL' }),
+            label: requiredText({ label: 'Label' }),
+            url: requiredText({ label: 'URL' }),
           }), { label: 'Organisation Links', itemLabel: props => props.fields.label.value }),
           programmeLinks: fields.array(fields.object({
-            label: fields.text({ label: 'Label' }),
-            url: fields.text({ label: 'URL' }),
+            label: requiredText({ label: 'Label' }),
+            url: requiredText({ label: 'URL' }),
           }), { label: 'Programme Links', itemLabel: props => props.fields.label.value }),
           socialLinks: fields.array(fields.object({
-            label: fields.text({ label: 'Label' }),
-            url: fields.text({ label: 'URL' }),
+            label: requiredText({ label: 'Label' }),
+            url: requiredText({ label: 'URL' }),
           }), { label: 'Social Links', itemLabel: props => props.fields.label.value }),
         }, { label: 'Footer' }),
         contact: fields.object({
-          eyebrow: fields.text({ label: 'Eyebrow' }),
-          title: fields.text({ label: 'Title' }),
-          description: fields.text({ label: 'Description', multiline: true }),
-          headquartersTitle: fields.text({ label: 'Headquarters Heading' }),
-          headquarters: fields.text({ label: 'Headquarters' }),
-          emailTitle: fields.text({ label: 'Email Heading' }),
-          socialTitle: fields.text({ label: 'Social Heading' }),
-          emailCtaTitle: fields.text({ label: 'Email CTA Title' }),
-          emailCtaDescription: fields.text({ label: 'Email CTA Description', multiline: true }),
-          emailButton: fields.text({ label: 'Email Button' }),
-          email: fields.text({ label: 'Email Address' }),
+          eyebrow: requiredText({ label: 'Eyebrow' }),
+          title: requiredText({ label: 'Title' }),
+          description: requiredText({ label: 'Description', multiline: true }),
+          headquartersTitle: requiredText({ label: 'Headquarters Heading' }),
+          headquarters: requiredText({ label: 'Headquarters' }),
+          emailTitle: requiredText({ label: 'Email Heading' }),
+          socialTitle: requiredText({ label: 'Social Heading' }),
+          emailCtaTitle: requiredText({ label: 'Email CTA Title' }),
+          emailCtaDescription: requiredText({ label: 'Email CTA Description', multiline: true }),
+          emailButton: requiredText({ label: 'Email Button' }),
+          email: requiredText({ label: 'Email Address' }),
           socials: fields.array(fields.object({
-            label: fields.text({ label: 'Label' }),
-            url: fields.text({ label: 'URL' }),
+            label: requiredText({ label: 'Label' }),
+            url: requiredText({ label: 'URL' }),
           }), { label: 'Social Profiles', itemLabel: props => props.fields.label.value }),
         }, { label: 'Contact Page' }),
         sponsors: fields.object({
-          eyebrow: fields.text({ label: 'Eyebrow' }),
-          title: fields.text({ label: 'Title' }),
-          description: fields.text({ label: 'Description', multiline: true }),
-          missionTitle: fields.text({ label: 'Mission Title' }),
-          missionParagraphs: fields.array(fields.text({ label: 'Paragraph', multiline: true }), { label: 'Mission Paragraphs' }),
-          sponsorsTitle: fields.text({ label: 'Sponsors Heading' }),
-          ctaTitle: fields.text({ label: 'CTA Title' }),
-          ctaDescription: fields.text({ label: 'CTA Description', multiline: true }),
-          ctaButton: fields.text({ label: 'CTA Button' }),
+          eyebrow: requiredText({ label: 'Eyebrow' }),
+          title: requiredText({ label: 'Title' }),
+          description: requiredText({ label: 'Description', multiline: true }),
+          missionTitle: requiredText({ label: 'Mission Title' }),
+          missionParagraphs: fields.array(requiredText({ label: 'Paragraph', multiline: true }), { label: 'Mission Paragraphs' }),
+          sponsorsTitle: requiredText({ label: 'Sponsors Heading' }),
+          ctaTitle: requiredText({ label: 'CTA Title' }),
+          ctaDescription: requiredText({ label: 'CTA Description', multiline: true }),
+          ctaButton: requiredText({ label: 'CTA Button' }),
           logos: fields.array(fields.object({
-            name: fields.text({ label: 'Name' }),
-            image: fields.image({ label: 'Logo', directory: 'public/sponsors', publicPath: '/sponsors/' }),
+            name: requiredText({ label: 'Name' }),
+            image: fields.image({ label: 'Logo', directory: 'public/sponsors', publicPath: '/sponsors/', validation: { isRequired: true } }),
             widthMode: fields.select({
               label: 'Width Behavior',
               options: [
@@ -412,45 +420,45 @@ export default config({
           }), { label: 'Sponsor Logos', itemLabel: props => props.fields.name.value }),
         }, { label: 'Sponsors Page' }),
         signup: fields.object({
-          eyebrow: fields.text({ label: 'Eyebrow' }),
-          title: fields.text({ label: 'Title' }),
-          description: fields.text({ label: 'Description', multiline: true }),
-          nameLabel: fields.text({ label: 'Name Label' }),
-          namePlaceholder: fields.text({ label: 'Name Placeholder' }),
-          emailLabel: fields.text({ label: 'Email Label' }),
-          emailPlaceholder: fields.text({ label: 'Email Placeholder' }),
-          newsletterLabel: fields.text({ label: 'Newsletter Label' }),
-          eventsLabel: fields.text({ label: 'Events Label' }),
-          submitLabel: fields.text({ label: 'Submit Label' }),
-          privacyNote: fields.text({ label: 'Privacy Note' }),
+          eyebrow: requiredText({ label: 'Eyebrow' }),
+          title: requiredText({ label: 'Title' }),
+          description: requiredText({ label: 'Description', multiline: true }),
+          nameLabel: requiredText({ label: 'Name Label' }),
+          namePlaceholder: requiredText({ label: 'Name Placeholder' }),
+          emailLabel: requiredText({ label: 'Email Label' }),
+          emailPlaceholder: requiredText({ label: 'Email Placeholder' }),
+          newsletterLabel: requiredText({ label: 'Newsletter Label' }),
+          eventsLabel: requiredText({ label: 'Events Label' }),
+          submitLabel: requiredText({ label: 'Submit Label' }),
+          privacyNote: requiredText({ label: 'Privacy Note' }),
         }, { label: 'Signup Page' }),
         shop: fields.object({
-          eyebrow: fields.text({ label: 'Eyebrow' }),
-          title: fields.text({ label: 'Title' }),
-          description: fields.text({ label: 'Description', multiline: true }),
-          educationalDiscountsTitle: fields.text({ label: 'Educational Discounts Title' }),
-          educationalDiscountsText: fields.text({ label: 'Educational Discounts Text', multiline: true }),
-          shippingTitle: fields.text({ label: 'Shipping Title' }),
-          shippingText: fields.text({ label: 'Shipping Text', multiline: true }),
-          missionTitle: fields.text({ label: 'Mission Title' }),
-          missionText: fields.text({ label: 'Mission Text', multiline: true }),
-          cartTitle: fields.text({ label: 'Cart Title' }),
-          emptyCart: fields.text({ label: 'Empty Cart Text' }),
-          totalLabel: fields.text({ label: 'Total Label' }),
-          checkoutLabel: fields.text({ label: 'Checkout Label' }),
+          eyebrow: requiredText({ label: 'Eyebrow' }),
+          title: requiredText({ label: 'Title' }),
+          description: requiredText({ label: 'Description', multiline: true }),
+          educationalDiscountsTitle: requiredText({ label: 'Educational Discounts Title' }),
+          educationalDiscountsText: requiredText({ label: 'Educational Discounts Text', multiline: true }),
+          shippingTitle: requiredText({ label: 'Shipping Title' }),
+          shippingText: requiredText({ label: 'Shipping Text', multiline: true }),
+          missionTitle: requiredText({ label: 'Mission Title' }),
+          missionText: requiredText({ label: 'Mission Text', multiline: true }),
+          cartTitle: requiredText({ label: 'Cart Title' }),
+          emptyCart: requiredText({ label: 'Empty Cart Text' }),
+          totalLabel: requiredText({ label: 'Total Label' }),
+          checkoutLabel: requiredText({ label: 'Checkout Label' }),
         }, { label: 'Shop Page' }),
         listings: fields.object({
-          programmesEyebrow: fields.text({ label: 'Programmes Eyebrow' }),
-          programmesTitle: fields.text({ label: 'Programmes Title' }),
-          programmesFilterLabel: fields.text({ label: 'Programmes Filter Label' }),
-          eventsEyebrow: fields.text({ label: 'Events Eyebrow' }),
-          eventsTitle: fields.text({ label: 'Events Title' }),
-          eventsDescription: fields.text({ label: 'Events Description', multiline: true }),
-          mediaEyebrow: fields.text({ label: 'Media Eyebrow' }),
-          mediaTitle: fields.text({ label: 'Media Title' }),
-          mediaDescription: fields.text({ label: 'Media Description', multiline: true }),
-          learnMoreLabel: fields.text({ label: 'Learn More Label' }),
-          readMoreLabel: fields.text({ label: 'Read More Label' }),
+          programmesEyebrow: requiredText({ label: 'Programmes Eyebrow' }),
+          programmesTitle: requiredText({ label: 'Programmes Title' }),
+          programmesFilterLabel: requiredText({ label: 'Programmes Filter Label' }),
+          eventsEyebrow: requiredText({ label: 'Events Eyebrow' }),
+          eventsTitle: requiredText({ label: 'Events Title' }),
+          eventsDescription: requiredText({ label: 'Events Description', multiline: true }),
+          mediaEyebrow: requiredText({ label: 'Media Eyebrow' }),
+          mediaTitle: requiredText({ label: 'Media Title' }),
+          mediaDescription: requiredText({ label: 'Media Description', multiline: true }),
+          learnMoreLabel: requiredText({ label: 'Learn More Label' }),
+          readMoreLabel: requiredText({ label: 'Read More Label' }),
         }, { label: 'Listing Pages' }),
       },
     }),
@@ -459,22 +467,22 @@ export default config({
       path: 'src/content/pages/aquabots-resources',
       format: { data: 'json' },
       schema: {
-        title: fields.text({ label: 'Page Title' }),
-        description: fields.text({ label: 'Page Description', multiline: true }),
-        programmeLinkLabel: fields.text({ label: 'AquaBots Breadcrumb Label' }),
-        indexTitle: fields.text({ label: 'Section Index Title' }),
+        title: requiredText({ label: 'Page Title' }),
+        description: requiredText({ label: 'Page Description', multiline: true }),
+        programmeLinkLabel: requiredText({ label: 'AquaBots Breadcrumb Label' }),
+        indexTitle: requiredText({ label: 'Section Index Title' }),
         eventSection: fields.object({
-          title: fields.text({ label: 'Events Section Title' }),
-          description: fields.text({ label: 'Events Section Description', multiline: true }),
-          eventLabel: fields.text({ label: 'Event Column Label' }),
-          dateLabel: fields.text({ label: 'Date Column Label' }),
-          locationLabel: fields.text({ label: 'Location Column Label' }),
-          linkLabel: fields.text({ label: 'Registration Link Label' }),
+          title: requiredText({ label: 'Events Section Title' }),
+          description: requiredText({ label: 'Events Section Description', multiline: true }),
+          eventLabel: requiredText({ label: 'Event Column Label' }),
+          dateLabel: requiredText({ label: 'Date Column Label' }),
+          locationLabel: requiredText({ label: 'Location Column Label' }),
+          linkLabel: requiredText({ label: 'Registration Link Label' }),
           events: fields.array(
             fields.object({
-              title: fields.text({ label: 'Event Name' }),
-              date: fields.text({ label: 'Date' }),
-              location: fields.text({ label: 'Location / Venue' }),
+              title: requiredText({ label: 'Event Name' }),
+              date: requiredText({ label: 'Date' }),
+              location: requiredText({ label: 'Location / Venue' }),
               linkLabel: fields.text({ label: 'Optional Link Label' }),
               url: fields.text({ label: 'Optional Link URL' }),
             }),
@@ -483,12 +491,12 @@ export default config({
         }, { label: 'Event Dates and Locations' }),
         groups: fields.array(
           fields.object({
-            title: fields.text({ label: 'Group Title' }),
-            description: fields.text({ label: 'Group Description', multiline: true }),
+            title: requiredText({ label: 'Group Title' }),
+            description: requiredText({ label: 'Group Description', multiline: true }),
             resources: fields.array(
               fields.object({
-                title: fields.text({ label: 'Resource Title' }),
-                description: fields.text({ label: 'Resource Description', multiline: true }),
+                title: requiredText({ label: 'Resource Title' }),
+                description: requiredText({ label: 'Resource Description', multiline: true }),
                 linkLabel: fields.text({ label: 'Link Label' }),
                 file: fields.file({
                   label: 'Uploaded File',
@@ -503,28 +511,28 @@ export default config({
           { label: 'Resource Groups', itemLabel: props => props.fields.title.value }
         ),
         masterclasses: fields.object({
-          title: fields.text({ label: 'Masterclasses Section Title' }),
-          description: fields.text({ label: 'Description', multiline: true }),
-          schedule: fields.text({ label: 'Schedule / Timing' }),
+          title: requiredText({ label: 'Masterclasses Section Title' }),
+          description: requiredText({ label: 'Description', multiline: true }),
+          schedule: requiredText({ label: 'Schedule / Timing' }),
           topics: fields.array(
             fields.object({
-              title: fields.text({ label: 'Topic Title' }),
-              description: fields.text({ label: 'Topic Description', multiline: true }),
+              title: requiredText({ label: 'Topic Title' }),
+              description: requiredText({ label: 'Topic Description', multiline: true }),
             }),
             { label: 'Masterclass Topics', itemLabel: props => props.fields.title.value }
           ),
         }, { label: 'Online Masterclasses' }),
         contact: fields.object({
-          title: fields.text({ label: 'Contact Section Title' }),
-          description: fields.text({ label: 'Contact Description', multiline: true }),
-          name: fields.text({ label: 'Contact Name' }),
-          email: fields.text({ label: 'Contact Email' }),
-          linkLabel: fields.text({ label: 'Contact Link Label' }),
+          title: requiredText({ label: 'Contact Section Title' }),
+          description: requiredText({ label: 'Contact Description', multiline: true }),
+          name: requiredText({ label: 'Contact Name' }),
+          email: requiredText({ label: 'Contact Email' }),
+          linkLabel: requiredText({ label: 'Contact Link Label' }),
           buildDay: fields.object({
-            title: fields.text({ label: 'Build Day Title' }),
-            name: fields.text({ label: 'Build Day Contact Name' }),
-            email: fields.text({ label: 'Build Day Contact Email' }),
-            linkLabel: fields.text({ label: 'Build Day Link Label' }),
+            title: requiredText({ label: 'Build Day Title' }),
+            name: requiredText({ label: 'Build Day Contact Name' }),
+            email: requiredText({ label: 'Build Day Contact Email' }),
+            linkLabel: requiredText({ label: 'Build Day Link Label' }),
           }, { label: 'Build Day Contact' }),
         }, { label: 'Contact Details' }),
       },
@@ -534,8 +542,8 @@ export default config({
       path: 'src/content/pages/robocup-competitions',
       format: { data: 'json' },
       schema: {
-        title: fields.text({ label: 'Page Title' }),
-        description: fields.text({ label: 'Page Description', multiline: true }),
+        title: requiredText({ label: 'Page Title' }),
+        description: requiredText({ label: 'Page Description', multiline: true }),
       },
     }),
     about: singleton({
@@ -543,12 +551,12 @@ export default config({
       path: 'src/content/pages/about',
       format: { contentField: 'content' },
       schema: {
-        title: fields.text({ label: 'Title' }),
+        title: requiredText({ label: 'Title' }),
         subtitle: fields.text({ label: 'Subtitle', multiline: true }),
         content: fields.markdoc({ label: 'Main Story Content' }),
         mission: fields.object({
-          title: fields.text({ label: 'Mission Title' }),
-          text: fields.text({ label: 'Mission Text', multiline: true }),
+          title: requiredText({ label: 'Mission Title' }),
+          text: requiredText({ label: 'Mission Text', multiline: true }),
         }),
         teamTitle: fields.text({ label: 'Team Section Title' }),
         teamDescription: fields.text({ label: 'Team Description', multiline: true }),
@@ -559,8 +567,8 @@ export default config({
               directory: 'src/assets/team-images',
               publicPath: '/team-images/',
             }),
-            name: fields.text({ label: 'Name' }),
-            title: fields.text({ label: 'Title' }),
+            name: requiredText({ label: 'Name' }),
+            title: requiredText({ label: 'Title' }),
           }),
           { label: 'Team Members', itemLabel: props => props.fields.name.value }
         ),

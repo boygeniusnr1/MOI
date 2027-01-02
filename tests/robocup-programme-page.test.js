@@ -26,7 +26,8 @@ test('RoboCup Jr page fields are available in Keystatic and match the Astro sche
 	assert.equal(programme.pageContent.overview.title, 'Robotics & Coding');
 	assert.deepEqual(programme.pageContent.competitionCategories.items.map(({ title }) => title), [
 		'Rescue',
-		'Soccer',
 		'OnStage',
+		'On-line',
+		'Soccer (nationals only)',
 	]);
 });

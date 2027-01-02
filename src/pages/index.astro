@@ -8,6 +8,7 @@ import { getEntry } from 'astro:content';
 const home = await getEntry('home', 'home');
 const site = await getEntry('site', 'site');
 const homeContent = home?.data;
+const upcomingHighlights = homeContent?.upcomingHighlights || [];
 const sponsorLogos = site?.data.sponsors.logos || [];
 const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 	heroTitle: "Inspiring young minds through STEAMS learning",
@@ -48,9 +49,11 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 					<span class="label-md">{homeContent?.upcomingLabel || 'Upcoming Event'}</span>
 					<h3 class="display-sm">{homeContent?.upcomingTitle || 'INSPIRE Festival 2026'}</h3>
 					<p class="body-sm">{homeContent?.upcomingDescription || 'Join us for a celebration of curiosity and innovation.'}</p>
-					<ul class="event-list">
-						{(homeContent?.upcomingHighlights || ['School sessions', 'Creative labs', 'Regional showcase']).map(highlight => <li>{highlight}</li>)}
-					</ul>
+					{upcomingHighlights.length > 0 && (
+						<ul class="event-list">
+							{upcomingHighlights.map(highlight => <li>{highlight}</li>)}
+						</ul>
+					)}
 					<a href={homeContent?.upcomingLinkUrl || '/events/inspire-2026'} class="btn-tertiary">{homeContent?.upcomingLinkLabel || 'Register Now'}</a>
 				</div>
 			</div>
@@ -362,6 +365,12 @@ const { heroTitle, heroSubtitle, metrics = [], pillars = [] } = home?.data || {
 		border-radius: 50%;
 		background: var(--secondary);
 		box-shadow: 0 0 0 4px rgba(255, 217, 61, 0.15);
+	}
+
+	.hero-visual .card .btn-tertiary {
+		overflow-wrap: anywhere;
+		letter-spacing: 0;
+		text-transform: none;
 	}
 
 	.hero-visual .card p {

@@ -140,7 +140,7 @@ if (!data.contact.email.includes('@')) {
 												rel={isExternal ? 'noopener noreferrer' : undefined}
 												download={resource.file ? true : undefined}
 											>
-												<span>{resource.linkLabel}</span>
+												<span>{resource.linkLabel || (resource.file ? 'Download' : 'Open link')}</span>
 												<svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
 													<path d="M5 12h13m-5-5 5 5-5 5" />
 												</svg>

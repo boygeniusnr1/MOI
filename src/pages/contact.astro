@@ -28,7 +28,7 @@ const content = site?.data.contact;
 					</div>
 					<div class="info-block">
 						<h3 class="display-sm">{content?.emailTitle || 'Email'}</h3>
-						<p class="body-md"><a href={`mailto:${content?.email || 'info@ministryofinspiration.org'}`} class="body-md">{content?.email || 'info@ministryofinspiration.org'}</a></p>
+						<p class="body-md"><a href={`mailto:${content?.email || 'admin@ministryofinspiration.org'}`} class="body-md">{content?.email || 'admin@ministryofinspiration.org'}</a></p>
 					</div>
 					<div class="info-block">
 						<h3 class="display-sm">{content?.socialTitle || 'Social'}</h3>
@@ -41,7 +41,7 @@ const content = site?.data.contact;
 				<div class="contact-cta-container surface-container-lowest shadow-ambient">
 					<h3 class="display-sm">{content?.emailCtaTitle || 'Send us an email'}</h3>
 					<p class="body-md">{content?.emailCtaDescription || 'The quickest way to reach us is via email. We aim to respond to all inquiries within 24-48 hours.'}</p>
-					<a href={`mailto:${content?.email || 'info@ministryofinspiration.org'}`} class="btn-primary email-btn">
+					<a href={`mailto:${content?.email || 'admin@ministryofinspiration.org'}`} class="btn-primary email-btn">
 						{content?.emailButton || 'Email Us'}
 					</a>
 				</div>
