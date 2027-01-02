@@ -7,12 +7,8 @@
       "label": "Active Programmes"
     },
     {
-      "value": "10000+ ",
+      "value": "10,000+ ",
       "label": "Students INSPIRED in 2026"
-    },
-    {
-      "value": "2027",
-      "label": "Next INSPIRE Festival"
     },
     {
       "value": "250+",
@@ -21,6 +17,14 @@
     {
       "value": "52,006",
       "label": "STEAMS based learning hours in 2026"
+    },
+    {
+      "value": "254 ",
+      "label": "Number of NZAquaBot teams"
+    },
+    {
+      "value": "149",
+      "label": "Number of Robocup Jr teams"
     }
   ],
   "pillars": [
